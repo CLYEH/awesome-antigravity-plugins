@@ -177,6 +177,7 @@
 - **[Antigravity for Claude Code (`yuting0624`)](https://github.com/yuting0624/antigravity-for-claude-code)** — 高人气 Claude Code 协同插件：将 `agy` CLI 作为 Gemini 子代理接入，在软件研发全生命周期中执行智能模型路由分工。`Claude Code ↔ agy`
 - **[Claude Antigravity Agents (`markfulton`)](https://github.com/markfulton/claude-antigravity-agents)** — 基于 MIT 开源的 Claude Code 编排技能，将编码实现、跨模型审查、代码分析与深度调研任务并行委派给 `agy` CLI 子代理。`Claude Code ↔ agy`
 - **[cc-suite (`xiaolai`)](https://github.com/xiaolai/cc-suite)** — 跨智能体一体化同步与互调插件：在同一工程内共享单源 `AGENTS.md` 规则、技能库、镜像 Hooks 与 MCP 服务，打通 Claude Code、Codex CLI 与 `agy` CLI 协同派单。`Claude ↔ Codex ↔ agy`
+- **[Antigravity Migrate Kit](https://github.com/sipki-tech/antigravity-migrate-kit)** — 零依赖、沙箱优先的 Node.js 迁移工具包，将 Claude Code 配置（`CLAUDE.md`、技能、子代理、Hook、MCP 服务器、权限、自动记忆与 v2 插件）安全迁移至 Google Antigravity（`agy 1.5.18+`），内置 MCP `variables[]` 凭据脱敏、三道验证门禁、双框架兼容生成与 SHA-256 回滚。`Claude Code → agy` `Skills + Subagents + CLI`
 - **[Hermes Antigravity OAuth](https://github.com/neerazz/hermes-antigravity-oauth)** — 基于官方 `agy` CLI（`npx hermes-antigravity-oauth`，MIT）为 Hermes Agent 接入 Google Antigravity 订阅模型，同时完整保留自定义 `SOUL.md` 人设配置。`Hermes ↔ agy`
 - **[DSH AGY Link](https://github.com/amlyczz/dsh-agy-link)** — 将 Google Antigravity（`agy` CLI 与 `agy acp`）接入 DeepSeek Harness，支持按模型族多账号配额池化、流式思考/工具动态展示与对话内生图。`DeepSeek Harness ↔ agy`
 - **[AGY Staff](https://github.com/keli-wen/agy-staff)** — 在 Claude Code、OpenAI Codex 等工具中将 `agy` CLI 作为高速子代理调用，分担代码检索、长上下文阅读与交叉代码审查。`Cross-Harness CLI`
