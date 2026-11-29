@@ -114,6 +114,7 @@
 - **[Antigravity CLI Statusline (`weby-homelab`)](https://github.com/weby-homelab/antigravity-cli-statusline)** — 响应式高信息密度的 Antigravity CLI（`agy`）终端状态栏插件。`CLI statusLine`
 - **[Statusline HUD (`linbo0518`)](https://github.com/linbo0518/antigravity-hud)** — 基于纯 Bash + `jq` 构建的自适应多行终端 `statusLine` 与交互式 `/hud` 配置插件。`CLI statusLine + Skill`
 - **[AGY HUD (`franksde`)](https://github.com/franksde/agy-hud)** — 轻量级 Antigravity CLI 状态插件，集中展示上下文用量、配额比例、当前模型信息与 Agent 运行态。`CLI statusLine`
+- **[AGY HUD (`GabrielCabrera`)](https://github.com/GabrielCabrera/agy-hud)** — 基于纯 Bash 3.2+ 与单次无 `eval` `jq` 构建的 `agy` CLI 单行 `statusLine` 与动态终端标题栏（`title`）HUD（支持 macOS / Linux），提供按模型家族路由的 `5h`/周配额倒计时、上下文与提示词缓存命中率监控、多终端宽度自适应布局、无锁 TTL 缓存 Git 回退及 `nerd`/`unicode`/`ascii` 图标预设。`CLI statusLine + title`
 
 ---
 

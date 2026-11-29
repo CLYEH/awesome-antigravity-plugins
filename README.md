@@ -114,6 +114,7 @@
 - **[Antigravity CLI Statusline (`weby-homelab`)](https://github.com/weby-homelab/antigravity-cli-statusline)** — Responsive, high-density terminal `statusLine` plugin for Antigravity CLI (`agy`). `CLI statusLine`
 - **[Statusline HUD (`linbo0518`)](https://github.com/linbo0518/antigravity-hud)** — Adaptive multi-line terminal `statusLine` and interactive `/hud` configuration plugin for `agy` CLI built in pure Bash + `jq`. `CLI statusLine + Skill`
 - **[AGY HUD (`franksde`)](https://github.com/franksde/agy-hud)** — Lightweight Antigravity CLI status plugin surfacing context window consumption, quota status, active model, and agent state. `CLI statusLine`
+- **[AGY HUD (`GabrielCabrera`)](https://github.com/GabrielCabrera/agy-hud)** — Single-line `statusLine` and Tab-First dynamic window `title` HUD for `agy` CLI in pure Bash 3.2+ and single-pass zero-`eval` `jq` (macOS & Linux), with family-aware `5h`/weekly quota routing, context and prompt cache hit-rate telemetry, responsive width tiers, lock-free cached Git fallback, and `nerd`/`unicode`/`ascii` presets. `CLI statusLine + title`
 
 ---
 
