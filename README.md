@@ -114,6 +114,7 @@
 - **[Antigravity CLI Statusline (`weby-homelab`)](https://github.com/weby-homelab/antigravity-cli-statusline)** — Responsive, high-density terminal `statusLine` plugin for Antigravity CLI (`agy`). `CLI statusLine`
 - **[Statusline HUD (`linbo0518`)](https://github.com/linbo0518/antigravity-hud)** — Adaptive multi-line terminal `statusLine` and interactive `/hud` configuration plugin for `agy` CLI built in pure Bash + `jq`. `CLI statusLine + Skill`
 - **[AGY HUD (`franksde`)](https://github.com/franksde/agy-hud)** — Lightweight Antigravity CLI status plugin surfacing context window consumption, quota status, active model, and agent state. `CLI statusLine`
+- **[Neuromancer](https://github.com/CountZero-ono/neuromancer)** — Zero-dependency pure Python 3 terminal `statusLine` for Antigravity CLI (`agy`) and Claude Code with adaptive 2/3-line layout, compaction-safe context ratios, Gemini/Argon/3P `5H` & `7D` reset timers, Orchestrator (`Planner → Executor`) telemetry, Git status, laptop power diagnostics, and 3 icon themes (`unicode` / `nerd` / `ascii`). `CLI statusLine`
 
 ---
 
