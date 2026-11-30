@@ -53,6 +53,7 @@
 - **[Voice Reader (`agy-voice-reader`)](https://github.com/biTQ-m/agy-voice-reader)** — Antigravity 2.0 极速发音与**沉浸式双语词汇工作台（macOS）**：选中文本连按两下 `⌥` 或深按触摸板（Force Click）即刻朗读，内置 ~120ms 真人词典热通道 + 微软 Edge 高清神经人声流式混读；启用插件即通过 `rules/AGENTS.md` 自动注入目标词汇量与中英混排提示词闭环，并在侧边栏自动提炼重点词汇卡片与双语场景例句抽屉。`macOS` `Aux Pane Sidecar + Rules + Skill`
 - **[Voice Wake (`voice-wake`)](https://github.com/rmqg/antigravity-voice-wake)** — macOS 本地离线语音唤醒与全局快捷键插件：支持英文短语识别（`sherpa-onnx` Zipformer）与录制个人语音样本匹配（`EfficientWord-Net` INT8 ONNX），默认仅使用内置麦克风保护蓝牙音质，自动切项目/选模型并拉起听写、停顿自动发送，内置跟随系统语言的中英双语三标签侧边栏面板。`macOS` `Swift + Aux Pane Sidecar + Skill`
 - **[Antigravity Pet](https://github.com/Wlaeg/antigravity-pet)** — 零第三方运行时依赖的 Windows & macOS 原生像素桌面宠物插件，内置 8 款动画角色（含 Android Bugdroid 与 Flutter Dash）、实时 Agent 状态气泡与点击互动。`Windows / macOS` `Desktop Companion`
+- **[Atom](https://github.com/Arnav8452/atom)** — 零第三方运行时依赖的像素吉祥物插件：站在 Antigravity 2.0 桌面版输入栏上，也可显示在 `agy` CLI 状态栏中，随 Agent 状态实时变化，包含 19 种动画状态、情绪与五款皮肤，模型配额用尽时睡觉、切换模型后醒来。`Linux / macOS / Windows` `Hooks + CLI statusLine`
 
 ### 右侧辅助面板工作台与交互式 MCP App
 
