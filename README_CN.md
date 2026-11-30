@@ -133,6 +133,7 @@
 - **[agy-memory](https://github.com/maxLWS/agy-memory)** — 零依赖本地跨对话记忆插件（支持 CLI / Desktop / IDE，与 `AGY Fast` 互补共存）：启动注入只读开场快照，支持中英文全文检索（自动回填 `transcript_full.jsonl` 长回复）、Swarm 倒序装包、文件写读与命令报错回溯（`file_history` / `error_history`）、带修订校验的可编辑 Markdown 笔记以及按需只读查本机 Codex / Claude 会话。`MCP + Hooks + Rules + CLI`
 - **[Antigravity Conversation Renamer MCP](https://github.com/falconchen/antigravity-conversation-renamer-mcp)** — 基于 Node.js 内置 `node:sqlite` 的轻量级本地 Stdio MCP 服务（配套 `/rename` 斜杠命令 Skill 与话题偏离自动更新 Rule）：免辅助功能权限、无需重启客户端，在 `.pbtxt` 注解、SQLite 主表与 FTS5 索引及 Protobuf 缓存间原子无损同步重命名当前或历史会话标题。`MCP + Skill + Rules`
 - **[Anti-Power](https://github.com/mikessslxxx/anti-power)** — 本地会话浏览与清理工具，支持集中查看并按需清理 Antigravity 桌面端与 `agy` CLI 的历史对话数据。`CLI / Session Utility`
+- **[agy-guard](https://github.com/q18270781127-ai/agy-guard)** — 零依赖纯本地运行的 Antigravity 安全护栏与审计插件（支持 2.0 / IDE / CLI）：通过 `PreToolUse` 实时拦截灾难性删除与越界敏感写入（`G001`–`G106`），在修改文件前按 SHA-256 去重自动拍摄快照并支持 LCS Unified `diff` 与终端 `restore` 回滚，同时提供纯离线只读插件与配置安全审计（`A001`–`A009`）。`MCP + Hooks + Rules + CLI`
 
 ### 规范驱动工程流、Swarm 编排与云原生助手
 
