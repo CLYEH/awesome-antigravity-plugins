@@ -106,6 +106,8 @@
 - **[Context Lens](https://github.com/Bileneret/context-lens)** — Local, read-only MCP App (`ui://`) context window and prompt-cache monitor for Antigravity Desktop with 0 prompt token overhead (`visibility: ["app"]`), Dual Cap readout (compaction budget vs. native window), `node:sqlite` `TopLevelTokenGroup` breakdown with Gen 1/2/3 `transcript.jsonl` fallback, `aux_pane` / `global` / opt-in `inline` surfaces, and one-click `updateModelContext()` handoff summaries. `MCP App (ui://)`
 ||||||| dd318f4
 - **[Token Tracker](https://github.com/xzha0637-design/token-tracker)** — Local read-only MCP App tracking per-model token usage, prompt cache TTL, 10-category context breakdown, single-step context spikes, Turn-0 startup bloat audit, 0-LLM `/context`/`/token-usage`/`/codex` hooks, CLI `statusLine`, and one-click OpenAI Codex → Antigravity workspace migration. `MCP App` `Hooks` `Skill` `CLI statusLine`
+||||||| dd318f4
+- **[Antigravity Status Bar (`antigravity-status-bar`)](https://github.com/ballShell/antigravity-status-bar)** — Zero-token read-only side-panel status bar for Antigravity 2.0 Desktop (SQLite + Protobuf) featuring a Claude Code-style segmented context bar with compaction threshold tick, prompt cache hit & thinking-output stats, estimated API cost & multi-model breakdowns, live background task/subagent log inspection, and a collapsible checkpoints timeline. `Aux Pane Sidecar`
 
 ### Antigravity IDE & VS Code Quota Panels
 
@@ -197,6 +199,7 @@
 - **[AGY MCP (`Boulea7`)](https://github.com/Boulea7/agy-mcp)** — Exposes `agy` as a 10-tool MCP server with worktree-isolated execution and long-task supervision for Cursor, Codex, or any MCP client. `MCP Server`
 - **[agy-mcp (`tphakala`)](https://github.com/tphakala/agy-mcp)** — Lightweight MCP server wrapping `agy` CLI with async job supervision and completion wakes for Claude Code, Cursor, Cline, and other MCP clients. `MCP Server`
 - **[NotebookLM via Antigravity](https://github.com/MarcosNahuel/antigravity-plugin-cc)** — Turns local document folders into per-doc summaries, relevance indexes, cited syntheses, audio/video transcripts, and HTML research reports via `agy`. `Research Workflow`
+- **[Codex Bridge (`ballShell`)](https://github.com/ballShell/codex-bridge)** — Antigravity 2.0 plugin wrapping OpenAI Codex CLI as a controllable subagent (Gemini as conversational translator, Codex as engineering worker) with two-phase plan-then-build (`codex_plan` → `codex_run`) and code review workflows, soft/hard duration watchdogs, plugin-scoped default model switching, and a per-conversation 6-state animated Pixel-Dragon Codex Monitor sidecar. `Aux Pane Sidecar + MCP + Skills + Rules`
 
 ---
 

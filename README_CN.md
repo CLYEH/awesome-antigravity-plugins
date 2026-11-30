@@ -106,6 +106,8 @@
 - **[Context Lens](https://github.com/Bileneret/context-lens)** — 面向 Antigravity Desktop 的本地只读 MCP App（`ui://`）上下文窗口与提示缓存监控器：默认 `visibility: ["app"]` 零提示词开销，支持双上限显示（压缩预算 vs. 原生窗口）、基于 `node:sqlite` 的 `TopLevelTokenGroup` 精确拆分及 Gen 1/2/3 `transcript.jsonl` 回退、侧边栏 / 全局标签 / 可选聊天内卡片三种界面，以及一键 `updateModelContext()` 交接摘要。`MCP App (ui://)`
 ||||||| dd318f4
 - **[Token Tracker](https://github.com/xzha0637-design/token-tracker)** — 本地只读零依赖 MCP App，提供各模型 Token 用量看板、Prompt 缓存保鲜倒计时、10 类上下文拆解、单步膨胀元凶定位、Turn-0 启动开销审计、0-LLM `/context`/`/token-usage`/`/codex` 秒出 Hook、终端 `statusLine`，以及 OpenAI Codex → Antigravity 按工作区一键迁移工作台。`MCP App` `Hooks` `Skill` `CLI statusLine`
+||||||| dd318f4
+- **[Antigravity Status Bar (`antigravity-status-bar`)](https://github.com/ballShell/antigravity-status-bar)** — 面向 Antigravity 2.0 桌面端的零 Token 纯只读实时侧边状态栏（直读本地 SQLite + Protobuf）：提供 Claude Code 风格分段上下文条与压缩阈值刻度、Prompt 缓存命中率与思考输出占比、等值 API 费用与多模型分布估算、后台命令与子代理实时日志监控以及可折叠 Checkpoints 时间线。`Aux Pane Sidecar`
 
 ### Antigravity IDE 侧边栏与配额面板
 
@@ -197,6 +199,7 @@
 - **[AGY MCP (`Boulea7`)](https://github.com/Boulea7/agy-mcp)** — 将 `agy` 封装为含 10 个强类型工具、支持 Git Worktree 隔离执行的标准 MCP 后端，可供任意 MCP 客户端接入。`MCP Server`
 - **[agy-mcp (`tphakala`)](https://github.com/tphakala/agy-mcp)** — 轻量级 `agy` CLI MCP 封装服务，内置异步任务监管与完成唤醒通知，适配 Claude Code、Cursor 与 Cline。`MCP Server`
 - **[NotebookLM via Antigravity](https://github.com/MarcosNahuel/antigravity-plugin-cc)** — 借助 `agy` 实现本地版 NotebookLM：支持文件夹级文档摘要、相关性索引、带引用的综合问答、音视频转写与 HTML 研究报告导出。`Research Workflow`
+- **[Codex Bridge (`ballShell`)](https://github.com/ballShell/codex-bridge)** — 面向 Antigravity 2.0 的「前店后厂」双模型协同插件（Gemini 负责对话翻译与验收，OpenAI Codex CLI 负责架构设计、多文件实现与代码审查）：支持两阶段先规划后执行（`codex_plan` → `codex_run`）与按需审查、软硬双层时长与静默看门狗、插件级默认模型隔离切换，以及按会话隔离的 6 态像素龙 Codex Monitor 右侧实时看板。`Aux Pane Sidecar + MCP + Skills + Rules`
 
 ---
 
