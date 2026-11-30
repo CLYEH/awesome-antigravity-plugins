@@ -124,6 +124,8 @@
 - **[Neuromancer](https://github.com/CountZero-ono/neuromancer)** — Zero-dependency pure Python 3 terminal `statusLine` for Antigravity CLI (`agy`) and Claude Code with adaptive 2/3-line layout, compaction-safe context ratios, Gemini/Argon/3P `5H` & `7D` reset timers, Orchestrator (`Planner → Executor`) telemetry, Git status, laptop power diagnostics, and 3 icon themes (`unicode` / `nerd` / `ascii`). `CLI statusLine`
 ||||||| dd318f4
 - **[gravity-hud](https://github.com/sb1733831438-maker/gravity-hud)** — Local, unofficial `agy` CLI statusLine showing model, git, context and quota with a reset countdown, plus tools, subagents and todos parsed incrementally from the session transcript. Zero runtime dependencies, no network. `CLI statusLine`
+||||||| dd318f4
+- **[AGY HUD (`GabrielCabrera`)](https://github.com/GabrielCabrera/agy-hud)** — Single-line `statusLine` and Tab-First dynamic window `title` HUD for `agy` CLI in pure Bash 3.2+ and single-pass zero-`eval` `jq` (macOS & Linux), with family-aware `5h`/weekly quota routing, context and prompt cache hit-rate telemetry, responsive width tiers, lock-free cached Git fallback, and `nerd`/`unicode`/`ascii` presets. `CLI statusLine + title`
 
 ---
 

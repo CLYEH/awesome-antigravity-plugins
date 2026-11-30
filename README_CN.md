@@ -124,6 +124,8 @@
 - **[Neuromancer](https://github.com/CountZero-ono/neuromancer)** — 零依赖纯 Python 3 终端 `statusLine`（兼容 Antigravity CLI `agy` 与 Claude Code），支持自适应 2/3 行布局、压缩后准确的上下文比例、Gemini/Argon/3P `5H` 与 `7D` 重置倒计时、Orchestrator（`Planner → Executor`）双模型展示、Git 状态、笔记本电源诊断与 3 套图标主题（`unicode` / `nerd` / `ascii`）。`CLI statusLine`
 ||||||| dd318f4
 - **[gravity-hud](https://github.com/sb1733831438-maker/gravity-hud)** — 本地、非官方的 `agy` CLI 状态栏：显示模型、git、上下文与配额（含重置倒计时），并增量解析会话 transcript 展示当前工具、子 agent 与待办进度。零运行时依赖，不联网。`CLI statusLine`
+||||||| dd318f4
+- **[AGY HUD (`GabrielCabrera`)](https://github.com/GabrielCabrera/agy-hud)** — 基于纯 Bash 3.2+ 与单次无 `eval` `jq` 构建的 `agy` CLI 单行 `statusLine` 与动态终端标题栏（`title`）HUD（支持 macOS / Linux），提供按模型家族路由的 `5h`/周配额倒计时、上下文与提示词缓存命中率监控、多终端宽度自适应布局、无锁 TTL 缓存 Git 回退及 `nerd`/`unicode`/`ascii` 图标预设。`CLI statusLine + title`
 
 ---
 
