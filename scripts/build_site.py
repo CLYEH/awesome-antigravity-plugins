@@ -102,15 +102,93 @@ TIER_META = {
 }
 
 MONOCHROME_HUES = [
-    ("#0EA5E9", "#0369A1"),
-    ("#10B981", "#047857"),
-    ("#F59E0B", "#B45309"),
-    ("#6366F1", "#4338CA"),
-    ("#EC4899", "#BE185D"),
-    ("#14B8A6", "#0F766E"),
-    ("#8B5CF6", "#6D28D9"),
-    ("#F97316", "#C2410C"),
+    ("#0EA5E9", "#2563EB"),
+    ("#10B981", "#059669"),
+    ("#F59E0B", "#EA580C"),
+    ("#6366F1", "#7C3AED"),
+    ("#EC4899", "#E11D48"),
+    ("#14B8A6", "#0891B2"),
+    ("#8B5CF6", "#C026D3"),
+    ("#F97316", "#DC2626"),
 ]
+
+CATEGORY_PALETTES = [
+    {
+        "color": "#38BDF8",
+        "soft": "rgba(56, 189, 248, 0.14)",
+        "border": "rgba(56, 189, 248, 0.30)",
+        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1.8" y="2.5" width="12.4" height="11" rx="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M10.2 2.5v11M1.8 6h8.4" stroke="currentColor" stroke-width="1.4"/></svg>',
+    },
+    {
+        "color": "#34D399",
+        "soft": "rgba(52, 211, 153, 0.14)",
+        "border": "rgba(52, 211, 153, 0.30)",
+        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1.5 8.5h2.8l1.9-4.2 3.1 7.4 2.1-3.2h3.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    },
+    {
+        "color": "#A78BFA",
+        "soft": "rgba(167, 139, 250, 0.15)",
+        "border": "rgba(167, 139, 250, 0.32)",
+        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8.8 1.6L3.4 9h4.1l-.9 5.4L12.6 7H8.5l.3-5.4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+    },
+    {
+        "color": "#F472B6",
+        "soft": "rgba(244, 114, 182, 0.14)",
+        "border": "rgba(244, 114, 182, 0.30)",
+        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 8h11.6M8 2c1.9 1.8 1.9 10.2 0 12M8 2c-1.9 1.8-1.9 10.2 0 12" stroke="currentColor" stroke-width="1.3"/></svg>',
+    },
+    {
+        "color": "#FB923C",
+        "soft": "rgba(251, 146, 60, 0.14)",
+        "border": "rgba(251, 146, 60, 0.30)",
+        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6.4 9.6l3.2-3.2M5.2 11.5l-1.3 1.3a2.4 2.4 0 01-3.4-3.4l1.3-1.3m9-2.2l1.3-1.3a2.4 2.4 0 00-3.4-3.4L7.4 2.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg>',
+    },
+    {
+        "color": "#2DD4BF",
+        "soft": "rgba(45, 212, 191, 0.14)",
+        "border": "rgba(45, 212, 191, 0.30)",
+        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5l5.2 2.1v4c0 3.3-2.2 6.3-5.2 7.1-3-.8-5.2-3.8-5.2-7.1v-4L8 1.5z" stroke="currentColor" stroke-width="1.4"/><path d="M5.7 8l1.6 1.6 3.1-3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    },
+    {
+        "color": "#818CF8",
+        "soft": "rgba(129, 140, 248, 0.15)",
+        "border": "rgba(129, 140, 248, 0.32)",
+        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.8l5.5 3.1v6.2L8 14.2 2.5 11.1V4.9L8 1.8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2" stroke="currentColor" stroke-width="1.4"/></svg>',
+    },
+    {
+        "color": "#FBBF24",
+        "soft": "rgba(251, 191, 36, 0.14)",
+        "border": "rgba(251, 191, 36, 0.30)",
+        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L2 5.3 8 8.6l6-3.3L8 2zM2 8.2l6 3.3 6-3.3M2 11.1l6 3.3 6-3.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    },
+    {
+        "color": "#E879F9",
+        "soft": "rgba(232, 121, 249, 0.14)",
+        "border": "rgba(232, 121, 249, 0.30)",
+        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="6.2" r="1" fill="currentColor"/><circle cx="10" cy="6.2" r="1" fill="currentColor"/><circle cx="5.6" cy="9.8" r="1" fill="currentColor"/></svg>',
+    },
+    {
+        "color": "#4ADE80",
+        "soft": "rgba(74, 222, 128, 0.14)",
+        "border": "rgba(74, 222, 128, 0.30)",
+        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 8l4.2-4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    },
+]
+
+
+def tag_tone_class(tag: str) -> str:
+    low = tag.lower()
+    if any(k in low for k in ("sidecar", "aux pane", "sidebar", "desktop ui", "ui", "workbench")):
+        return "tone-sky"
+    if any(k in low for k in ("mcp", "acp", "bridge", "server", "harness", "↔")):
+        return "tone-violet"
+    if any(k in low for k in ("skill", "subagent", "rules", "swarm", "sdd", "agent", "精选")):
+        return "tone-emerald"
+    if any(k in low for k in ("hud", "statusline", "hook", "cli", "tui", "tray", "tracker")):
+        return "tone-amber"
+    if any(k in low for k in ("zh-", "pt-", "rtl", "theme", "companion", "pet")):
+        return "tone-rose"
+    return "tone-cyan"
 
 
 def slugify(heading: str) -> str:
@@ -608,7 +686,7 @@ def render_page(
             "UI Sidecar, MCP App, Antigravity HUD, Antigravity 汉化, Antigravity Skills, Awesome Antigravity"
         )
         status_banner = f"已收录 {total} 款扩展 · 每小时 PR 自动巡检 · 每日安全扫描"
-        hero_h1 = "Google Antigravity 精选插件目录"
+        hero_h1_html = 'Google <span class="grad-word">Antigravity</span> 精选插件目录'
         hero_sub = (
             "面向 <strong>Antigravity 2.0 Desktop / IDE</strong> 与 <strong><code>agy</code> CLI</strong> 的开源扩展生态索引。"
             "一站检索右侧辅助栏 Sidecar、交互式 MCP App、macOS 灵动岛 HUD、CLI 状态栏、智能体技能与官方认证插件。"
@@ -668,7 +746,7 @@ def render_page(
             "Antigravity IDE, UI Sidecar, MCP Apps, Antigravity HUD, Antigravity statusline, Antigravity skills, MCP server"
         )
         status_banner = f"{total} Curated Extensions · Hourly PR Triage · Daily Security Audit"
-        hero_h1 = "Awesome Antigravity Plugins"
+        hero_h1_html = 'Awesome <span class="grad-word">Antigravity</span> Plugins'
         hero_sub = (
             "The open-source ecosystem directory for <strong>Google Antigravity 2.0 Desktop/IDE</strong> and "
             "<strong><code>agy</code> CLI</strong>—indexing Auxiliary Pane UI sidecars, interactive MCP Apps, "
@@ -735,9 +813,10 @@ def render_page(
         iso_date=iso_date,
     )
 
+    metric_tones = ["m-sky", "m-emerald", "m-violet", "m-amber"]
     metrics_html = "".join(
-        f'<div class="metric-item"><span class="metric-val">{html.escape(v)}</span><span class="metric-lbl">{html.escape(lbl)}</span></div>'
-        for v, lbl in metrics
+        f'<div class="metric-item {metric_tones[idx % 4]}"><span class="metric-val">{html.escape(v)}</span><span class="metric-lbl">{html.escape(lbl)}</span></div>'
+        for idx, (v, lbl) in enumerate(metrics)
     )
 
     surface_btns = "".join(
@@ -764,9 +843,12 @@ def render_page(
 
     for cat_idx, cat in enumerate(categories):
         cat_slug = html.escape(cat["slug"], quote=True)
+        pal = CATEGORY_PALETTES[cat_idx % len(CATEGORY_PALETTES)]
+        cat_style = f"--cat-color:{pal['color']};--cat-soft:{pal['soft']};--cat-border:{pal['border']}"
         nav_active_cls = " active" if cat_idx == 0 else ""
         toc_links.append(
-            f'<a href="#{cat_slug}" class="nav-item{nav_active_cls}" data-target="{cat_slug}">'
+            f'<a href="#{cat_slug}" class="nav-item{nav_active_cls}" data-target="{cat_slug}" style="{cat_style}">'
+            f'<i class="nav-dot"></i>'
             f'<span class="nav-label">{html.escape(cat["title"])}</span>'
             f'<span class="nav-count" data-cat-count="{cat_slug}">{cat["count"]}</span>'
             f"</a>"
@@ -847,7 +929,7 @@ def render_page(
                     )
                 else:
                     micro_html = "".join(
-                        f'<span class="micro-tag">{html.escape(t)}</span>'
+                        f'<span class="micro-tag {tag_tone_class(t)}">{html.escape(t)}</span>'
                         for t in it["micro_tags"][:3]
                     )
                     clone_cmd = (
@@ -900,9 +982,10 @@ def render_page(
             else ""
         )
         section_blocks.append(
-            f'<section id="{cat_slug}" class="dir-section" data-section="{cat_slug}">'
+            f'<section id="{cat_slug}" class="dir-section" data-section="{cat_slug}" style="{cat_style}">'
             f'<div class="section-head">'
             f'<div class="section-title-row">'
+            f'<span class="cat-emblem" aria-hidden="true">{pal["svg"]}</span>'
             f"<h2>{html.escape(cat['title'])}</h2>"
             f'<span class="section-pill" data-sec-pill="{cat_slug}">{cat["count"]}</span>'
             f"</div>"
@@ -967,53 +1050,59 @@ def render_page(
 
   <style>
     :root, [data-theme="dark"] {{
-      --bg: #09090B;
-      --bg-elevated: #0F0F12;
-      --surface: #121216;
-      --surface-hover: #17171D;
-      --surface-subtle: #18181F;
-      --code-bg: rgba(255, 255, 255, 0.055);
-      --border: rgba(255, 255, 255, 0.075);
-      --border-strong: rgba(255, 255, 255, 0.17);
-      --card-bevel: inset 0 1px 0 0 rgba(255, 255, 255, 0.055);
-      --card-shadow-hover: 0 14px 34px -10px rgba(0, 0, 0, 0.65);
-      --text-primary: #FAFAFA;
-      --text-secondary: #A1A1AA;
-      --text-tertiary: #71717A;
-      --cta-bg: #FAFAFA;
-      --cta-fg: #09090B;
-      --pill-active-bg: #FAFAFA;
-      --pill-active-fg: #09090B;
+      --bg: #0D1322;
+      --bg-elevated: #11192C;
+      --surface: #162036;
+      --surface-hover: #1C2844;
+      --surface-subtle: #1E2B48;
+      --code-bg: rgba(56, 189, 248, 0.08);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.34);
+      --card-bevel: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      --card-shadow-hover: 0 16px 36px -10px rgba(4, 9, 20, 0.62);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-tertiary: #94A3B8;
+      --cta-bg: linear-gradient(135deg, #0EA5E9 0%, #6366F1 55%, #8B5CF6 100%);
+      --cta-fg: #FFFFFF;
+      --pill-active-bg: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
+      --pill-active-fg: #FFFFFF;
       --accent-sky: #38BDF8;
-      --grid-line: rgba(255, 255, 255, 0.035);
-      --hero-glow: rgba(56, 189, 248, 0.09);
-      --header-bg: rgba(9, 9, 11, 0.78);
-      --dock-bg: rgba(15, 15, 18, 0.84);
+      --grid-line: rgba(148, 163, 184, 0.065);
+      --aurora-1: rgba(56, 189, 248, 0.24);
+      --aurora-2: rgba(129, 140, 248, 0.22);
+      --aurora-3: rgba(244, 114, 182, 0.16);
+      --body-mesh: radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.07), transparent 36%), radial-gradient(circle at 88% 42%, rgba(139, 92, 246, 0.07), transparent 38%), radial-gradient(circle at 20% 78%, rgba(45, 212, 191, 0.055), transparent 36%);
+      --header-bg: rgba(13, 19, 34, 0.78);
+      --dock-bg: rgba(22, 32, 54, 0.86);
     }}
 
     [data-theme="light"] {{
-      --bg: #FAFAFA;
-      --bg-elevated: #F4F4F5;
+      --bg: #F4F7FC;
+      --bg-elevated: #EDF2FA;
       --surface: #FFFFFF;
       --surface-hover: #FFFFFF;
-      --surface-subtle: #F4F4F6;
-      --code-bg: rgba(24, 24, 27, 0.055);
-      --border: rgba(24, 24, 27, 0.085);
-      --border-strong: rgba(24, 24, 27, 0.22);
-      --card-bevel: inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
-      --card-shadow-hover: 0 12px 28px -8px rgba(24, 24, 27, 0.09);
-      --text-primary: #09090B;
-      --text-secondary: #52525B;
-      --text-tertiary: #71717A;
-      --cta-bg: #18181B;
-      --cta-fg: #FAFAFA;
-      --pill-active-bg: #18181B;
-      --pill-active-fg: #FAFAFA;
+      --surface-subtle: #EEF3FB;
+      --code-bg: rgba(14, 165, 233, 0.075);
+      --border: rgba(51, 65, 85, 0.11);
+      --border-strong: rgba(51, 65, 85, 0.25);
+      --card-bevel: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+      --card-shadow-hover: 0 14px 30px -8px rgba(30, 41, 59, 0.10);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-tertiary: #64748B;
+      --cta-bg: linear-gradient(135deg, #0284C7 0%, #4F46E5 60%, #7C3AED 100%);
+      --cta-fg: #FFFFFF;
+      --pill-active-bg: linear-gradient(135deg, #0284C7 0%, #4F46E5 100%);
+      --pill-active-fg: #FFFFFF;
       --accent-sky: #0284C7;
-      --grid-line: rgba(24, 24, 27, 0.04);
-      --hero-glow: rgba(2, 132, 199, 0.07);
-      --header-bg: rgba(250, 250, 250, 0.82);
-      --dock-bg: rgba(255, 255, 255, 0.88);
+      --grid-line: rgba(51, 65, 85, 0.055);
+      --aurora-1: rgba(56, 189, 248, 0.20);
+      --aurora-2: rgba(129, 140, 248, 0.18);
+      --aurora-3: rgba(244, 114, 182, 0.14);
+      --body-mesh: radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.08), transparent 36%), radial-gradient(circle at 88% 42%, rgba(139, 92, 246, 0.07), transparent 38%);
+      --header-bg: rgba(244, 247, 252, 0.84);
+      --dock-bg: rgba(255, 255, 255, 0.92);
     }}
 
     * {{ box-sizing: border-box; }}
@@ -1026,7 +1115,7 @@ def render_page(
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }}
-    body {{ margin: 0; background: var(--bg); color: var(--text-primary); overflow-x: hidden; }}
+    body {{ margin: 0; background-color: var(--bg); background-image: var(--body-mesh); background-attachment: fixed; color: var(--text-primary); overflow-x: hidden; }}
     a {{ color: inherit; text-decoration: none; }}
     code {{
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -1072,21 +1161,22 @@ def render_page(
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: var(--cta-bg);
-      color: var(--cta-fg);
+      background: linear-gradient(135deg, #38BDF8 0%, #6366F1 55%, #EC4899 100%);
+      color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
     }}
     .brand-tag {{
       font-family: "JetBrains Mono", monospace;
       font-size: 0.7rem;
-      font-weight: 500;
-      color: var(--text-tertiary);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 0.1rem 0.45rem;
+      font-weight: 600;
+      color: var(--accent-sky);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(56, 189, 248, 0.10);
+      padding: 0.1rem 0.48rem;
       border-radius: 999px;
     }}
     .header-right {{
@@ -1166,9 +1256,10 @@ def render_page(
     .btn-primary {{
       background: var(--cta-bg);
       color: var(--cta-fg);
-      border: 1px solid transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }}
-    .btn-primary:hover {{ opacity: 0.9; transform: translateY(-1px); }}
+    .btn-primary:hover {{ filter: brightness(1.08); transform: translateY(-1px); }}
 
     /* Architectural Hero */
     .hero-wrap {{
@@ -1189,12 +1280,11 @@ def render_page(
     }}
     .hero-spotlight {{
       position: absolute;
-      top: -140px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 760px;
-      height: 340px;
-      background: radial-gradient(circle, var(--hero-glow) 0%, transparent 70%);
+      inset: -120px 0 0 0;
+      background:
+        radial-gradient(ellipse 46% 68% at 18% 8%, var(--aurora-1), transparent 70%),
+        radial-gradient(ellipse 44% 62% at 54% 0%, var(--aurora-2), transparent 72%),
+        radial-gradient(ellipse 40% 58% at 86% 14%, var(--aurora-3), transparent 70%);
       pointer-events: none;
     }}
     .hero-inner {{
@@ -1232,8 +1322,14 @@ def render_page(
       font-size: clamp(2rem, 4.2vw, 3.15rem);
       font-weight: 800;
       letter-spacing: -0.035em;
-      line-height: 1.12;
+      line-height: 1.14;
       color: var(--text-primary);
+    }}
+    .grad-word {{
+      background: linear-gradient(95deg, #38BDF8 0%, #818CF8 52%, #F472B6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }}
     .hero-desc {{
       margin: 0;
@@ -1246,23 +1342,50 @@ def render_page(
 
     .metrics-strip {{
       width: 100%;
-      margin-top: 1.85rem;
+      margin-top: 1.75rem;
       display: grid;
-      grid-template-columns: repeat(4, minmax(120px, 220px));
-      gap: 2rem;
-      padding-top: 1.35rem;
-      border-top: 1px solid var(--border);
+      grid-template-columns: repeat(4, minmax(150px, 240px));
+      gap: 0.9rem;
     }}
-    .metric-item {{ display: flex; flex-direction: column; gap: 0.12rem; }}
+    .metric-item {{
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+      padding: 0.85rem 1.05rem;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-bevel);
+      overflow: hidden;
+    }}
+    .metric-item::before {{
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--m-color, #38BDF8);
+      opacity: 0.85;
+    }}
+    .m-sky {{ --m-color: #38BDF8; }}
+    .m-emerald {{ --m-color: #34D399; }}
+    .m-violet {{ --m-color: #A78BFA; }}
+    .m-amber {{ --m-color: #FBBF24; }}
+    [data-theme="light"] .m-sky {{ --m-color: #0284C7; }}
+    [data-theme="light"] .m-emerald {{ --m-color: #059669; }}
+    [data-theme="light"] .m-violet {{ --m-color: #7C3AED; }}
+    [data-theme="light"] .m-amber {{ --m-color: #D97706; }}
     .metric-val {{
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      font-size: 1.45rem;
-      font-weight: 700;
+      font-size: 1.5rem;
+      font-weight: 800;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
-      color: var(--text-primary);
+      color: var(--m-color, var(--text-primary));
     }}
-    .metric-lbl {{ font-size: 0.78rem; color: var(--text-tertiary); font-weight: 500; }}
+    .metric-lbl {{ font-size: 0.78rem; color: var(--text-secondary); font-weight: 500; }}
 
     /* Command & Filter Bar */
     .command-dock {{
@@ -1492,10 +1615,25 @@ def render_page(
       color: var(--text-secondary);
       transition: color 0.15s, background 0.15s;
     }}
+    .nav-dot {{
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cat-color, var(--accent-sky));
+      opacity: 0.65;
+      flex-shrink: 0;
+      transition: transform 0.15s, opacity 0.15s;
+    }}
+    .nav-item:hover .nav-dot, .nav-item.active .nav-dot {{
+      opacity: 1;
+      transform: scale(1.2);
+      box-shadow: 0 0 8px var(--cat-color, var(--accent-sky));
+    }}
     .nav-item:hover {{ color: var(--text-primary); background: var(--surface-subtle); }}
     .nav-item.active {{
       color: var(--text-primary);
-      background: var(--surface-subtle);
+      background: var(--cat-soft, var(--surface-subtle));
+      border-color: var(--cat-border, transparent);
       font-weight: 600;
     }}
     .nav-item.active::before {{
@@ -1504,9 +1642,9 @@ def render_page(
       left: 0;
       top: 6px;
       bottom: 6px;
-      width: 2.5px;
+      width: 3px;
       border-radius: 2px;
-      background: var(--accent-sky);
+      background: var(--cat-color, var(--accent-sky));
     }}
     .nav-label {{
       flex: 1;
@@ -1535,6 +1673,18 @@ def render_page(
       align-items: center;
       gap: 0.65rem;
     }}
+    .cat-emblem {{
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cat-color, var(--accent-sky));
+      background: var(--cat-soft, var(--surface));
+      border: 1px solid var(--cat-border, var(--border));
+      flex-shrink: 0;
+    }}
     .section-title-row h2 {{
       margin: 0;
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
@@ -1545,12 +1695,12 @@ def render_page(
     .section-pill {{
       font-family: "JetBrains Mono", monospace;
       font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.12rem 0.5rem;
+      font-weight: 700;
+      padding: 0.14rem 0.55rem;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
+      border: 1px solid var(--cat-border, var(--border));
+      background: var(--cat-soft, var(--surface));
+      color: var(--cat-color, var(--text-secondary));
     }}
     .section-desc {{
       margin: 0.38rem 0 0;
@@ -1587,6 +1737,7 @@ def render_page(
       gap: 0.9rem;
     }}
     .plugin-card {{
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 13px;
@@ -1595,14 +1746,27 @@ def render_page(
       display: flex;
       flex-direction: column;
       gap: 0.72rem;
+      overflow: hidden;
       transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }}
+    .plugin-card::before {{
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cat-color, var(--accent-sky)), transparent);
+      opacity: 0.32;
+      transition: opacity 0.2s ease;
+    }}
     .plugin-card:hover {{
-      border-color: var(--border-strong);
+      border-color: var(--cat-border, var(--border-strong));
       background: var(--surface-hover);
       transform: translateY(-2px);
       box-shadow: var(--card-shadow-hover), var(--card-bevel);
     }}
+    .plugin-card:hover::before {{ opacity: 0.95; }}
 
     .card-head {{
       display: flex;
@@ -1695,19 +1859,38 @@ def render_page(
     }}
     .trust-pill .status-dot {{ width: 6px; height: 6px; border-radius: 50%; }}
     .tier-official {{
-      color: #10B981;
-      border-color: rgba(16, 185, 129, 0.26);
-      background: rgba(16, 185, 129, 0.08);
+      color: #2DD4BF;
+      border-color: rgba(45, 212, 191, 0.30);
+      background: rgba(45, 212, 191, 0.11);
+    }}
+    .tier-standard {{
+      color: #4ADE80;
+      border-color: rgba(74, 222, 128, 0.26);
+      background: rgba(74, 222, 128, 0.09);
     }}
     .tier-standard .status-dot {{ background: #22C55E; }}
+    .tier-extended {{
+      color: #38BDF8;
+      border-color: rgba(56, 189, 248, 0.28);
+      background: rgba(56, 189, 248, 0.10);
+    }}
     .tier-extended .status-dot {{ background: #0EA5E9; }}
     .tier-patcher {{
-      color: #F59E0B;
-      border-color: rgba(245, 158, 11, 0.25);
-      background: rgba(245, 158, 11, 0.07);
+      color: #FBBF24;
+      border-color: rgba(251, 191, 36, 0.30);
+      background: rgba(251, 191, 36, 0.10);
     }}
     .tier-patcher .status-dot {{ background: #F59E0B; }}
+    .tier-alert {{
+      color: #FB7185;
+      border-color: rgba(251, 113, 133, 0.30);
+      background: rgba(251, 113, 133, 0.10);
+    }}
     .tier-alert .status-dot {{ background: #F43F5E; }}
+    [data-theme="light"] .tier-official {{ color: #0F766E; }}
+    [data-theme="light"] .tier-standard {{ color: #15803D; }}
+    [data-theme="light"] .tier-extended {{ color: #0369A1; }}
+    [data-theme="light"] .tier-patcher {{ color: #B45309; }}
 
     .card-body {{
       margin: 0;
@@ -1742,13 +1925,26 @@ def render_page(
     .micro-tag {{
       font-family: "JetBrains Mono", monospace;
       font-size: 0.69rem;
-      color: var(--text-tertiary);
+      font-weight: 500;
+      color: var(--text-secondary);
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      padding: 0.12rem 0.44rem;
-      border-radius: 5px;
+      padding: 0.13rem 0.46rem;
+      border-radius: 6px;
       white-space: nowrap;
     }}
+    .micro-tag.tone-sky {{ color: #7DD3FC; background: rgba(56, 189, 248, 0.11); border-color: rgba(56, 189, 248, 0.24); }}
+    .micro-tag.tone-violet {{ color: #C4B5FD; background: rgba(167, 139, 250, 0.12); border-color: rgba(167, 139, 250, 0.26); }}
+    .micro-tag.tone-emerald {{ color: #6EE7B7; background: rgba(52, 211, 153, 0.11); border-color: rgba(52, 211, 153, 0.24); }}
+    .micro-tag.tone-amber {{ color: #FCD34D; background: rgba(251, 191, 36, 0.11); border-color: rgba(251, 191, 36, 0.24); }}
+    .micro-tag.tone-rose {{ color: #F9A8D4; background: rgba(244, 114, 182, 0.11); border-color: rgba(244, 114, 182, 0.24); }}
+    .micro-tag.tone-cyan {{ color: #A5F3FC; background: rgba(34, 211, 238, 0.09); border-color: rgba(34, 211, 238, 0.20); }}
+    [data-theme="light"] .micro-tag.tone-sky {{ color: #0369A1; }}
+    [data-theme="light"] .micro-tag.tone-violet {{ color: #5B21B6; }}
+    [data-theme="light"] .micro-tag.tone-emerald {{ color: #047857; }}
+    [data-theme="light"] .micro-tag.tone-amber {{ color: #B45309; }}
+    [data-theme="light"] .micro-tag.tone-rose {{ color: #BE185D; }}
+    [data-theme="light"] .micro-tag.tone-cyan {{ color: #0E7490; }}
 
     .mkt-foot {{ gap: 0.55rem; }}
     .cid-box {{
@@ -2014,7 +2210,7 @@ def render_page(
         <span class="pulse-dot"></span>
         <span>{html.escape(status_banner)}</span>
       </div>
-      <h1 class="hero-title">{html.escape(hero_h1)}</h1>
+      <h1 class="hero-title">{hero_h1_html}</h1>
       <p class="hero-desc">{hero_sub}</p>
       <div class="metrics-strip">
         {metrics_html}
@@ -2334,9 +2530,15 @@ def build_llms_txt(site_url: str, items: list[dict]) -> str:
 
 
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#09090B"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#27272A" stroke-width="2"/>
-  <path d="M19 41 L32 18 L45 41 M24 47 L40 47" fill="none" stroke="#FAFAFA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="ag" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#ag)"/>
+  <path d="M19 41 L32 18 L45 41 M24 47 L40 47" fill="none" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 """
 
