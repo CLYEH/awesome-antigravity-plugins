@@ -116,6 +116,7 @@
 - 🟢 **[AGY Usage (`qiudai0627`)](https://github.com/qiudai0627/agy-usage)** — 纯本地实时额度与 Token 监控套件，集成 macOS 防刘海 Swift 悬浮胶囊、Windows 任务栏小组件、CLI `statusLine` 与 11 语言网页看板，支持 Gemini 与 Claude/GPT 双池独立倒计时。`Desktop HUD + CLI statusLine`
 - 🟢 **[usage (`aqua5230`)](https://github.com/aqua5230/usage)** — 纯本地无遥测的 macOS 顶部菜单栏与 Windows 系统托盘小工具，将 Antigravity、Claude Code、Codex 与 Grok CLI 的 5 小时/周配额、消耗速率与 HTML 成本报告固定在屏幕角落。`macOS / Windows Tray`
 - 🔵 **[AGY Capsule](https://github.com/Lumidarin/agy-capsule)** — 直接在 Antigravity 输入框（Composer）内嵌展示上下文占用、模型配额、Token 细分与生成速率指标。`Composer HUD`
+- 🔵 **[GravityBox](https://github.com/Enzoo404/gravitybox)** — 零改包伴侣，提供自适应输入框 HUD（`tok/s`、缓存命中率与上下文水位）、双语热汉化、5 小时/周配额、只读 SQLite 费用核算、四阶段安全切号与免 TUN 代理。`macOS / Win · HUD + Switcher`
 
 ### 交互式 MCP App 上下文与配额看板
 
