@@ -104,9 +104,7 @@
 - **[Antigravity Status Monitor](https://github.com/rimenine/antigravity-status-monitor)** — 实时追踪 Agent 执行阶段、Lifecycle Hooks 与上游连通性的 Sidecar，快速区分正常思考与静默卡顿。`Sidecar + Hooks`
 - **[Antigravity Context Card](https://github.com/Shawn1565/antigravity-context-card)** — 零侵入、仿 Claude Desktop 风格的原生 MCP App 侧边栏、纯标准库 `agy` CLI `statusLine` 与**个性化一键智能建议回复**插件：本地 SQLite 静默学习个人表达风格，实时生成 1 主建议 + 2 备选（支持桌面端一键 `Send`、窗格隔离 `tmux` `Alt+y` 填入及零 Key 复用 `agy` 订阅 / BYOK / Ollama），并同步追踪真实 512K 自动压缩余量（`512K · 1M native`）、`Messages` / `Thinking` / `Tool I/O` 拆分与缓存命中率。`MCP App + Hooks + CLI statusLine`
 - **[Context Lens](https://github.com/Bileneret/context-lens)** — 面向 Antigravity Desktop 的本地只读 MCP App（`ui://`）上下文窗口与提示缓存监控器：默认 `visibility: ["app"]` 零提示词开销，支持双上限显示（压缩预算 vs. 原生窗口）、基于 `node:sqlite` 的 `TopLevelTokenGroup` 精确拆分及 Gen 1/2/3 `transcript.jsonl` 回退、侧边栏 / 全局标签 / 可选聊天内卡片三种界面，以及一键 `updateModelContext()` 交接摘要。`MCP App (ui://)`
-||||||| dd318f4
 - **[Token Tracker](https://github.com/xzha0637-design/token-tracker)** — 本地只读零依赖 MCP App，提供各模型 Token 用量看板、Prompt 缓存保鲜倒计时、10 类上下文拆解、单步膨胀元凶定位、Turn-0 启动开销审计、0-LLM `/context`/`/token-usage`/`/codex` 秒出 Hook、终端 `statusLine`，以及 OpenAI Codex → Antigravity 按工作区一键迁移工作台。`MCP App` `Hooks` `Skill` `CLI statusLine`
-||||||| dd318f4
 - **[Antigravity Status Bar (`antigravity-status-bar`)](https://github.com/ballShell/antigravity-status-bar)** — 面向 Antigravity 2.0 桌面端的零 Token 纯只读实时侧边状态栏（直读本地 SQLite + Protobuf）：提供 Claude Code 风格分段上下文条与压缩阈值刻度、Prompt 缓存命中率与思考输出占比、等值 API 费用与多模型分布估算、后台命令与子代理实时日志监控以及可折叠 Checkpoints 时间线。`Aux Pane Sidecar`
 
 ### Antigravity IDE 侧边栏与配额面板
@@ -122,9 +120,7 @@
 - **[Statusline HUD (`linbo0518`)](https://github.com/linbo0518/antigravity-hud)** — 基于纯 Bash + `jq` 构建的自适应多行终端 `statusLine` 与交互式 `/hud` 配置插件。`CLI statusLine + Skill`
 - **[AGY HUD (`franksde`)](https://github.com/franksde/agy-hud)** — 轻量级 Antigravity CLI 状态插件，集中展示上下文用量、配额比例、当前模型信息与 Agent 运行态。`CLI statusLine`
 - **[Neuromancer](https://github.com/CountZero-ono/neuromancer)** — 零依赖纯 Python 3 终端 `statusLine`（兼容 Antigravity CLI `agy` 与 Claude Code），支持自适应 2/3 行布局、压缩后准确的上下文比例、Gemini/Argon/3P `5H` 与 `7D` 重置倒计时、Orchestrator（`Planner → Executor`）双模型展示、Git 状态、笔记本电源诊断与 3 套图标主题（`unicode` / `nerd` / `ascii`）。`CLI statusLine`
-||||||| dd318f4
 - **[gravity-hud](https://github.com/sb1733831438-maker/gravity-hud)** — 本地、非官方的 `agy` CLI 状态栏：显示模型、git、上下文与配额（含重置倒计时），并增量解析会话 transcript 展示当前工具、子 agent 与待办进度。零运行时依赖，不联网。`CLI statusLine`
-||||||| dd318f4
 - **[AGY HUD (`GabrielCabrera`)](https://github.com/GabrielCabrera/agy-hud)** — 基于纯 Bash 3.2+ 与单次无 `eval` `jq` 构建的 `agy` CLI 单行 `statusLine` 与动态终端标题栏（`title`）HUD（支持 macOS / Linux），提供按模型家族路由的 `5h`/周配额倒计时、上下文与提示词缓存命中率监控、多终端宽度自适应布局、无锁 TTL 缓存 Git 回退及 `nerd`/`unicode`/`ascii` 图标预设。`CLI statusLine + title`
 
 ---
