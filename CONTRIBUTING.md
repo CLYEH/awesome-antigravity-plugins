@@ -43,3 +43,15 @@ Before opening a Pull Request or Issue, please verify that the project meets the
 1. **双语同节同序**：请在 [`README.md`](./README.md) 与 [`README_CN.md`](./README_CN.md) 对应一级分类及 `###` 子分类下的**完全相同位置**同步补充英文与简体中文条目；若与已有插件同名，请补充作者后缀 `(\`github-handle\`)`。
 2. **单行精炼格式与安全图标**：行首标注权限与安全等级图标（`🟢` 标准沙箱扩展、`🔵` CDP 注入 / 系统级 GUI / 远程网关 / 多账号切换、`🟡` 客户端改包补丁或含预编译二进制、`🛡️` 官方认证），使用 ` — `（前后各留一个半角空格）连接名称与客观简介，破折号后的简介加标签长度控制在英文 **≤ 300 字符**、中文 **≤ 180 字符**；正文内不使用 `**加粗**` 或主观宣传用语（如「高人气」「最强」「终极」），句末统一保留**单个**反引号形态标签（如 `` `macOS · Aux Pane Sidecar + Skill` ``）。
 3. **本地一键校验**：提交前运行 `python3 scripts/validate.py`，确保双语章节级对齐、同名消歧、字数上限、标签规范与目录锚点 100% 通过校验。
+
+---
+
+## Listed Badge / 收录徽章
+
+If your plugin is listed in **Awesome Antigravity Plugins**, feel free to add the official badge to your repository's `README.md` (若你的插件已被收录，欢迎在仓库 `README.md` 顶部添加收录徽章)：
+
+[![Mentioned in Awesome Antigravity Plugins](https://img.shields.io/badge/Awesome-Antigravity%20Plugins-6366f1?logo=google&logoColor=white)](https://github.com/biTQ-m/awesome-antigravity-plugins)
+
+```markdown
+[![Mentioned in Awesome Antigravity Plugins](https://img.shields.io/badge/Awesome-Antigravity%20Plugins-6366f1?logo=google&logoColor=white)](https://github.com/biTQ-m/awesome-antigravity-plugins)
+```

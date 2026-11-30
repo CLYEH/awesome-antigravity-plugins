@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Awesome Antigravity Plugins Banner" />
+<img src="assets/banner.svg" width="100%" alt="Awesome Antigravity Plugins — Google Antigravity Sidecars, MCP Apps, HUDs, CLI Statuslines & Skills" />
 
-<br />
+<h1>Awesome Antigravity Plugins</h1>
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
 [![Plugins Curated](https://img.shields.io/badge/curated-190%2B%20plugins-6366f1.svg)](#contents)
@@ -12,7 +12,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-10b981.svg)](./CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0%201.0-f59e0b.svg)](./LICENSE)
 
-**English** · [简体中文](./README_CN.md)
+**English** · [简体中文](./README_CN.md) · [Web Directory](https://bitq-m.github.io/awesome-antigravity-plugins/)
 
 *A curated directory of open-source plugins, Auxiliary Pane UI sidecars, interactive MCP Apps, macOS/Desktop HUDs, CLI statuslines, multi-agent workflows, and official Marketplace extensions for **Google Antigravity (`agy` CLI & Antigravity 2.0 Desktop/IDE)**.*
 
@@ -429,6 +429,16 @@ Toggle plugins live at any time via **Customizations → Plugins** in the Deskto
 ## Contributing
 
 Contributions, new plugins, and category refinements are warmly welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md), run `python3 scripts/validate.py` to verify bilingual parity, or [open a Plugin Submission issue](../../issues/new?template=submit-plugin.yml) before submitting a Pull Request.
+
+### Listed Badge
+
+If your project is included in this directory, feel free to display the official badge in your `README.md`:
+
+[![Mentioned in Awesome Antigravity Plugins](https://img.shields.io/badge/Awesome-Antigravity%20Plugins-6366f1?logo=google&logoColor=white)](https://github.com/biTQ-m/awesome-antigravity-plugins)
+
+```markdown
+[![Mentioned in Awesome Antigravity Plugins](https://img.shields.io/badge/Awesome-Antigravity%20Plugins-6366f1?logo=google&logoColor=white)](https://github.com/biTQ-m/awesome-antigravity-plugins)
+```
 
 > **Disclaimer & Security Policy**: Community utilities that modify local client bundles (such as localization patches or environment patchers) are unofficial and used at your own discretion—always back up your installation first. Repositories containing malware, credential/token harvesters, bypass exploits, or hidden telemetry will never be accepted.
 

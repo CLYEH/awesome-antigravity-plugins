@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Awesome Antigravity Plugins Banner" />
+<img src="assets/banner.svg" width="100%" alt="Awesome Antigravity Plugins — Google Antigravity 插件、UI Sidecar、MCP App、HUD 与技能精选目录" />
 
-<br />
+<h1>Awesome Antigravity Plugins（精选插件目录）</h1>
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
 [![Plugins Curated](https://img.shields.io/badge/已收录-190%2B%20精选插件-6366f1.svg)](#目录导航)
@@ -12,7 +12,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-10b981.svg)](./CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0%201.0-f59e0b.svg)](./LICENSE)
 
-[English](./README.md) · **简体中文**
+[English](./README.md) · **简体中文** · [在线检索站](https://bitq-m.github.io/awesome-antigravity-plugins/zh/)
 
 *精选收录面向 **Google Antigravity（`agy` CLI & Antigravity 2.0 Desktop / IDE）** 的开源插件、右侧辅助面板（Aux Pane UI Sidecar）、交互式 MCP App、桌面灵动岛悬浮窗（HUD）、终端状态栏、多智能体工程流与官方应用市场扩展。*
 
@@ -429,6 +429,16 @@ chmod +x ./install.sh && ./install.sh
 ## 贡献与收录规范
 
 非常欢迎提交你开发的 Antigravity 插件、UI Sidecar、MCP App、终端状态栏或优化现有分类！提交 Pull Request 前请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md) 并运行 `python3 scripts/validate.py` 完成双语一致性校验，或直接通过 [提交插件 Issue 模板](../../issues/new?template=submit-plugin.yml) 推荐项目。
+
+### 收录徽章
+
+若你的项目已被本目录收录，欢迎在仓库 `README.md` 顶部展示官方收录徽章：
+
+[![Mentioned in Awesome Antigravity Plugins](https://img.shields.io/badge/Awesome-Antigravity%20Plugins-6366f1?logo=google&logoColor=white)](https://github.com/biTQ-m/awesome-antigravity-plugins)
+
+```markdown
+[![Mentioned in Awesome Antigravity Plugins](https://img.shields.io/badge/Awesome-Antigravity%20Plugins-6366f1?logo=google&logoColor=white)](https://github.com/biTQ-m/awesome-antigravity-plugins)
+```
 
 > **免责与安全收录说明**：涉及本地客户端包体修改的社区工具（如界面汉化补丁、客户端环境补丁等）均为非官方项目，请结合自身环境审慎评估并做好原文件备份。任何包含恶意代码、窃取凭据/Token、绕过安全限制或暗藏隐私上报的项目均不予收录。
 

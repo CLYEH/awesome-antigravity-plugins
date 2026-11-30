@@ -21,3 +21,6 @@ venv/
 *.swo
 *.tmp
 *.bak
+
+# Static site build output
+dist/
