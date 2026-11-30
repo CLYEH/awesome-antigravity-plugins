@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Zero-dependency bilingual SEO static site generator for Awesome Antigravity Plugins.
+"""Zero-dependency bilingual SEO & App-Store-grade static site generator for Awesome Antigravity Plugins.
 
 Compiles README.md (English) and README_CN.md (Simplified Chinese) into a fast,
-pre-rendered static HTML directory with:
-  - Semantic HTML5 (<main>, <section>, <article>, <h1>/<h2>/<h3>) for Googlebot
-  - Bilingual routes (/ and /zh/) with reciprocal hreflang & canonical tags
-  - Rich JSON-LD (@graph: WebSite + CollectionPage + ItemList + FAQPage)
-  - sitemap.xml (with xhtml:link alternates), robots.txt, llms.txt, and .nojekyll
-  - Optional Google Search Console verification tag via GOOGLE_SITE_VERIFICATION
-  - Progressive-enhancement instant search (?q=), tier filters, and Catalog ID copy
+pre-rendered static HTML directory featuring:
+  - Precision Carbon Dark & Alabaster Light dual theme (zero AI purple-gradient slop)
+  - 3-zone Bento cards with GitHub org/author avatars, monogram fallbacks, decomposed micro-tags,
+    clean disambiguated titles, one-click Catalog ID & git clone copy, and Grid/List view toggle
+  - Command-K (⌘K / /) instant search + capability surface pills + trust-tier filters + live scroll-spy
+  - Full static HTML5 pre-rendering for Googlebot + reciprocal hreflang + Canonical + OpenGraph
+  - Rich JSON-LD (@graph: WebSite + CollectionPage + ItemList + FAQPage), sitemap.xml, robots.txt, llms.txt
 """
 
 from __future__ import annotations
@@ -23,6 +23,7 @@ from pathlib import Path
 import re
 import shutil
 import unicodedata
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SITE_URL = "https://bitq-m.github.io/awesome-antigravity-plugins"
@@ -42,6 +43,8 @@ TABLE_ROW_RE = re.compile(
 REPO_LINK_IN_CELL_RE = re.compile(r"\[(?:Repo|源码)\]\((https://[^)]+)\)")
 INLINE_CODE_RE = re.compile(r"`([^`]+)`")
 INLINE_LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)]+)\)")
+INLINE_BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
+PAREN_DISAMBIG_RE = re.compile(r"^(.*?)\s*\(`([^`]+)`\)\s*$")
 
 SKIP_SECTIONS = {
     "Contents",
@@ -61,12 +64,53 @@ SKIP_SECTIONS = {
 }
 
 TIER_META = {
-    "🛡️": {"key": "official", "en": "Official / Verified", "zh": "官方 / 认证伙伴"},
-    "🟢": {"key": "standard", "en": "Standard Sandboxed", "zh": "标准沙箱插件"},
-    "🔵": {"key": "extended", "en": "Extended Scope / Bridge", "zh": "扩展边界 / 桥接"},
-    "🟡": {"key": "patcher", "en": "Client Patcher / Binary", "zh": "客户端补丁 / 二进制"},
-    "🔴": {"key": "alert", "en": "Audit / Link Alert", "zh": "链接异常 / 待巡检"},
+    "🛡️": {
+        "key": "official",
+        "en": "Verified",
+        "en_full": "Official / Verified Partner",
+        "zh": "官方认证",
+        "zh_full": "官方及认证合作伙伴扩展",
+    },
+    "🟢": {
+        "key": "standard",
+        "en": "Sandboxed",
+        "en_full": "Standard Sandboxed Surface",
+        "zh": "标准沙箱",
+        "zh_full": "基于官方插件标准沙箱构建",
+    },
+    "🔵": {
+        "key": "extended",
+        "en": "Extended",
+        "en_full": "Extended Runtime / Bridge",
+        "zh": "扩展桥接",
+        "zh_full": "跨进程桥接 / 系统 GUI / CDP 增强",
+    },
+    "🟡": {
+        "key": "patcher",
+        "en": "Patcher",
+        "en_full": "Client Bundle Patcher / Binary",
+        "zh": "客户端补丁",
+        "zh_full": "涉及客户端包体修改或含预编译二进制",
+    },
+    "🔴": {
+        "key": "alert",
+        "en": "Audit",
+        "en_full": "Link / Security Audit Pending",
+        "zh": "待巡检",
+        "zh_full": "仓库暂时不可达或待安全复核",
+    },
 }
+
+MONOCHROME_HUES = [
+    ("#0EA5E9", "#0369A1"),
+    ("#10B981", "#047857"),
+    ("#F59E0B", "#B45309"),
+    ("#6366F1", "#4338CA"),
+    ("#EC4899", "#BE185D"),
+    ("#14B8A6", "#0F766E"),
+    ("#8B5CF6", "#6D28D9"),
+    ("#F97316", "#C2410C"),
+]
 
 
 def slugify(heading: str) -> str:
@@ -99,8 +143,12 @@ def render_inline_md(text: str) -> str:
         url = html.escape(m.group(2), quote=True)
         return save_token(f'<a href="{url}" target="_blank" rel="noopener">{label}</a>')
 
+    def repl_bold(m: re.Match[str]) -> str:
+        return save_token(f"<strong>{html.escape(m.group(1))}</strong>")
+
     staged = INLINE_CODE_RE.sub(repl_code, text)
     staged = INLINE_LINK_RE.sub(repl_link, staged)
+    staged = INLINE_BOLD_RE.sub(repl_bold, staged)
     escaped = html.escape(staged)
     for idx, tok in enumerate(tokens):
         escaped = escaped.replace(f"\x00TOK{idx}\x00", tok)
@@ -111,6 +159,69 @@ def strip_md(text: str) -> str:
     cleaned = INLINE_LINK_RE.sub(r"\1", text)
     cleaned = INLINE_CODE_RE.sub(r"\1", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def split_display_name(raw_name: str) -> tuple[str, str]:
+    r"""Extract clean display title and optional disambiguation slug from `Name (\`slug\`)`."""
+    m = PAREN_DISAMBIG_RE.match(raw_name.strip())
+    if m:
+        return m.group(1).strip(), m.group(2).strip()
+    return raw_name.replace("`", "").strip(), ""
+
+
+def parse_github_owner_repo(url: str) -> tuple[str, str]:
+    if not url:
+        return "", ""
+    parsed = urlparse(url)
+    if parsed.netloc.lower() != "github.com":
+        return "", ""
+    parts = [p for p in parsed.path.strip("/").split("/") if p]
+    if len(parts) >= 2:
+        return parts[0], parts[1]
+    return "", ""
+
+
+def compute_monogram(title: str) -> str:
+    words = re.findall(r"[A-Za-z0-9]+", title)
+    if len(words) >= 2:
+        if words[0].upper() in {"AGY", "ANTIGRAVITY", "GOOGLE"} and len(words) >= 3:
+            return (words[1][0] + words[2][0]).upper()
+        return (words[0][0] + words[1][0]).upper()
+    if words:
+        return words[0][:2].upper()
+    for ch in title:
+        if ch.strip():
+            return ch
+    return "AG"
+
+
+def split_micro_tags(tag_str: str) -> list[str]:
+    if not tag_str:
+        return []
+    parts: list[str] = []
+    for chunk in re.split(r"\s*[·+]\s*", tag_str):
+        cleaned = chunk.strip()
+        if cleaned:
+            parts.append(cleaned)
+    return parts[:4]
+
+
+def detect_surfaces(item: dict) -> list[str]:
+    blob = f"{item['tag']} {item['category']} {item['subcategory']} {item['desc_plain']}".lower()
+    surfaces: list[str] = []
+    if item["kind"] == "marketplace":
+        surfaces.append("marketplace")
+    if "sidecar" in blob or "aux pane" in blob or "aux_pane" in blob or "辅助面板" in blob or "辅助栏" in blob:
+        surfaces.append("sidecar")
+    if "mcp app" in blob or "ui://" in blob or "mcp server" in blob or "mcp" in blob:
+        surfaces.append("mcp")
+    if "hud" in blob or "statusline" in blob or "status line" in blob or "灵动岛" in blob or "状态栏" in blob or "悬浮窗" in blob:
+        surfaces.append("hud")
+    if "skill" in blob or "subagent" in blob or "swarm" in blob or "技能" in blob or "智能体" in blob:
+        surfaces.append("skills")
+    if "theme" in blob or "zh-" in blob or "rtl" in blob or "汉化" in blob or "主题" in blob or "localization" in blob:
+        surfaces.append("themes")
+    return surfaces
 
 
 def parse_catalog(readme_path: Path) -> tuple[list[dict], list[dict], Counter[str]]:
@@ -143,7 +254,7 @@ def parse_catalog(readme_path: Path) -> tuple[list[dict], list[dict], Counter[st
             if level == "##":
                 in_skip_h2 = False
                 current_h2 = {
-                    "title": title,
+                    "title": title.replace("`", ""),
                     "slug": slug,
                     "intro": "",
                     "groups": [],
@@ -157,7 +268,7 @@ def parse_catalog(readme_path: Path) -> tuple[list[dict], list[dict], Counter[st
                 current_h2["groups"].append(current_group)
             elif level == "###" and not in_skip_h2 and current_h2 is not None:
                 current_group = {
-                    "title": title,
+                    "title": title.replace("`", ""),
                     "slug": slug,
                     "items": [],
                 }
@@ -181,7 +292,7 @@ def parse_catalog(readme_path: Path) -> tuple[list[dict], list[dict], Counter[st
 
         bm = BULLET_RE.match(line)
         if bm:
-            icon, name, url, repo_override, raw_desc = (
+            icon, raw_name, url, repo_override, raw_desc = (
                 bm.group(1),
                 bm.group(2).strip(),
                 bm.group(3).strip(),
@@ -194,21 +305,33 @@ def parse_catalog(readme_path: Path) -> tuple[list[dict], list[dict], Counter[st
             else:
                 desc_body, tag = raw_desc, ""
 
+            clean_title, disambig = split_display_name(raw_name)
+            gh_source = repo_override or url
+            owner, repo_name = parse_github_owner_repo(gh_source)
+            subtitle_slug = f"{owner}/{repo_name}" if owner and repo_name else urlparse(url).netloc
+
             item = {
                 "kind": "community",
                 "icon": icon,
                 "tier_key": TIER_META[icon]["key"],
-                "name": name,
+                "name": clean_title,
+                "raw_name": raw_name,
+                "disambig": disambig,
+                "subtitle": subtitle_slug,
+                "owner": owner,
+                "repo_name": repo_name,
                 "url": url,
-                "repo_url": repo_override,
+                "repo_url": repo_override or (url if owner else ""),
                 "catalog_id": "",
                 "extra_ids": "",
                 "desc_html": render_inline_md(desc_body),
                 "desc_plain": strip_md(desc_body),
                 "tag": tag,
+                "micro_tags": split_micro_tags(tag),
                 "category": current_h2["title"],
                 "subcategory": current_group["title"],
             }
+            item["surfaces"] = detect_surfaces(item)
             current_group["items"].append(item)
             flat_items.append(item)
             tier_counts[icon] += 1
@@ -216,7 +339,7 @@ def parse_catalog(readme_path: Path) -> tuple[list[dict], list[dict], Counter[st
 
         tm = TABLE_ROW_RE.match(line)
         if tm:
-            name, catalog_id, extra_cell, highlights = (
+            raw_name, catalog_id, extra_cell, highlights = (
                 tm.group(1).strip(),
                 tm.group(2).strip(),
                 tm.group(3).strip(),
@@ -225,12 +348,21 @@ def parse_catalog(readme_path: Path) -> tuple[list[dict], list[dict], Counter[st
             repo_m = REPO_LINK_IN_CELL_RE.search(extra_cell)
             repo_url = repo_m.group(1) if repo_m else ""
             extra_clean = REPO_LINK_IN_CELL_RE.sub("", extra_cell).strip(" ()*（），,")
+            clean_title, disambig = split_display_name(raw_name)
+            owner, repo_name = parse_github_owner_repo(repo_url)
+            is_official_ns = catalog_id.startswith("antigravity-plugins-official/")
+            vendor_label = "Google Official" if is_official_ns else "Verified Partner"
 
             item = {
                 "kind": "marketplace",
                 "icon": "🛡️",
                 "tier_key": "official",
-                "name": name,
+                "name": clean_title,
+                "raw_name": raw_name,
+                "disambig": disambig,
+                "subtitle": f"{owner}/{repo_name}" if owner else vendor_label,
+                "owner": owner or ("google" if is_official_ns else ""),
+                "repo_name": repo_name,
                 "url": repo_url or REPO_URL,
                 "repo_url": repo_url,
                 "catalog_id": catalog_id,
@@ -238,14 +370,15 @@ def parse_catalog(readme_path: Path) -> tuple[list[dict], list[dict], Counter[st
                 "desc_html": render_inline_md(highlights),
                 "desc_plain": strip_md(highlights),
                 "tag": "Marketplace",
+                "micro_tags": ["Official" if is_official_ns else "Partner", "Marketplace"],
                 "category": current_h2["title"],
                 "subcategory": current_group["title"],
             }
+            item["surfaces"] = detect_surfaces(item)
             current_group["items"].append(item)
             flat_items.append(item)
             tier_counts["🛡️"] += 1
 
-    # Prune empty default groups when H2 immediately opens with H3s
     for cat in categories:
         cat["groups"] = [g for g in cat["groups"] if g["items"]]
         cat["count"] = sum(len(g["items"]) for g in cat["groups"])
@@ -371,6 +504,78 @@ def build_json_ld(
     return json.dumps(graph, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
+SHIELD_SVG = (
+    '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
+    '<path d="M8 1.3L2.6 3.5v4.1c0 3.45 2.3 6.58 5.4 7.4 3.1-.82 5.4-3.95 5.4-7.4V3.5L8 1.3z" '
+    'stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>'
+    '<path d="M5.7 8.1l1.55 1.55L10.5 6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
+    "</svg>"
+)
+
+COPY_SVG = (
+    '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
+    '<rect x="5.2" y="5.2" width="8.3" height="8.3" rx="1.8" stroke="currentColor" stroke-width="1.4"/>'
+    '<path d="M3.5 10.8H3A1.5 1.5 0 011.5 9.3V3A1.5 1.5 0 013 1.5h6.3A1.5 1.5 0 0110.8 3v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>'
+    "</svg>"
+)
+
+CHECK_SVG = (
+    '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
+    '<path d="M3.2 8.4l3.1 3.1 6.5-6.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>'
+    "</svg>"
+)
+
+ARROW_UP_RIGHT_SVG = (
+    '<svg class="ext-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
+    '<path d="M4.5 11.5L11.5 4.5M5.8 4.5h5.7v5.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
+    "</svg>"
+)
+
+
+def title_with_arrow(name: str) -> str:
+    """Bind the external-link arrow to the final word so it never orphans on a new line."""
+    parts = name.rsplit(" ", 1)
+    if len(parts) == 2:
+        return f'{html.escape(parts[0])} <span class="tail-nw">{html.escape(parts[1])}{ARROW_UP_RIGHT_SVG}</span>'
+    return f'<span class="tail-nw">{html.escape(name)}{ARROW_UP_RIGHT_SVG}</span>'
+
+
+def render_avatar_html(item: dict, seq: int) -> str:
+    mono = html.escape(compute_monogram(item["name"]))
+    c1, c2 = MONOCHROME_HUES[seq % len(MONOCHROME_HUES)]
+    owner = item["owner"]
+    if owner:
+        avatar_url = f"https://github.com/{html.escape(owner, quote=True)}.png?size=80"
+        return (
+            f'<div class="card-icon" style="--mono-a:{c1};--mono-b:{c2}">'
+            f'<img src="{avatar_url}" alt="" width="38" height="38" loading="lazy" decoding="async" '
+            f'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'" />'
+            f'<span class="mono-fallback" style="display:none">{mono}</span>'
+            f"</div>"
+        )
+    return (
+        f'<div class="card-icon" style="--mono-a:{c1};--mono-b:{c2}">'
+        f'<span class="mono-fallback">{mono}</span>'
+        f"</div>"
+    )
+
+
+def render_tier_badge(icon: str, is_zh: bool) -> str:
+    meta = TIER_META[icon]
+    label = meta["zh"] if is_zh else meta["en"]
+    tooltip = meta["zh_full"] if is_zh else meta["en_full"]
+    key = meta["key"]
+    if key == "official":
+        return (
+            f'<span class="trust-pill tier-{key}" title="{html.escape(tooltip, quote=True)}">'
+            f"{SHIELD_SVG}<span>{html.escape(label)}</span></span>"
+        )
+    return (
+        f'<span class="trust-pill tier-{key}" title="{html.escape(tooltip, quote=True)}">'
+        f'<i class="status-dot"></i><span>{html.escape(label)}</span></span>'
+    )
+
+
 def render_page(
     *,
     lang: str,
@@ -390,6 +595,7 @@ def render_page(
     total = len(items)
     comm_count = sum(1 for i in items if i["kind"] == "community")
     mkt_count = sum(1 for i in items if i["kind"] == "marketplace")
+    cat_total = len(categories)
 
     if is_zh:
         title = f"Awesome Antigravity Plugins — {total}+ Google Antigravity 插件、Sidecar、HUD 与技能目录"
@@ -401,32 +607,54 @@ def render_page(
             "Google Antigravity, Antigravity 插件, Antigravity Plugins, agy CLI, Antigravity 2.0, "
             "UI Sidecar, MCP App, Antigravity HUD, Antigravity 汉化, Antigravity Skills, Awesome Antigravity"
         )
-        eyebrow = "GOOGLE ANTIGRAVITY 开源生态索引"
-        h1_html = 'Awesome <span>Antigravity</span> Plugins'
-        subtitle = (
-            f"面向 <strong>Google Antigravity（<code>agy</code> CLI &amp; Antigravity 2.0 Desktop / IDE）</strong> 的精选插件检索目录——"
-            f"涵盖 {comm_count} 个开源社区扩展与 {mkt_count} 个官方认证 Marketplace 插件，支持每小时 PR 校验与每日安全扫描。"
+        status_banner = f"已收录 {total} 款扩展 · 每小时 PR 自动巡检 · 每日安全扫描"
+        hero_h1 = "Google Antigravity 精选插件目录"
+        hero_sub = (
+            "面向 <strong>Antigravity 2.0 Desktop / IDE</strong> 与 <strong><code>agy</code> CLI</strong> 的开源扩展生态索引。"
+            "一站检索右侧辅助栏 Sidecar、交互式 MCP App、macOS 灵动岛 HUD、CLI 状态栏、智能体技能与官方认证插件。"
         )
-        search_placeholder = "搜索 190+ 插件名称、功能关键词、Catalog ID 或标签（按 / 聚焦）…"
-        filter_all = f"全部 ({total})"
-        star_cta = "在 GitHub 点亮 Star"
-        submit_cta = "提交新插件"
-        switch_label = "English"
-        switch_href = en_url
-        toc_heading = "分类导航"
-        empty_msg = "未找到匹配的插件，请尝试其他关键词或切换安全等级筛选。"
-        copy_label = "复制 ID"
+        metrics = [
+            (str(total), "总计收录扩展"),
+            (str(comm_count), "开源社区仓库"),
+            (str(mkt_count), "官方与伙伴插件"),
+            (str(cat_total), "核心技术领域"),
+        ]
+        search_placeholder = "搜索插件名称、能力描述、作者、Catalog ID… "
+        surface_pills = [
+            ("all", "全部扩展"),
+            ("sidecar", "辅助栏 Sidecar"),
+            ("mcp", "MCP 应用与服务"),
+            ("hud", "HUD 与状态栏"),
+            ("skills", "Skills 与智能体"),
+            ("marketplace", "官方应用市场"),
+            ("themes", "主题与多语言"),
+        ]
+        scope_all = "全部等级"
+        nav_install = "快速安装"
+        star_cta = "GitHub Star"
+        submit_cta = "提交插件"
+        toc_heading = "分类索引"
+        showing_tpl = "共展示 {n} 款扩展"
+        empty_title = "没有找到匹配的插件"
+        empty_msg = "请尝试更换搜索词，或点击下方按钮重置筛选条件。"
+        reset_btn = "重置所有筛选"
+        copy_id_label = "复制 ID"
+        clone_label = "复制安装"
         copied_label = "已复制"
-        repo_badge_label = "源码仓库"
-        install_title = "快速安装与常见问题"
+        source_label = "源码"
+        install_heading = "30 秒快速上手与常见问题"
+        install_sub = "支持从 Antigravity 2.0 内置应用市场一键安装，或直接克隆至本地插件目录实时热加载。"
+        mkt_box_title = "方式一 · 内置应用市场（官方与认证伙伴）"
+        mkt_box_desc = "打开 Antigravity 2.0 桌面端 <strong>Customizations → Plugins</strong>，粘贴卡片底部的 <code>Catalog ID</code> 即可一键启用。"
+        cli_box_title = "方式二 · 开源社区插件（本地热加载）"
         faq_cards = [
             (
                 "什么是 Google Antigravity 插件（plugin.json）？",
-                "在 Antigravity 2.0 与 <code>agy</code> CLI 中，<code>plugin.json</code> 将右侧辅助面板 <code>sidecars/</code>、交互式 <code>MCP App</code>（<code>ui://</code>）、<code>skills/</code>、<code>mcp_config.json</code>、<code>hooks.json</code>、<code>rules/AGENTS.md</code> 与 <code>agents/</code> 封装为可一键启停的独立命名空间单元。",
+                "在 Antigravity 2.0 与 <code>agy</code> CLI 中，<code>plugin.json</code> 将右侧辅助栏 <code>sidecars/</code>、交互式 <code>MCP App</code>（<code>ui://</code>）、<code>skills/</code>、<code>mcp_config.json</code>、<code>hooks.json</code>、<code>rules/AGENTS.md</code> 与 <code>agents/</code> 封装为可整体启停的独立命名空间单元。",
             ),
             (
-                "如何安装社区插件与内置应用市场扩展？",
-                "内置市场扩展可在桌面端 <strong>Customizations → Plugins</strong> 搜索 <code>Catalog ID</code> 一键安装；社区插件可放入 <code>~/.gemini/config/plugins/&lt;dir&gt;/</code> 或项目级 <code>.agents/plugins/&lt;dir&gt;/</code>（或执行仓库内的 <code>./install.sh</code>），再通过 <code>agy plugin enable</code> 即时启用。",
+                "四个安全与权限等级标签分别代表什么？",
+                "<strong>官方认证</strong>代表 Google 第一方及官方市场认证伙伴；<strong>标准沙箱</strong>代表纯源码可审计且仅使用标准扩展接口；<strong>扩展桥接</strong>涉及运行时 CDP 增强、系统级 GUI 或外部网关；<strong>客户端补丁</strong>涉及修改本地安装包体（升级前建议备份）。",
             ),
         ]
     else:
@@ -439,33 +667,55 @@ def render_page(
             "Google Antigravity, Antigravity plugins, Awesome Antigravity Plugins, agy CLI, Antigravity 2.0, "
             "Antigravity IDE, UI Sidecar, MCP Apps, Antigravity HUD, Antigravity statusline, Antigravity skills, MCP server"
         )
-        eyebrow = "GOOGLE ANTIGRAVITY ECOSYSTEM DIRECTORY"
-        h1_html = 'Awesome <span>Antigravity</span> Plugins'
-        subtitle = (
-            f"Searchable directory of <strong>{comm_count} open-source community plugins</strong> and "
-            f"<strong>{mkt_count} official &amp; partner Marketplace extensions</strong> for "
-            "<strong>Google Antigravity (<code>agy</code> CLI &amp; Antigravity 2.0 Desktop/IDE)</strong>, backed by hourly PR triage and daily security scans."
+        status_banner = f"{total} Curated Extensions · Hourly PR Triage · Daily Security Audit"
+        hero_h1 = "Awesome Antigravity Plugins"
+        hero_sub = (
+            "The open-source ecosystem directory for <strong>Google Antigravity 2.0 Desktop/IDE</strong> and "
+            "<strong><code>agy</code> CLI</strong>—indexing Auxiliary Pane UI sidecars, interactive MCP Apps, "
+            "Dynamic Island HUDs, statuslines, skills, and verified Marketplace bundles."
         )
-        search_placeholder = "Search 190+ plugins, UI sidecars, HUDs, Catalog IDs, or tags (press / to focus)..."
-        filter_all = f"All ({total})"
+        metrics = [
+            (str(total), "Indexed Extensions"),
+            (str(comm_count), "Open-Source Repos"),
+            (str(mkt_count), "Marketplace Bundles"),
+            (str(cat_total), "Ecosystem Categories"),
+        ]
+        search_placeholder = "Search plugins, UI sidecars, HUDs, authors, or Catalog IDs..."
+        surface_pills = [
+            ("all", "All Extensions"),
+            ("sidecar", "UI Sidecars"),
+            ("mcp", "MCP Apps & Servers"),
+            ("hud", "HUDs & Statuslines"),
+            ("skills", "Skills & Agents"),
+            ("marketplace", "Marketplace"),
+            ("themes", "Themes & i18n"),
+        ]
+        scope_all = "All Scopes"
+        nav_install = "Quickstart"
         star_cta = "Star on GitHub"
-        submit_cta = "Submit a Plugin"
-        switch_label = "简体中文"
-        switch_href = zh_url
+        submit_cta = "Submit Plugin"
         toc_heading = "Categories"
-        empty_msg = "No matching plugins found. Try another keyword or reset the security tier filter."
-        copy_label = "Copy ID"
-        copied_label = "Copied!"
-        repo_badge_label = "Repo"
-        install_title = "Quick Install & Ecosystem FAQ"
+        showing_tpl = "Showing {n} extensions"
+        empty_title = "No matching extensions"
+        empty_msg = "Try broadening your search query or resetting the active filters."
+        reset_btn = "Reset all filters"
+        copy_id_label = "Copy ID"
+        clone_label = "Clone"
+        copied_label = "Copied"
+        source_label = "Source"
+        install_heading = "Quick Install & Ecosystem Guide"
+        install_sub = "Install verified bundles in one click inside Antigravity 2.0 Desktop, or drop open-source plugins into your local config directory."
+        mkt_box_title = "01 · Official Marketplace Extensions"
+        mkt_box_desc = "Open <strong>Customizations → Plugins</strong> in Antigravity 2.0 Desktop and paste any card's <code>Catalog ID</code> for instant one-click installation."
+        cli_box_title = "02 · Open-Source Community Plugins"
         faq_cards = [
             (
                 "What is a Google Antigravity Plugin (plugin.json)?",
-                "In Google Antigravity, a <code>plugin.json</code> bundle packages Auxiliary Pane <code>sidecars/</code>, interactive <code>MCP Apps</code> (<code>ui://</code>), <code>skills/&lt;name&gt;/SKILL.md</code>, <code>mcp_config.json</code>, <code>hooks.json</code>, <code>rules/AGENTS.md</code>, and <code>agents/</code> into one live-toggleable unit.",
+                "A <code>plugin.json</code> bundle packages Auxiliary Pane <code>sidecars/</code>, interactive <code>MCP Apps</code> (<code>ui://</code>), <code>skills/&lt;name&gt;/SKILL.md</code>, <code>mcp_config.json</code>, <code>hooks.json</code>, <code>rules/AGENTS.md</code>, and <code>agents/</code> into one live-toggleable unit.",
             ),
             (
-                "How do I install community plugins & Marketplace extensions?",
-                "Open <strong>Customizations → Plugins</strong> in Antigravity 2.0 Desktop to install Marketplace extensions by <code>Catalog ID</code>, or clone community plugins into <code>~/.gemini/config/plugins/&lt;plugin-dir&gt;/</code> (or <code>.agents/plugins/</code>) and toggle with <code>agy plugin enable</code>.",
+                "How are extensions security-triaged?",
+                "Every listed repository undergoes automated daily reachability, license, and commit-diff checks. Cards clearly distinguish <strong>Verified</strong> vendor bundles, <strong>Sandboxed</strong> official-surface plugins, <strong>Extended</strong> runtime bridges, and <strong>Patcher</strong> utilities.",
             ),
         ]
 
@@ -485,39 +735,56 @@ def render_page(
         iso_date=iso_date,
     )
 
-    # Filter buttons
-    filter_btns = [
-        f'<button type="button" class="chip active" data-tier="all">{html.escape(filter_all)}</button>'
+    metrics_html = "".join(
+        f'<div class="metric-item"><span class="metric-val">{html.escape(v)}</span><span class="metric-lbl">{html.escape(lbl)}</span></div>'
+        for v, lbl in metrics
+    )
+
+    surface_btns = "".join(
+        f'<button type="button" class="surface-pill{" active" if idx == 0 else ""}" data-surface="{key}">{html.escape(lbl)}</button>'
+        for idx, (key, lbl) in enumerate(surface_pills)
+    )
+
+    scope_btns = [
+        f'<button type="button" class="scope-btn active" data-tier="all">{html.escape(scope_all)}</button>'
     ]
     for icon in ("🛡️", "🟢", "🔵", "🟡"):
-        cnt = tier_counts[icon]
-        if cnt:
+        if tier_counts[icon]:
             meta = TIER_META[icon]
             lbl = meta["zh"] if is_zh else meta["en"]
-            filter_btns.append(
-                f'<button type="button" class="chip" data-tier="{meta["key"]}">{icon} {html.escape(lbl)} ({cnt})</button>'
+            scope_btns.append(
+                f'<button type="button" class="scope-btn" data-tier="{meta["key"]}">'
+                f'<i class="dot dot-{meta["key"]}"></i>{html.escape(lbl)} <span class="cnt">{tier_counts[icon]}</span>'
+                f"</button>"
             )
 
-    # Sidebar TOC & Main Sections
     toc_links: list[str] = []
     section_blocks: list[str] = []
     item_seq = 0
 
-    for cat in categories:
+    for cat_idx, cat in enumerate(categories):
         cat_slug = html.escape(cat["slug"], quote=True)
+        nav_active_cls = " active" if cat_idx == 0 else ""
         toc_links.append(
-            f'<a href="#{cat_slug}" class="toc-link"><span>{html.escape(cat["title"])}</span><small>{cat["count"]}</small></a>'
+            f'<a href="#{cat_slug}" class="nav-item{nav_active_cls}" data-target="{cat_slug}">'
+            f'<span class="nav-label">{html.escape(cat["title"])}</span>'
+            f'<span class="nav-count" data-cat-count="{cat_slug}">{cat["count"]}</span>'
+            f"</a>"
         )
 
-        group_html_parts: list[str] = []
+        group_blocks: list[str] = []
         for grp in cat["groups"]:
             cards_html: list[str] = []
             for it in grp["items"]:
                 item_seq += 1
-                tier_label = TIER_META[it["icon"]]["zh" if is_zh else "en"]
+                avatar_html = render_avatar_html(it, item_seq)
+                tier_html = render_tier_badge(it["icon"], is_zh)
+                surfaces_attr = " ".join(it["surfaces"])
                 search_blob = " ".join(
                     [
                         it["name"],
+                        it["raw_name"],
+                        it["subtitle"],
                         it["desc_plain"],
                         it["tag"],
                         it["catalog_id"],
@@ -529,89 +796,132 @@ def render_page(
 
                 if it["kind"] == "marketplace":
                     cid_esc = html.escape(it["catalog_id"])
-                    repo_html = (
-                        f'<a class="ext-link" href="{html.escape(it["repo_url"], quote=True)}" target="_blank" rel="noopener">{repo_badge_label} ↗</a>'
+                    cid_parts = it["catalog_id"].split("/")
+                    if len(cid_parts) == 3:
+                        ns_short = "official" if "official" in cid_parts[0] else "partners"
+                        cid_display_html = f'<span class="cid-ns">{ns_short}/</span>{html.escape(cid_parts[2])}'
+                    else:
+                        cid_display_html = cid_esc
+                    primary_href = it["repo_url"] or ""
+                    title_inner = (
+                        f'<a class="card-link" href="{html.escape(primary_href, quote=True)}" target="_blank" rel="noopener">'
+                        f"{title_with_arrow(it['name'])}</a>"
+                        if primary_href
+                        else f'<span class="card-link-static">{html.escape(it["name"])}</span>'
+                    )
+                    source_link_html = (
+                        f'<a class="subtle-action" href="{html.escape(it["repo_url"], quote=True)}" target="_blank" rel="noopener">{source_label} ↗</a>'
                         if it["repo_url"]
                         else ""
                     )
-                    extra_html = (
-                        f'<span class="extra-ids">{html.escape(it["extra_ids"])}</span>'
+                    extra_badge = (
+                        f'<span class="extra-count" title="{html.escape(it["extra_ids"], quote=True)}">{html.escape(it["extra_ids"])}</span>'
                         if it["extra_ids"]
                         else ""
                     )
-                    title_inner = (
-                        f'<a href="{html.escape(it["repo_url"], quote=True)}" target="_blank" rel="noopener">{html.escape(it["name"])}</a>'
-                        if it["repo_url"]
-                        else html.escape(it["name"])
-                    )
                     cards_html.append(
-                        f'<article id="item-{item_seq}" class="card marketplace" data-tier="{it["tier_key"]}" data-search="{html.escape(search_blob, quote=True)}">'
-                        f'<div class="card-top">'
-                        f'<span class="tier-icon" title="{html.escape(tier_label, quote=True)}">{it["icon"]}</span>'
+                        f'<article id="item-{item_seq}" class="plugin-card is-marketplace" '
+                        f'data-tier="{it["tier_key"]}" data-surfaces="{html.escape(surfaces_attr, quote=True)}" '
+                        f'data-search="{html.escape(search_blob, quote=True)}">'
+                        f'<div class="card-head">'
+                        f"{avatar_html}"
+                        f'<div class="card-title-group">'
                         f'<h4 class="card-title">{title_inner}</h4>'
-                        f"{repo_html}"
-                        f'<span class="tag-pill mkt">Marketplace</span>'
+                        f'<div class="card-sub" title="{html.escape(it["subtitle"], quote=True)}">{html.escape(it["subtitle"])}</div>'
                         f"</div>"
-                        f'<p class="card-desc">{it["desc_html"]}</p>'
-                        f'<div class="catalog-bar">'
-                        f'<code class="catalog-id">{cid_esc}</code>'
-                        f"{extra_html}"
-                        f'<button type="button" class="copy-btn" data-copy="{cid_esc}">{copy_label}</button>'
+                        f"{tier_html}"
+                        f"</div>"
+                        f'<p class="card-body">{it["desc_html"]}</p>'
+                        f'<div class="card-foot mkt-foot">'
+                        f'<div class="cid-box" title="{cid_esc}">'
+                        f'<code class="cid-code">{cid_display_html}</code>'
+                        f"{extra_badge}"
+                        f"</div>"
+                        f'<div class="foot-actions">'
+                        f"{source_link_html}"
+                        f'<button type="button" class="action-copy" data-copy="{cid_esc}" title="{cid_esc}">'
+                        f'{COPY_SVG}<span class="btn-txt">{copy_id_label}</span></button>'
+                        f"</div>"
                         f"</div>"
                         f"</article>"
                     )
                 else:
-                    repo_html = (
-                        f'<a class="ext-link" href="{html.escape(it["repo_url"], quote=True)}" target="_blank" rel="noopener">{repo_badge_label} ↗</a>'
-                        if it["repo_url"]
+                    micro_html = "".join(
+                        f'<span class="micro-tag">{html.escape(t)}</span>'
+                        for t in it["micro_tags"][:3]
+                    )
+                    clone_cmd = (
+                        f"git clone {it['repo_url']}.git"
+                        if it["repo_url"] and it["repo_url"].startswith("https://github.com/")
                         else ""
                     )
-                    tag_html = (
-                        f'<span class="tag-pill">{html.escape(it["tag"])}</span>'
-                        if it["tag"]
+                    clone_btn_html = (
+                        f'<button type="button" class="action-copy ghost" data-copy="{html.escape(clone_cmd, quote=True)}" '
+                        f'title="{html.escape(clone_cmd, quote=True)}">'
+                        f'{COPY_SVG}<span class="btn-txt">{clone_label}</span></button>'
+                        if clone_cmd
                         else ""
                     )
                     cards_html.append(
-                        f'<article id="item-{item_seq}" class="card" data-tier="{it["tier_key"]}" data-search="{html.escape(search_blob, quote=True)}">'
-                        f'<div class="card-top">'
-                        f'<span class="tier-icon" title="{html.escape(tier_label, quote=True)}">{it["icon"]}</span>'
-                        f'<h4 class="card-title"><a href="{html.escape(it["url"], quote=True)}" target="_blank" rel="noopener">{html.escape(it["name"])}</a></h4>'
-                        f"{repo_html}"
-                        f"{tag_html}"
+                        f'<article id="item-{item_seq}" class="plugin-card" '
+                        f'data-tier="{it["tier_key"]}" data-surfaces="{html.escape(surfaces_attr, quote=True)}" '
+                        f'data-search="{html.escape(search_blob, quote=True)}">'
+                        f'<div class="card-head">'
+                        f"{avatar_html}"
+                        f'<div class="card-title-group">'
+                        f'<h4 class="card-title">'
+                        f'<a class="card-link" href="{html.escape(it["url"], quote=True)}" target="_blank" rel="noopener">'
+                        f"{title_with_arrow(it['name'])}</a></h4>"
+                        f'<div class="card-sub" title="{html.escape(it["subtitle"], quote=True)}">{html.escape(it["subtitle"])}</div>'
                         f"</div>"
-                        f'<p class="card-desc">{it["desc_html"]}</p>'
+                        f"{tier_html}"
+                        f"</div>"
+                        f'<p class="card-body">{it["desc_html"]}</p>'
+                        f'<div class="card-foot">'
+                        f'<div class="tag-cluster">{micro_html}</div>'
+                        f'<div class="foot-actions">{clone_btn_html}</div>'
+                        f"</div>"
                         f"</article>"
                     )
 
-            sub_header = (
-                f'<h3 id="{html.escape(grp["slug"], quote=True)}" class="sub-heading">{html.escape(grp["title"])}</h3>'
+            sub_h3 = (
+                f'<div class="subcat-bar"><h3 id="{html.escape(grp["slug"], quote=True)}">{html.escape(grp["title"])}</h3>'
+                f'<span class="subcat-line"></span></div>'
                 if grp["title"]
                 else ""
             )
-            group_html_parts.append(
-                f'<div class="group-block">{sub_header}<div class="card-grid">{"".join(cards_html)}</div></div>'
+            group_blocks.append(
+                f'<div class="group-wrap">{sub_h3}<div class="bento-grid">{"".join(cards_html)}</div></div>'
             )
 
-        intro_html = (
-            f'<p class="cat-intro">{render_inline_md(cat["intro"])}</p>'
+        intro_p = (
+            f'<p class="section-desc">{render_inline_md(cat["intro"])}</p>'
             if cat["intro"]
             else ""
         )
         section_blocks.append(
-            f'<section id="{cat_slug}" class="cat-section">'
-            f'<div class="cat-header"><h2>{html.escape(cat["title"])}</h2><span class="cat-count">{cat["count"]}</span></div>'
-            f"{intro_html}"
-            f'{"".join(group_html_parts)}'
+            f'<section id="{cat_slug}" class="dir-section" data-section="{cat_slug}">'
+            f'<div class="section-head">'
+            f'<div class="section-title-row">'
+            f"<h2>{html.escape(cat['title'])}</h2>"
+            f'<span class="section-pill" data-sec-pill="{cat_slug}">{cat["count"]}</span>'
+            f"</div>"
+            f"{intro_p}"
+            f"</div>"
+            f'{"".join(group_blocks)}'
             f"</section>"
         )
 
     faq_html = "".join(
-        f'<div class="faq-card"><h3>{html.escape(q)}</h3><p>{a}</p></div>'
+        f'<div class="guide-card"><h3>{html.escape(q)}</h3><p>{a}</p></div>'
         for q, a in faq_cards
     )
 
+    en_active = "" if is_zh else " active"
+    zh_active = " active" if is_zh else ""
+
     return f"""<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -638,234 +948,1336 @@ def render_page(
   <meta name="twitter:description" content="{html.escape(description, quote=True)}" />
   <meta name="twitter:image" content="{OG_IMAGE_URL}" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    (() => {{
+      try {{
+        const saved = localStorage.getItem('agy-dir-theme');
+        if (saved === 'light' || saved === 'dark') {{
+          document.documentElement.setAttribute('data-theme', saved);
+        }}
+      }} catch (_) {{}}
+    }})();
+  </script>
+
   <script type="application/ld+json">{json_ld}</script>
 
   <style>
-    :root {{
-      --bg: #090d1a;
-      --bg-elev: #11182d;
-      --bg-card: #131c34;
-      --bg-card-hover: #182443;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(99, 102, 241, 0.45);
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #818cf8;
-      --accent-pink: #f472b6;
-      --accent-cyan: #38bdf8;
-      --chip-bg: #1e293b;
+    :root, [data-theme="dark"] {{
+      --bg: #09090B;
+      --bg-elevated: #0F0F12;
+      --surface: #121216;
+      --surface-hover: #17171D;
+      --surface-subtle: #18181F;
+      --code-bg: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --card-bevel: inset 0 1px 0 0 rgba(255, 255, 255, 0.055);
+      --card-shadow-hover: 0 14px 34px -10px rgba(0, 0, 0, 0.65);
+      --text-primary: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --text-tertiary: #71717A;
+      --cta-bg: #FAFAFA;
+      --cta-fg: #09090B;
+      --pill-active-bg: #FAFAFA;
+      --pill-active-fg: #09090B;
+      --accent-sky: #38BDF8;
+      --grid-line: rgba(255, 255, 255, 0.035);
+      --hero-glow: rgba(56, 189, 248, 0.09);
+      --header-bg: rgba(9, 9, 11, 0.78);
+      --dock-bg: rgba(15, 15, 18, 0.84);
     }}
+
+    [data-theme="light"] {{
+      --bg: #FAFAFA;
+      --bg-elevated: #F4F4F5;
+      --surface: #FFFFFF;
+      --surface-hover: #FFFFFF;
+      --surface-subtle: #F4F4F6;
+      --code-bg: rgba(24, 24, 27, 0.055);
+      --border: rgba(24, 24, 27, 0.085);
+      --border-strong: rgba(24, 24, 27, 0.22);
+      --card-bevel: inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+      --card-shadow-hover: 0 12px 28px -8px rgba(24, 24, 27, 0.09);
+      --text-primary: #09090B;
+      --text-secondary: #52525B;
+      --text-tertiary: #71717A;
+      --cta-bg: #18181B;
+      --cta-fg: #FAFAFA;
+      --pill-active-bg: #18181B;
+      --pill-active-fg: #FAFAFA;
+      --accent-sky: #0284C7;
+      --grid-line: rgba(24, 24, 27, 0.04);
+      --hero-glow: rgba(2, 132, 199, 0.07);
+      --header-bg: rgba(250, 250, 250, 0.82);
+      --dock-bg: rgba(255, 255, 255, 0.88);
+    }}
+
     * {{ box-sizing: border-box; }}
-    html {{ scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; line-height: 1.6; }}
-    body {{ margin: 0; background: radial-gradient(circle at 18% 0%, rgba(79, 70, 229, 0.22), transparent 38%), radial-gradient(circle at 85% 8%, rgba(236, 72, 153, 0.16), transparent 34%), var(--bg); }}
-    a {{ color: #93c5fd; text-decoration: none; }}
-    a:hover {{ text-decoration: underline; }}
-    code {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86em; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.18); padding: 0.12em 0.42em; border-radius: 5px; color: #e2e8f0; }}
+    html {{
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }}
+    body {{ margin: 0; background: var(--bg); color: var(--text-primary); overflow-x: hidden; }}
+    a {{ color: inherit; text-decoration: none; }}
+    code {{
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82em;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 0.1em 0.4em;
+      border-radius: 5px;
+      color: var(--text-primary);
+    }}
 
-    .topbar {{ position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px); background: rgba(9, 13, 26, 0.82); border-bottom: 1px solid var(--border); }}
-    .topbar-inner {{ max-width: 1280px; margin: 0 auto; padding: 0.7rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }}
-    .brand {{ display: flex; align-items: center; gap: 0.65rem; font-weight: 700; color: var(--text); text-decoration: none !important; }}
-    .brand-orb {{ width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #6366f1, #ec4899); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; color: #fff; box-shadow: 0 0 16px rgba(99, 102, 241, 0.55); }}
-    .top-actions {{ display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }}
-    .btn {{ display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.86rem; font-weight: 600; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); text-decoration: none !important; transition: border-color 0.15s, transform 0.15s; }}
-    .btn:hover {{ border-color: var(--border-strong); transform: translateY(-1px); }}
-    .btn.primary {{ background: linear-gradient(135deg, #4f46e5, #7c3aed); border-color: rgba(167, 139, 250, 0.5); color: #fff; }}
+    /* Top Header */
+    .site-header {{
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 58px;
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+    }}
+    .header-inner {{
+      max-width: 1360px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }}
+    .brand {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+    }}
+    .brand-mark {{
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }}
+    .brand-tag {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+    }}
+    .header-right {{
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }}
+    .nav-text-link {{
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 0.35rem 0.6rem;
+      border-radius: 7px;
+      transition: color 0.15s, background 0.15s;
+    }}
+    .nav-text-link:hover {{ color: var(--text-primary); background: var(--code-bg); }}
 
-    .hero {{ max-width: 1280px; margin: 0 auto; padding: 2.6rem 1.25rem 1.5rem; }}
-    .eyebrow {{ display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; padding: 0.28rem 0.75rem; border-radius: 999px; background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(99, 102, 241, 0.4); color: #cbd5e1; }}
-    .eyebrow::before {{ content: ""; width: 7px; height: 7px; border-radius: 50%; background: #34d399; }}
-    h1 {{ margin: 0.9rem 0 0.65rem; font-size: clamp(1.9rem, 4vw, 2.85rem); line-height: 1.15; letter-spacing: -0.02em; }}
-    h1 span {{ background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }}
-    .hero-sub {{ margin: 0; max-width: 880px; color: var(--text-muted); font-size: 1.02rem; }}
+    .lang-seg {{
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }}
+    .lang-seg a {{
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.22rem 0.52rem;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }}
+    .lang-seg a.active {{
+      background: var(--surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }}
 
-    .controls {{ margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.85rem; background: rgba(17, 24, 45, 0.78); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; }}
-    .search-wrap {{ position: relative; display: flex; align-items: center; }}
-    .search-input {{ width: 100%; padding: 0.78rem 1rem; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.25); background: #0b1020; color: var(--text); font-size: 0.96rem; outline: none; }}
-    .search-input:focus {{ border-color: #818cf8; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22); }}
-    .filter-row {{ display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }}
-    .chip {{ cursor: pointer; border: 1px solid var(--border); background: var(--chip-bg); color: #cbd5e1; border-radius: 999px; padding: 0.34rem 0.78rem; font-size: 0.82rem; font-weight: 600; transition: all 0.15s; }}
-    .chip:hover {{ border-color: var(--border-strong); color: #fff; }}
-    .chip.active {{ background: #4f46e5; border-color: #818cf8; color: #fff; }}
+    .icon-btn {{
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }}
+    .icon-btn:hover {{ border-color: var(--border-strong); color: var(--text-primary); }}
+    [data-theme="dark"] .sun-icon {{ display: block; }}
+    [data-theme="dark"] .moon-icon {{ display: none; }}
+    [data-theme="light"] .sun-icon {{ display: none; }}
+    [data-theme="light"] .moon-icon {{ display: block; }}
 
-    .layout {{ max-width: 1280px; margin: 0 auto; padding: 0.75rem 1.25rem 3.5rem; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 1.75rem; align-items: start; }}
-    @media (max-width: 960px) {{ .layout {{ grid-template-columns: 1fr; }} .sidebar {{ position: static !important; max-height: none !important; }} }}
+    .btn-ghost, .btn-primary {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      height: 34px;
+      padding: 0 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }}
+    .btn-ghost {{
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+    }}
+    .btn-ghost:hover {{ border-color: var(--border-strong); }}
+    .btn-primary {{
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      border: 1px solid transparent;
+    }}
+    .btn-primary:hover {{ opacity: 0.9; transform: translateY(-1px); }}
 
-    .sidebar {{ position: sticky; top: 4.3rem; max-height: calc(100vh - 5.2rem); overflow-y: auto; background: rgba(17, 24, 45, 0.65); border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem; }}
-    .sidebar-title {{ font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 0 0 0.55rem 0.4rem; font-weight: 700; }}
-    .toc-link {{ display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.42rem 0.55rem; border-radius: 8px; color: #cbd5e1; font-size: 0.85rem; text-decoration: none !important; }}
-    .toc-link:hover {{ background: rgba(99, 102, 241, 0.16); color: #fff; }}
-    .toc-link small {{ color: var(--text-muted); font-size: 0.75rem; background: rgba(15, 23, 42, 0.7); padding: 0.08rem 0.42rem; border-radius: 999px; }}
+    /* Architectural Hero */
+    .hero-wrap {{
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }}
+    .hero-grid-bg {{
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 75% 85% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 0%, #000 35%, transparent 100%);
+      pointer-events: none;
+    }}
+    .hero-spotlight {{
+      position: absolute;
+      top: -140px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 760px;
+      height: 340px;
+      background: radial-gradient(circle, var(--hero-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }}
+    .hero-inner {{
+      position: relative;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 3.2rem 1.5rem 2.3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }}
+    .status-chip {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      box-shadow: var(--card-bevel);
+    }}
+    .pulse-dot {{
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }}
+    .hero-title {{
+      margin: 1rem 0 0.7rem;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: clamp(2rem, 4.2vw, 3.15rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--text-primary);
+    }}
+    .hero-desc {{
+      margin: 0;
+      max-width: 780px;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }}
+    .hero-desc strong {{ color: var(--text-primary); font-weight: 600; }}
 
-    .cat-section {{ margin-bottom: 2.4rem; scroll-margin-top: 4.8rem; }}
-    .cat-header {{ display: flex; align-items: center; gap: 0.65rem; border-bottom: 1px solid var(--border); padding-bottom: 0.55rem; margin-bottom: 0.75rem; }}
-    .cat-header h2 {{ margin: 0; font-size: 1.38rem; letter-spacing: -0.01em; }}
-    .cat-count {{ font-size: 0.78rem; font-weight: 700; padding: 0.14rem 0.55rem; border-radius: 999px; background: rgba(99, 102, 241, 0.2); color: #c7d2fe; }}
-    .cat-intro {{ margin: 0 0 1rem; color: var(--text-muted); font-size: 0.92rem; }}
-    .sub-heading {{ margin: 1.25rem 0 0.7rem; font-size: 1.02rem; color: #cbd5e1; scroll-margin-top: 4.8rem; }}
+    .metrics-strip {{
+      width: 100%;
+      margin-top: 1.85rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 220px));
+      gap: 2rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border);
+    }}
+    .metric-item {{ display: flex; flex-direction: column; gap: 0.12rem; }}
+    .metric-val {{
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }}
+    .metric-lbl {{ font-size: 0.78rem; color: var(--text-tertiary); font-weight: 500; }}
 
-    .card-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 0.85rem; }}
-    .card {{ background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 0.95rem 1.05rem; display: flex; flex-direction: column; gap: 0.5rem; transition: border-color 0.15s, background 0.15s; }}
-    .card:hover {{ border-color: var(--border-strong); background: var(--bg-card-hover); }}
-    .card-top {{ display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap; }}
-    .tier-icon {{ font-size: 0.95rem; flex-shrink: 0; }}
-    .card-title {{ margin: 0; font-size: 0.98rem; font-weight: 700; flex: 1 1 auto; }}
-    .card-title a {{ color: #f8fafc; }}
-    .card-title a:hover {{ color: #93c5fd; }}
-    .ext-link {{ font-size: 0.76rem; color: var(--accent-cyan); font-weight: 600; }}
-    .tag-pill {{ font-size: 0.72rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; padding: 0.14rem 0.48rem; border-radius: 6px; background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(148, 163, 184, 0.2); color: #a5b4fc; }}
-    .tag-pill.mkt {{ color: #6ee7b7; border-color: rgba(52, 211, 153, 0.3); }}
-    .card-desc {{ margin: 0; font-size: 0.88rem; color: #cbd5e1; flex: 1 1 auto; }}
-    .catalog-bar {{ margin-top: 0.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding-top: 0.45rem; border-top: 1px dashed rgba(148, 163, 184, 0.16); }}
-    .catalog-id {{ font-size: 0.76rem; color: #93c5fd; word-break: break-all; }}
-    .extra-ids {{ font-size: 0.74rem; color: var(--text-muted); }}
-    .copy-btn {{ cursor: pointer; border: 1px solid rgba(99, 102, 241, 0.4); background: rgba(79, 70, 229, 0.18); color: #e0e7ff; border-radius: 6px; padding: 0.18rem 0.52rem; font-size: 0.74rem; font-weight: 600; }}
-    .copy-btn:hover {{ background: rgba(79, 70, 229, 0.38); }}
+    /* Command & Filter Bar */
+    .command-dock {{
+      max-width: 1360px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.5rem;
+    }}
+    .dock-panel {{
+      background: var(--dock-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      box-shadow: var(--card-bevel);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }}
+    .search-row {{
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 0.85rem;
+      height: 44px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }}
+    .search-row:focus-within {{
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+    }}
+    .search-icon {{ color: var(--text-tertiary); flex-shrink: 0; }}
+    .search-input {{
+      flex: 1;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }}
+    .search-input::placeholder {{ color: var(--text-tertiary); }}
+    .clear-btn {{
+      display: none;
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }}
+    .clear-btn:hover {{ color: var(--text-primary); }}
+    .kbd-hint {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-tertiary);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.14rem 0.45rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }}
 
-    .empty-state {{ display: none; padding: 2.2rem; text-align: center; background: var(--bg-elev); border: 1px dashed var(--border); border-radius: 12px; color: var(--text-muted); }}
+    .filter-bar {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }}
+    .surface-scroll {{
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+      flex-wrap: wrap;
+    }}
+    .surface-pill {{
+      cursor: pointer;
+      height: 30px;
+      padding: 0 0.72rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }}
+    .surface-pill:hover {{ color: var(--text-primary); background: var(--surface-subtle); }}
+    .surface-pill.active {{
+      background: var(--pill-active-bg);
+      color: var(--pill-active-fg);
+      font-weight: 600;
+    }}
 
-    .faq-section {{ max-width: 1280px; margin: 0 auto 3rem; padding: 0 1.25rem; }}
-    .faq-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin-top: 0.85rem; }}
-    .faq-card {{ background: rgba(17, 24, 45, 0.72); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.25rem; }}
-    .faq-card h3 {{ margin: 0 0 0.45rem; font-size: 1rem; color: #f1f5f9; }}
-    .faq-card p {{ margin: 0; font-size: 0.9rem; color: var(--text-muted); }}
+    .right-controls {{
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }}
+    .scope-group {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 3px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }}
+    .scope-btn {{
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      height: 25px;
+      padding: 0 0.55rem;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }}
+    .scope-btn:hover {{ color: var(--text-primary); }}
+    .scope-btn.active {{
+      background: var(--surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }}
+    .scope-btn .cnt {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      color: var(--text-tertiary);
+    }}
+    .dot {{ width: 6px; height: 6px; border-radius: 50%; display: inline-block; }}
+    .dot-official {{ background: #10B981; }}
+    .dot-standard {{ background: #22C55E; }}
+    .dot-extended {{ background: #0EA5E9; }}
+    .dot-patcher {{ background: #F59E0B; }}
 
-    footer {{ border-top: 1px solid var(--border); padding: 1.8rem 1.25rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; }}
+    .view-toggle {{
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }}
+    .view-btn {{
+      cursor: pointer;
+      width: 28px;
+      height: 26px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-tertiary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }}
+    .view-btn.active {{
+      background: var(--surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }}
+
+    /* Workspace Grid */
+    .workspace {{
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1.65rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 268px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }}
+
+    /* Left Sticky Navigation Rail */
+    .nav-rail {{
+      position: sticky;
+      top: 76px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      padding-right: 0.35rem;
+      scrollbar-width: thin;
+    }}
+    .rail-header {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 0.6rem 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }}
+    .result-counter {{
+      margin: 0 0 0.85rem 0.6rem;
+      font-size: 0.76rem;
+      color: var(--text-tertiary);
+      font-variant-numeric: tabular-nums;
+    }}
+    .nav-item {{
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.48rem 0.68rem;
+      margin-bottom: 2px;
+      border-radius: 8px;
+      font-size: 0.81rem;
+      line-height: 1.32;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.15s, background 0.15s;
+    }}
+    .nav-item:hover {{ color: var(--text-primary); background: var(--surface-subtle); }}
+    .nav-item.active {{
+      color: var(--text-primary);
+      background: var(--surface-subtle);
+      font-weight: 600;
+    }}
+    .nav-item.active::before {{
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2.5px;
+      border-radius: 2px;
+      background: var(--accent-sky);
+    }}
+    .nav-label {{
+      flex: 1;
+      min-width: 0;
+    }}
+    .nav-count {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--text-tertiary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }}
+
+    /* Directory Sections */
+    .dir-section {{
+      margin-bottom: 3rem;
+      scroll-margin-top: 76px;
+    }}
+    .section-head {{
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }}
+    .section-title-row {{
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }}
+    .section-title-row h2 {{
+      margin: 0;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }}
+    .section-pill {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+    }}
+    .section-desc {{
+      margin: 0.38rem 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }}
+
+    .group-wrap {{ margin-bottom: 1.65rem; }}
+    .subcat-bar {{
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.25rem 0 0.8rem;
+    }}
+    .subcat-bar h3 {{
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      scroll-margin-top: 76px;
+    }}
+    .subcat-line {{
+      height: 1px;
+      flex: 1;
+      background: var(--border);
+    }}
+
+    /* Bento Cards */
+    .bento-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 0.9rem;
+    }}
+    .plugin-card {{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 1.05rem 1.1rem 0.9rem;
+      box-shadow: var(--card-bevel);
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }}
+    .plugin-card:hover {{
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover), var(--card-bevel);
+    }}
+
+    .card-head {{
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }}
+    .card-icon {{
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }}
+    .card-icon img {{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }}
+    .mono-fallback {{
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      background: linear-gradient(135deg, var(--mono-a), var(--mono-b));
+    }}
+
+    .card-title-group {{
+      min-width: 0;
+      flex: 1;
+    }}
+    .card-title {{
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }}
+    .card-link {{
+      display: inline;
+      color: var(--text-primary);
+    }}
+    .tail-nw {{ white-space: nowrap; }}
+    .ext-arrow {{
+      display: inline-block;
+      vertical-align: -1px;
+      margin-left: 0.24rem;
+      color: var(--text-tertiary);
+      transition: transform 0.16s ease, color 0.16s ease;
+    }}
+    .plugin-card:hover .ext-arrow {{
+      color: var(--text-primary);
+      transform: translate(2px, -2px);
+    }}
+    .card-sub {{
+      margin-top: 0.16rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-tertiary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }}
+
+    /* Trust Pills */
+    .trust-pill {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      height: 22px;
+      padding: 0 0.5rem;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }}
+    .trust-pill .status-dot {{ width: 6px; height: 6px; border-radius: 50%; }}
+    .tier-official {{
+      color: #10B981;
+      border-color: rgba(16, 185, 129, 0.26);
+      background: rgba(16, 185, 129, 0.08);
+    }}
+    .tier-standard .status-dot {{ background: #22C55E; }}
+    .tier-extended .status-dot {{ background: #0EA5E9; }}
+    .tier-patcher {{
+      color: #F59E0B;
+      border-color: rgba(245, 158, 11, 0.25);
+      background: rgba(245, 158, 11, 0.07);
+    }}
+    .tier-patcher .status-dot {{ background: #F59E0B; }}
+    .tier-alert .status-dot {{ background: #F43F5E; }}
+
+    .card-body {{
+      margin: 0;
+      font-size: 0.855rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      flex: 1;
+    }}
+    .card-body a {{
+      color: var(--accent-sky);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }}
+
+    /* Card Footer */
+    .card-foot {{
+      margin-top: auto;
+      padding-top: 0.68rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }}
+    .tag-cluster {{
+      display: flex;
+      align-items: center;
+      gap: 0.32rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }}
+    .micro-tag {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.69rem;
+      color: var(--text-tertiary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.44rem;
+      border-radius: 5px;
+      white-space: nowrap;
+    }}
+
+    .mkt-foot {{ gap: 0.55rem; }}
+    .cid-box {{
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow: hidden;
+    }}
+    .cid-code {{
+      font-size: 0.72rem;
+      color: var(--text-primary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }}
+    .cid-ns {{
+      color: var(--text-tertiary);
+      font-weight: 400;
+    }}
+    .extra-count {{
+      font-size: 0.69rem;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }}
+
+    .foot-actions {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      flex-shrink: 0;
+    }}
+    .subtle-action {{
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      padding: 0.2rem 0.35rem;
+    }}
+    .subtle-action:hover {{ color: var(--text-primary); }}
+
+    .action-copy {{
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      height: 26px;
+      padding: 0 0.56rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: all 0.14s;
+    }}
+    .action-copy.ghost {{
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-tertiary);
+    }}
+    .plugin-card:hover .action-copy.ghost {{
+      border-color: var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }}
+    .action-copy:hover {{
+      border-color: var(--border-strong) !important;
+      color: var(--text-primary) !important;
+    }}
+    .action-copy.copied {{
+      color: #10B981 !important;
+      border-color: rgba(16, 185, 129, 0.35) !important;
+      background: rgba(16, 185, 129, 0.1) !important;
+    }}
+
+    /* Compact List View Mode */
+    [data-view="list"] .bento-grid {{
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }}
+    [data-view="list"] .plugin-card {{
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr) auto;
+      align-items: center;
+      padding: 0.72rem 1rem;
+      gap: 1.1rem;
+    }}
+    [data-view="list"] .plugin-card:hover {{ transform: none; }}
+    [data-view="list"] .card-head {{
+      align-items: center;
+      min-width: 0;
+    }}
+    [data-view="list"] .card-body {{
+      font-size: 0.83rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }}
+    [data-view="list"] .card-foot {{
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+      justify-content: flex-end;
+    }}
+
+    /* Empty State */
+    .empty-box {{
+      display: none;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      background: var(--surface);
+    }}
+    .empty-box h3 {{ margin: 0 0 0.4rem; font-size: 1.05rem; }}
+    .empty-box p {{ margin: 0 0 1.1rem; font-size: 0.88rem; color: var(--text-secondary); }}
+
+    /* Quickstart & FAQ Section */
+    .guide-wrap {{
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 3.5rem 1.5rem;
+    }}
+    .guide-inner {{
+      max-width: 1360px;
+      margin: 0 auto;
+    }}
+    .guide-head {{ margin-bottom: 1.6rem; }}
+    .guide-head h2 {{
+      margin: 0 0 0.35rem;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: -0.025em;
+    }}
+    .guide-head p {{ margin: 0; color: var(--text-secondary); font-size: 0.92rem; }}
+
+    .quickstart-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }}
+    .guide-card {{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--card-bevel);
+    }}
+    .guide-card h3 {{
+      margin: 0 0 0.5rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }}
+    .guide-card p {{
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }}
+    .pre-cmd {{
+      margin: 0.7rem 0 0;
+      padding: 0.75rem 0.9rem;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      overflow-x: auto;
+    }}
+
+    /* Footer */
+    .site-footer {{
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+    }}
+    .footer-inner {{
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }}
+    .footer-links {{ display: flex; gap: 1.1rem; flex-wrap: wrap; }}
+    .footer-links a:hover {{ color: var(--text-primary); }}
+
+    /* Responsive */
+    @media (max-width: 1024px) {{
+      .workspace {{ grid-template-columns: 1fr; gap: 1.25rem; }}
+      .nav-rail {{
+        position: static;
+        max-height: none;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        overflow-x: auto;
+        padding-bottom: 0.35rem;
+      }}
+      .rail-header, .result-counter {{ display: none; }}
+      .nav-item {{ white-space: nowrap; flex-shrink: 0; border: 1px solid var(--border); background: var(--surface); }}
+      .nav-item.active::before {{ display: none; }}
+      [data-view="list"] .plugin-card {{ flex-direction: column; align-items: stretch; }}
+      [data-view="list"] .card-head {{ width: auto; }}
+    }}
+    @media (max-width: 680px) {{
+      .metrics-strip {{ grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }}
+      .nav-text-link, .brand-tag, .view-toggle {{ display: none; }}
+      .header-inner, .hero-inner, .command-dock, .workspace {{ padding-left: 1rem; padding-right: 1rem; }}
+    }}
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="{html.escape(page_url, quote=True)}">
-        <span class="brand-orb">▲</span>
-        <span>Awesome Antigravity Plugins</span>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <path d="M3.2 10.5L8 2.6l4.8 7.9M5 13.2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Antigravity Plugins</span>
+        <span class="brand-tag">v2026.11</span>
       </a>
-      <nav class="top-actions" aria-label="Primary">
-        <a class="btn" href="{html.escape(switch_href, quote=True)}">🌐 {html.escape(switch_label)}</a>
-        <a class="btn" href="{REPO_URL}/issues/new?template=submit-plugin.yml" target="_blank" rel="noopener">＋ {html.escape(submit_cta)}</a>
-        <a class="btn primary" href="{REPO_URL}" target="_blank" rel="noopener">★ {html.escape(star_cta)}</a>
-      </nav>
+
+      <div class="header-right">
+        <a class="nav-text-link" href="#quickstart">{html.escape(nav_install)}</a>
+        <div class="lang-seg" role="navigation" aria-label="Language">
+          <a href="{"../" if is_zh else "./"}" class="{en_active.strip()}">EN</a>
+          <a href="{"./" if is_zh else "./zh/"}" class="{zh_active.strip()}">中文</a>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme">
+          <svg class="sun-icon" width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <svg class="moon-icon" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M13.2 9.8A5.6 5.6 0 016.2 2.8a5.6 5.6 0 107 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="btn-ghost" href="{REPO_URL}/issues/new?template=submit-plugin.yml" target="_blank" rel="noopener">{html.escape(submit_cta)}</a>
+        <a class="btn-primary" href="{REPO_URL}" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+          <span>{html.escape(star_cta)}</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <section class="hero">
-    <span class="eyebrow">{html.escape(eyebrow)}</span>
-    <h1>{h1_html}</h1>
-    <p class="hero-sub">{subtitle}</p>
-
-    <div class="controls" role="search">
-      <div class="search-wrap">
-        <input id="search-input" class="search-input" type="search" placeholder="{html.escape(search_placeholder, quote=True)}" autocomplete="off" aria-label="{html.escape(search_placeholder, quote=True)}" />
+  <section class="hero-wrap">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-spotlight"></div>
+    <div class="hero-inner">
+      <div class="status-chip">
+        <span class="pulse-dot"></span>
+        <span>{html.escape(status_banner)}</span>
       </div>
-      <div class="filter-row" id="tier-filters">
-        {"".join(filter_btns)}
+      <h1 class="hero-title">{html.escape(hero_h1)}</h1>
+      <p class="hero-desc">{hero_sub}</p>
+      <div class="metrics-strip">
+        {metrics_html}
       </div>
     </div>
   </section>
 
-  <div class="layout">
-    <aside class="sidebar" aria-label="{html.escape(toc_heading, quote=True)}">
-      <p class="sidebar-title">{html.escape(toc_heading)}</p>
+  <div class="command-dock" role="search">
+    <div class="dock-panel">
+      <div class="search-row">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input id="search-input" class="search-input" type="search" placeholder="{html.escape(search_placeholder, quote=True)}" autocomplete="off" aria-label="{html.escape(search_placeholder, quote=True)}" />
+        <button type="button" id="clear-search" class="clear-btn" aria-label="Clear search">×</button>
+        <kbd class="kbd-hint">⌘K</kbd>
+      </div>
+
+      <div class="filter-bar">
+        <div class="surface-scroll" id="surface-filters">
+          {surface_btns}
+        </div>
+        <div class="right-controls">
+          <div class="scope-group" id="tier-filters">
+            {"".join(scope_btns)}
+          </div>
+          <div class="view-toggle" role="group" aria-label="Layout view">
+            <button type="button" class="view-btn active" data-view-btn="grid" title="Grid view">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/></svg>
+            </button>
+            <button type="button" class="view-btn" data-view-btn="list" title="Compact list view">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="workspace" id="workspace-root" data-view="grid">
+    <aside class="nav-rail" aria-label="{html.escape(toc_heading, quote=True)}">
+      <div class="rail-header">{html.escape(toc_heading)}</div>
+      <div class="result-counter" id="result-counter">{html.escape(showing_tpl.replace("{n}", str(total)))}</div>
       {"".join(toc_links)}
     </aside>
 
     <main id="directory-main">
-      <div id="empty-state" class="empty-state">{html.escape(empty_msg)}</div>
+      <div id="empty-state" class="empty-box">
+        <h3>{html.escape(empty_title)}</h3>
+        <p>{html.escape(empty_msg)}</p>
+        <button type="button" id="reset-filters" class="btn-primary">{html.escape(reset_btn)}</button>
+      </div>
       {"".join(section_blocks)}
     </main>
   </div>
 
-  <section class="faq-section" aria-labelledby="faq-heading">
-    <h2 id="faq-heading">{html.escape(install_title)}</h2>
-    <div class="faq-grid">
-      {faq_html}
+  <section id="quickstart" class="guide-wrap" aria-labelledby="guide-heading">
+    <div class="guide-inner">
+      <div class="guide-head">
+        <h2 id="guide-heading">{html.escape(install_heading)}</h2>
+        <p>{html.escape(install_sub)}</p>
+      </div>
+      <div class="quickstart-grid">
+        <div class="guide-card">
+          <h3>{html.escape(mkt_box_title)}</h3>
+          <p>{mkt_box_desc}</p>
+          <pre class="pre-cmd">Antigravity 2.0 → Customizations → Plugins → Paste Catalog ID</pre>
+        </div>
+        <div class="guide-card">
+          <h3>{html.escape(cli_box_title)}</h3>
+          <pre class="pre-cmd">git clone https://github.com/&lt;owner&gt;/&lt;plugin-repo&gt;.git
+cd &lt;plugin-repo&gt; &amp;&amp; ./install.sh
+agy plugin enable &lt;plugin-dir&gt;</pre>
+        </div>
+      </div>
+      <div class="quickstart-grid">
+        {faq_html}
+      </div>
     </div>
   </section>
 
-  <footer>
-    <p>
-      Curated under <a href="{REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener">CC0-1.0</a> ·
-      Source repository: <a href="{REPO_URL}" target="_blank" rel="noopener">github.com/biTQ-m/awesome-antigravity-plugins</a> ·
-      Updated {html.escape(iso_date[:10])}
-    </p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>CC0-1.0 Public Domain · Maintained by <a href="https://github.com/biTQ-m" target="_blank" rel="noopener">@biTQ-m</a> · Updated {html.escape(iso_date[:10])}</span>
+      <div class="footer-links">
+        <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="{REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+        <a href="{asset_prefix}sitemap.xml">Sitemap</a>
+        <a href="{asset_prefix}llms.txt">llms.txt</a>
+      </div>
+    </div>
   </footer>
 
   <script>
     (() => {{
+      const rootHtml = document.documentElement;
+      const workspace = document.getElementById('workspace-root');
+      const themeBtn = document.getElementById('theme-toggle');
       const input = document.getElementById('search-input');
-      const chips = Array.from(document.querySelectorAll('#tier-filters .chip'));
-      const cards = Array.from(document.querySelectorAll('.card'));
-      const groups = Array.from(document.querySelectorAll('.group-block'));
-      const sections = Array.from(document.querySelectorAll('.cat-section'));
-      const empty = document.getElementById('empty-state');
+      const clearBtn = document.getElementById('clear-search');
+      const resetBtn = document.getElementById('reset-filters');
+      const counterEl = document.getElementById('result-counter');
+      const surfaceBtns = Array.from(document.querySelectorAll('#surface-filters .surface-pill'));
+      const tierBtns = Array.from(document.querySelectorAll('#tier-filters .scope-btn'));
+      const viewBtns = Array.from(document.querySelectorAll('[data-view-btn]'));
+      const cards = Array.from(document.querySelectorAll('.plugin-card'));
+      const groups = Array.from(document.querySelectorAll('.group-wrap'));
+      const sections = Array.from(document.querySelectorAll('.dir-section'));
+      const navItems = Array.from(document.querySelectorAll('.nav-item'));
+      const emptyBox = document.getElementById('empty-state');
+
+      const tplShowing = {json.dumps(showing_tpl)};
+      const checkSvg = {json.dumps(CHECK_SVG)};
+      const copySvg = {json.dumps(COPY_SVG)};
+      const copiedText = {json.dumps(copied_label)};
+
+      let activeSurface = 'all';
       let activeTier = 'all';
 
-      function applyFilter() {{
-        const q = (input.value || '').trim().toLowerCase();
-        const terms = q ? q.split(/\\s+/) : [];
-        let visibleTotal = 0;
+      themeBtn?.addEventListener('click', () => {{
+        const next = rootHtml.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        rootHtml.setAttribute('data-theme', next);
+        try {{ localStorage.setItem('agy-dir-theme', next); }} catch (_) {{}}
+      }});
+
+      viewBtns.forEach(btn => {{
+        btn.addEventListener('click', () => {{
+          viewBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          workspace.setAttribute('data-view', btn.dataset.viewBtn || 'grid');
+        }});
+      }});
+
+      function applyFilters() {{
+        const rawQ = (input.value || '').trim().toLowerCase();
+        clearBtn.style.display = rawQ ? 'inline-flex' : 'none';
+        const terms = rawQ ? rawQ.split(/\\s+/) : [];
+        let totalVisible = 0;
 
         for (const card of cards) {{
           const tierOk = activeTier === 'all' || card.dataset.tier === activeTier;
+          const surfList = (card.dataset.surfaces || '').split(' ');
+          const surfOk = activeSurface === 'all' || surfList.includes(activeSurface);
           const hay = card.dataset.search || '';
           const searchOk = terms.every(t => hay.includes(t));
-          const show = tierOk && searchOk;
+          const show = tierOk && surfOk && searchOk;
           card.style.display = show ? '' : 'none';
-          if (show) visibleTotal++;
+          if (show) totalVisible++;
         }}
 
-        for (const g of groups) {{
-          const anyVisible = Array.from(g.querySelectorAll('.card')).some(c => c.style.display !== 'none');
-          g.style.display = anyVisible ? '' : 'none';
+        for (const grp of groups) {{
+          const hasAny = Array.from(grp.querySelectorAll('.plugin-card')).some(c => c.style.display !== 'none');
+          grp.style.display = hasAny ? '' : 'none';
         }}
 
-        for (const s of sections) {{
-          const anyVisible = Array.from(s.querySelectorAll('.card')).some(c => c.style.display !== 'none');
-          s.style.display = anyVisible ? '' : 'none';
+        for (const sec of sections) {{
+          const slug = sec.dataset.section;
+          const visibleInSec = Array.from(sec.querySelectorAll('.plugin-card')).filter(c => c.style.display !== 'none').length;
+          sec.style.display = visibleInSec > 0 ? '' : 'none';
+          const pill = document.querySelector(`[data-sec-pill="${{slug}}"]`);
+          if (pill) pill.textContent = String(visibleInSec);
+          const navCnt = document.querySelector(`[data-cat-count="${{slug}}"]`);
+          if (navCnt) {{
+            navCnt.textContent = String(visibleInSec);
+            const navLink = navCnt.closest('.nav-item');
+            if (navLink) navLink.style.display = visibleInSec > 0 ? '' : 'none';
+          }}
         }}
 
-        empty.style.display = visibleTotal === 0 ? 'block' : 'none';
+        if (counterEl) counterEl.textContent = tplShowing.replace('{{n}}', String(totalVisible));
+        emptyBox.style.display = totalVisible === 0 ? 'block' : 'none';
       }}
 
       const params = new URLSearchParams(window.location.search);
       if (params.get('q')) {{
         input.value = params.get('q');
-        applyFilter();
+        applyFilters();
       }}
 
       input.addEventListener('input', () => {{
-        applyFilter();
+        applyFilters();
         const url = new URL(window.location.href);
         if (input.value.trim()) url.searchParams.set('q', input.value.trim());
         else url.searchParams.delete('q');
         window.history.replaceState(null, '', url);
       }});
 
+      clearBtn.addEventListener('click', () => {{
+        input.value = '';
+        input.dispatchEvent(new Event('input'));
+        input.focus();
+      }});
+
+      resetBtn?.addEventListener('click', () => {{
+        input.value = '';
+        activeSurface = 'all';
+        activeTier = 'all';
+        surfaceBtns.forEach((b, i) => b.classList.toggle('active', i === 0));
+        tierBtns.forEach((b, i) => b.classList.toggle('active', i === 0));
+        input.dispatchEvent(new Event('input'));
+      }});
+
       window.addEventListener('keydown', (e) => {{
-        if (e.key === '/' && document.activeElement !== input) {{
+        if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && document.activeElement !== input)) {{
           e.preventDefault();
           input.focus();
+          input.select();
+        }} else if (e.key === 'Escape' && document.activeElement === input && input.value) {{
+          input.value = '';
+          input.dispatchEvent(new Event('input'));
         }}
       }});
 
-      for (const chip of chips) {{
-        chip.addEventListener('click', () => {{
-          chips.forEach(c => c.classList.remove('active'));
-          chip.classList.add('active');
-          activeTier = chip.dataset.tier || 'all';
-          applyFilter();
-        }});
-      }}
-
-      document.addEventListener('click', (e) => {{
-        const btn = e.target.closest('.copy-btn');
-        if (!btn) return;
-        const text = btn.dataset.copy || '';
-        navigator.clipboard?.writeText(text).then(() => {{
-          const prev = btn.textContent;
-          btn.textContent = {json.dumps(copied_label)};
-          setTimeout(() => {{ btn.textContent = prev; }}, 1400);
+      surfaceBtns.forEach(btn => {{
+        btn.addEventListener('click', () => {{
+          surfaceBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeSurface = btn.dataset.surface || 'all';
+          applyFilters();
         }});
       }});
+
+      tierBtns.forEach(btn => {{
+        btn.addEventListener('click', () => {{
+          tierBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeTier = btn.dataset.tier || 'all';
+          applyFilters();
+        }});
+      }});
+
+      document.addEventListener('click', (e) => {{
+        const btn = e.target.closest('.action-copy');
+        if (!btn) return;
+        const text = btn.dataset.copy || '';
+        const labelSpan = btn.querySelector('.btn-txt');
+        const origLabel = labelSpan ? labelSpan.textContent : '';
+        navigator.clipboard?.writeText(text).then(() => {{
+          btn.classList.add('copied');
+          btn.innerHTML = `${{checkSvg}}<span class="btn-txt">${{copiedText}}</span>`;
+          setTimeout(() => {{
+            btn.classList.remove('copied');
+            btn.innerHTML = `${{copySvg}}<span class="btn-txt">${{origLabel}}</span>`;
+          }}, 1400);
+        }});
+      }});
+
+      function syncActiveNav() {{
+        const visibleSecs = sections.filter(s => s.style.display !== 'none');
+        if (!visibleSecs.length) return;
+        let currentId = visibleSecs[0].dataset.section;
+        for (const sec of visibleSecs) {{
+          if (sec.getBoundingClientRect().top <= 130) {{
+            currentId = sec.dataset.section;
+          }} else {{
+            break;
+          }}
+        }}
+        navItems.forEach(a => a.classList.toggle('active', a.dataset.target === currentId));
+      }}
+      window.addEventListener('scroll', syncActiveNav, {{ passive: true }});
+      syncActiveNav();
     }})();
   </script>
 </body>
@@ -922,15 +2334,9 @@ def build_llms_txt(site_url: str, items: list[dict]) -> str:
 
 
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#ec4899"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="#0b1020"/>
-  <circle cx="32" cy="32" r="22" fill="url(#g)"/>
-  <path d="M21 37 L32 19 L43 37 M25 43 L39 43" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="64" height="64" rx="16" fill="#09090B"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#27272A" stroke-width="2"/>
+  <path d="M19 41 L32 18 L45 41 M24 47 L40 47" fill="none" stroke="#FAFAFA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 """
 
