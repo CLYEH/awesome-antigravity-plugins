@@ -152,6 +152,7 @@
 - **[SRE Extension (`gemini-cli-extensions`)](https://github.com/gemini-cli-extensions/sre)** — Official `Apache-2.0` Site Reliability Engineering extension providing production incident investigation, telemetry triage, and cloud diagnostics workflows for `agy` CLI and Claude Code. `Skills + Cloud SRE`
 - **[Google Ads API Developer Assistant](https://github.com/googleads/google-ads-api-developer-assistant)** — Official Google Ads open-source assistant (`Apache-2.0`) for querying docs, generating GAQL queries, and executing Google Ads API workflows via natural language. `Official Assistant`
 - **[AGY GCP Companion](https://github.com/ericsk/agy-gcp-companion)** — Inspect Google Cloud projects, billing accounts, budget thresholds, and BigQuery month-to-date spend inside Antigravity. `GCP + MCP`
+- **[Publora](https://github.com/publora-team/antigravity-publora)** — MIT-licensed plugin that connects Antigravity to the hosted Publora MCP server (OAuth sign-in, no API key) with 9 `SKILL.md` packs to draft, schedule and publish posts to LinkedIn, X, Instagram, Threads, TikTok, YouTube, Facebook, Bluesky, Mastodon and Telegram. Tested with the `agy` CLI. `MCP + Skills`
 
 ---
 

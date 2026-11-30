@@ -152,6 +152,7 @@
 - **[SRE Extension (`gemini-cli-extensions`)](https://github.com/gemini-cli-extensions/sre)** — 官方开源（`Apache-2.0`）站点可靠性工程（SRE）扩展，为 `agy` CLI 与 Claude Code 提供云端线上故障排查、可观测性研判与应急诊断工具链。`Skills + Cloud SRE`
 - **[Google Ads API Developer Assistant](https://github.com/googleads/google-ads-api-developer-assistant)** — Google Ads 官方开源开发助手（`Apache-2.0`），支持通过自然语言检索文档、生成 GAQL 查询并调试广告 API。`Official Assistant`
 - **[AGY GCP Companion](https://github.com/ericsk/agy-gcp-companion)** — 在 Antigravity 内直接查看 GCP 项目、账单账户、预算水位与 BigQuery 当月支出。`GCP + MCP`
+- **[Publora](https://github.com/publora-team/antigravity-publora)** — MIT 许可的插件，将 Antigravity 连接到托管的 Publora MCP 服务器（OAuth 登录，无需 API 密钥），附带 9 个 `SKILL.md` 技能包，可起草、定时并发布帖子到 LinkedIn、X、Instagram、Threads、TikTok、YouTube、Facebook、Bluesky、Mastodon 和 Telegram。已在 `agy` CLI 中测试。`MCP + Skills`
 
 ---
 
