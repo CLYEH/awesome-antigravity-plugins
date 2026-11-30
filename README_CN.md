@@ -122,6 +122,8 @@
 - **[Statusline HUD (`linbo0518`)](https://github.com/linbo0518/antigravity-hud)** — 基于纯 Bash + `jq` 构建的自适应多行终端 `statusLine` 与交互式 `/hud` 配置插件。`CLI statusLine + Skill`
 - **[AGY HUD (`franksde`)](https://github.com/franksde/agy-hud)** — 轻量级 Antigravity CLI 状态插件，集中展示上下文用量、配额比例、当前模型信息与 Agent 运行态。`CLI statusLine`
 - **[Neuromancer](https://github.com/CountZero-ono/neuromancer)** — 零依赖纯 Python 3 终端 `statusLine`（兼容 Antigravity CLI `agy` 与 Claude Code），支持自适应 2/3 行布局、压缩后准确的上下文比例、Gemini/Argon/3P `5H` 与 `7D` 重置倒计时、Orchestrator（`Planner → Executor`）双模型展示、Git 状态、笔记本电源诊断与 3 套图标主题（`unicode` / `nerd` / `ascii`）。`CLI statusLine`
+||||||| dd318f4
+- **[gravity-hud](https://github.com/sb1733831438-maker/gravity-hud)** — 本地、非官方的 `agy` CLI 状态栏：显示模型、git、上下文与配额（含重置倒计时），并增量解析会话 transcript 展示当前工具、子 agent 与待办进度。零运行时依赖，不联网。`CLI statusLine`
 
 ---
 
