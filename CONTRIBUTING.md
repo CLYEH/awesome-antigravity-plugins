@@ -8,36 +8,38 @@ Thank you for helping curate the **Google Antigravity** plugin ecosystem! Contri
 
 Before opening a Pull Request or Issue, please verify that the project meets the following standards:
 
-1. **Purpose-Built for Google Antigravity**: The project must ship a valid Antigravity `plugin.json` bundle, Auxiliary Pane / Sidebar `UI Sidecar`, interactive `MCP App` (`ui://`), CLI `statusLine`, `SKILL.md` suite, Lifecycle Hook, or ACP/MCP integration explicitly designed for Antigravity (`agy` CLI or Antigravity 2.0 Desktop/IDE).
+1. **Purpose-Built for Google Antigravity**: The project must ship a valid Antigravity `plugin.json` bundle, Auxiliary Pane / Sidebar `UI Sidecar`, interactive `MCP App` (`ui://`), CLI `statusLine`, `SKILL.md` suite, Subagent (`agents/`), Lifecycle Hook, or ACP/MCP integration explicitly designed for Antigravity (`agy` CLI or Antigravity 2.0 Desktop/IDE).
 2. **Clear Documentation & Install Path**: The repository must include a clear `README.md` with installation steps, supported platforms/runtimes, and an open-source license (or be an official/verified Antigravity Marketplace plugin).
-3. **Author Disambiguation**: If your plugin shares a generic name with an existing entry (e.g. `AGY Usage` or `AGY MCP`), append your GitHub handle in parentheses: `**[AGY Usage (\`your-handle\`)](https://github.com/your-handle/agy-usage)**`.
+3. **Author Disambiguation**: If your plugin shares a base name with any existing entry (e.g. `AGY Usage`, `AGY HUD`, `AGY MCP`, or `Codex Bridge`), **both** entries must append the GitHub handle in parentheses: `**[Codex Bridge (\`your-handle\`)](https://github.com/your-handle/codex-bridge)**`.
 4. **Security & Transparency**:
    - Open-source repositories must have inspectable source code with clear documentation of any local files or settings they touch.
    - Unofficial client patchers (such as localization packs or environment managers) must support clean backup/restore and state their caveats clearly.
-   - **Zero tolerance** for malware, credential/token harvesting, or hidden telemetry.
+   - **Zero tolerance** for malware, credential/token harvesting, bypass exploits, or hidden telemetry.
 
 ---
 
-## How to Add a Plugin via Pull Request
+## Formatting & Parity Rules
 
-1. Fork this repository and create a new branch (`git checkout -b add-<plugin-name>`).
-2. Add your entry to **both** [`README.md`](./README.md) (English) and [`README_CN.md`](./README_CN.md) (Simplified Chinese) at the **same relative position** under the most fitting category and sub-section.
-3. Follow the concise single-bullet format (using an em-dash `—` surrounded by spaces):
+1. **Bilingual Section-Level Parity**: Add your entry to **both** [`README.md`](./README.md) (English) and [`README_CN.md`](./README_CN.md) (Simplified Chinese) under the **exact same category and `###` sub-section** and at the **exact same relative position**.
+2. **Single-Line Bullet Structure & Security Tier Icon**: Prefix each bullet with its matching security/scope icon (`🟢` standard sandboxed surface, `🔵` runtime CDP / OS GUI / remote gateway / multi-account switcher, `🟡` client `.asar` patcher or bundled binary, `🛡️` official vendor), use ` — ` surrounded by spaces, and end with **one** backtick metadata chip:
    ```markdown
-   - **[Plugin Name](https://github.com/owner/repo)** — Concise 1–2 sentence objective description highlighting what it solves and supported platforms. `Sidecar + Skill + MCP`
+   - 🟢 **[Plugin Name](https://github.com/owner/repo)** — Concise 1–2 sentence objective description highlighting what it solves and key capabilities. `macOS · Aux Pane Sidecar + Skill`
    ```
-   *(If the primary link points to a homepage or configurator, include `([Repo](https://github.com/owner/repo))` in `README.md` and `（[源码仓库](https://github.com/owner/repo)）` in `README_CN.md` immediately before `—`.)*
-4. Keep descriptions objective, crisp, and free of marketing superlatives ("the best", "ultimate", "revolutionary", etc.).
-5. Run the zero-dependency validator locally before committing:
+   *(If the primary link points to a homepage or docs sub-path and an open-source repository exists, include `([Repo](https://github.com/owner/repo))` in `README.md` and `（[源码仓库](https://github.com/owner/repo)）` in `README_CN.md` immediately before ` — `.)*
+3. **Length & Style Guardrails** (enforced by CI):
+   - Keep each description after ` — ` (including the trailing tag chip) concise: **≤ 300 characters** in `README.md` and **≤ 180 characters** in `README_CN.md`.
+   - Do **not** add `**bold**` emphasis inside the description body—only the leading `**[Plugin Name](url)**` link is bolded.
+   - Keep copy objective and free of marketing superlatives (`"the best"`, `"ultimate"`, `"revolutionary"`, `"高人气"`, `"高星"`, `"最强"`, etc.).
+4. **Local Validation**: Run the zero-dependency validator before opening a Pull Request:
    ```bash
    python3 scripts/validate.py
    ```
-6. Open a Pull Request describing your plugin—screenshots or short demo GIFs are encouraged for UI Sidecars, MCP Apps, and Desktop HUDs!
+   *(Optional: pass `--check-links` to verify live HTTP reachability of external URLs.)*
 
 ---
 
 ## 中文投稿简明规范
 
-1. **双语同步更新**：请在 [`README.md`](./README.md) 与 [`README_CN.md`](./README_CN.md) 对应分类子标题下的**同一顺序位置**同时补充英文与简体中文条目。
-2. **标准单行格式**：使用破折号 ` — `（前后各保留一个半角空格）连接标题与客观简介，并在句末附上扩展形态标签（如 `` `Aux Pane Sidecar + Skill` ``、`` `MCP App + CLI` `` 等），避免主观夸大宣传用语。
-3. **本地一键校验**：提交前运行 `python3 scripts/validate.py`，确保双语条目数量、GitHub 仓库 URL 顺序、目录锚点与排版规范 100% 通过校验。
+1. **双语同节同序**：请在 [`README.md`](./README.md) 与 [`README_CN.md`](./README_CN.md) 对应一级分类及 `###` 子分类下的**完全相同位置**同步补充英文与简体中文条目；若与已有插件同名，请补充作者后缀 `(\`github-handle\`)`。
+2. **单行精炼格式与安全图标**：行首标注权限与安全等级图标（`🟢` 标准沙箱扩展、`🔵` CDP 注入 / 系统级 GUI / 远程网关 / 多账号切换、`🟡` 客户端改包补丁或含预编译二进制、`🛡️` 官方认证），使用 ` — `（前后各留一个半角空格）连接名称与客观简介，破折号后的简介加标签长度控制在英文 **≤ 300 字符**、中文 **≤ 180 字符**；正文内不使用 `**加粗**` 或主观宣传用语（如「高人气」「最强」「终极」），句末统一保留**单个**反引号形态标签（如 `` `macOS · Aux Pane Sidecar + Skill` ``）。
+3. **本地一键校验**：提交前运行 `python3 scripts/validate.py`，确保双语章节级对齐、同名消歧、字数上限、标签规范与目录锚点 100% 通过校验。

@@ -1,2 +1,23 @@
+# macOS & OS artifacts
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Editor & temporary files
+.idea/
+.vscode/
+*.swp
+*.swo
 *.tmp
+*.bak

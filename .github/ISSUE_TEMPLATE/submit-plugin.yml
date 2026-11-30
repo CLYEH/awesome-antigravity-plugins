@@ -7,7 +7,7 @@ body:
     id: name
     attributes:
       label: Plugin Name
-      placeholder: e.g. AGY Floating HUD
+      placeholder: e.g. AGY Floating HUD (append `your-handle` if another plugin shares the same name)
     validations:
       required: true
   - type: input
@@ -31,6 +31,7 @@ body:
         - Skill Suites & Plugin Authoring Toolkits
         - Environment & Multi-Account Managers
         - Localization, Themes & Accessibility
+        - Ecosystem Trackers & Community Websites
     validations:
       required: true
   - type: checkboxes
@@ -42,6 +43,7 @@ body:
         - label: Auxiliary Pane / Sidebar UI Sidecar (sidecars/)
         - label: Interactive MCP App (ui:// resource via @modelcontextprotocol/ext-apps)
         - label: Skills (skills/<name>/SKILL.md)
+        - label: Subagents (agents/<name>.md)
         - label: MCP Server (mcp_config.json)
         - label: Lifecycle Hooks (hooks.json)
         - label: Prompt Rules (rules/AGENTS.md)
@@ -49,8 +51,8 @@ body:
   - type: textarea
     id: description
     attributes:
-      label: Short Description (English &/or Chinese)
-      description: 1–2 concise sentences explaining what the plugin solves and supported OS platforms.
+      label: Short Objective Description (English & Simplified Chinese)
+      description: 1–2 concise objective sentences (≤ 300 chars EN / ≤ 180 chars ZH, no inline bolding or marketing superlatives).
     validations:
       required: true
   - type: checkboxes
@@ -58,5 +60,5 @@ body:
     attributes:
       label: Security Check
       options:
-        - label: Source code is transparent and free of credential/token harvesting or hidden telemetry.
+        - label: Source code is transparent and free of credential/token harvesting, bypass exploits, or hidden telemetry.
           required: true

@@ -5,13 +5,20 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      check_links:
+        description: "Verify live HTTP reachability of external URLs"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
 jobs:
   validate:
-    name: Bilingual Parity & Structure Lint
+    name: Bilingual Parity & Hygiene Lint
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -22,5 +29,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run structural & EN/ZH parity checks
-        run: python3 scripts/validate.py
+      - name: Run structural, style & EN/ZH parity checks
+        run: |
+          if [ "${{ inputs.check_links }}" = "true" ]; then
+            python3 scripts/validate.py --check-links
+          else
+            python3 scripts/validate.py
+          fi
