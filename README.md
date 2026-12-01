@@ -359,6 +359,7 @@
 - 🔵 **[AGY Switch](https://github.com/anglee0323/agy-switch)** — Manage Antigravity accounts, model quotas, and local usage across macOS, Windows, and Linux through desktop and CLI interfaces. `Desktop + CLI`
 - 🔵 **[AGY CLI Manager](https://github.com/zcop/agy-cli-manager)** — Multi-account manager for Antigravity CLI featuring quota-aware failover, switching policies, and automation hooks. `CLI + Hooks`
 - 🔵 **[AGY Auth](https://github.com/fikrilal/agy-auth)** — Multi-account switcher for Google Antigravity CLI and Desktop (`agy`). `CLI`
+- 🔵 **[agy-accounts](https://github.com/saumiktewari/antigravity-multi-account)** — Single-binary Rust CLI for switching Antigravity CLI accounts on macOS and Linux, with per-account plan and `5h`/weekly quota, quota-based rotation, and credentials kept in the OS keychain. `Rust CLI`
 - 🟢 **[antigravity-nix](https://github.com/jacopone/antigravity-nix)** — Auto-updating, version-pinned Nix Flake and Home Manager overlay for Google Antigravity on Linux and macOS. `Nix Flake`
 
 ---
