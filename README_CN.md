@@ -79,6 +79,7 @@
 - 🟢 **[Project Pinboard (`agy-pin-projects`)](https://github.com/biTQ-m/agy-pin-projects)** — 同时支持 `AUX_PANE` 与 `SIDEBAR` 的置顶项目启动台及图标工坊，只读聚合本地会话工作区，支持分组拖拽、列表/宫格双视图、矢量/Emoji/仓库图标定制与 `<5ms` 会话切换。`Aux Pane + Sidebar Sidecar + Skill`
 - 🟢 **[Voice Reader (`agy-voice-reader`)](https://github.com/biTQ-m/agy-voice-reader)** — macOS 极速发音与沉浸式双语词汇工作台：划词连按两下 `⌥` 或深按触摸板即通过 ~120ms 本地词典通道与 Edge 神经语音朗读，自动注入 `rules/AGENTS.md` 中英混排规则并在侧栏生成词汇卡片。`macOS · Aux Pane Sidecar + Rules + Skill`
 - 🟢 **[Voice Wake (`voice-wake`)](https://github.com/rmqg/antigravity-voice-wake)** — macOS 离线语音唤醒与全局热键启动器：基于内置麦克风本地识别英文短语（`sherpa-onnx`）或个人声纹样本（`EfficientWord-Net`），自动切入目标工程拉起 Silero VAD 听写并附带双语侧栏面板。`macOS · Swift + Aux Pane Sidecar + Skill`
+- 🟢 **[AGY Pet (`agy-pet`)](https://github.com/RZRZ-Q/agy-pet)** — 零补丁右侧像素伴宠舞台与 macOS 透明悬浮桌宠，支持 1-PNG 单图秒变动态宠、Codex Pets v1/v2（16 方向视线）、4 套像素房间、全屏应用自动隐藏、多会话横幅秒跳、原地快捷回复与 `/hatch-pet` 孵宠。`macOS · Swift + Sidecar + Skill + Hooks`
 - 🟡 **[Antigravity Pet](https://github.com/Wlaeg/antigravity-pet)** — 零第三方运行时依赖的 Windows & macOS 原生像素桌面宠物插件，内置 8 款动画角色（含 Android Bugdroid 与 Flutter Dash）、实时 Agent 状态气泡与点击互动。`Windows / macOS · Desktop Companion`
 - 🔵 **[Atom](https://github.com/Arnav8452/atom)** — 零第三方运行时依赖的像素吉祥物插件：驻留在 Antigravity 2.0 输入栏与 `agy` CLI 状态栏中，随 Agent 状态切换 19 种动画、情绪与五款皮肤，并支持按配额休眠唤醒。`Cross-Platform · Hooks + CLI statusLine`
 
