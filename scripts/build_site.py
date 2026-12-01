@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Zero-dependency bilingual SEO & App-Store-grade static site generator for Awesome Antigravity Plugins.
+"""Google Stitch (Chromatic Daylight + Deep Space Dark) bilingual SEO static site generator.
 
-Compiles README.md (English) and README_CN.md (Simplified Chinese) into a fast,
-pre-rendered static HTML directory featuring:
-  - Precision Carbon Dark & Alabaster Light dual theme (zero AI purple-gradient slop)
-  - 3-zone Bento cards with GitHub org/author avatars, monogram fallbacks, decomposed micro-tags,
-    clean disambiguated titles, one-click Catalog ID & git clone copy, and Grid/List view toggle
-  - Command-K (⌘K / /) instant search + capability surface pills + trust-tier filters + live scroll-spy
-  - Full static HTML5 pre-rendering for Googlebot + reciprocal hreflang + Canonical + OpenGraph
-  - Rich JSON-LD (@graph: WebSite + CollectionPage + ItemList + FAQPage), sitemap.xml, robots.txt, llms.txt
+Built from the cloud-synthesized Google Stitch `Chromatic Daylight` design system & HTML layout:
+  - Luminous pearl-alabaster (#F8FAFC) default canvas with pastel multi-bloom aurora mesh
+    (plus instant 1-click toggle to Stitch Deep Space Dark mode via Tailwind `dark:` classes)
+  - Sticky frosted-glass header, Command-K (⌘K / /) search bar, capability pills & Trust Tier chips
+  - 4 colorful Bento registry stat cards + 3 Featured Native Workbenches spotlight cards
+  - 12-column workspace: 3-col sticky category rail (with colored Material Symbols & Submit CTA card)
+    + spacious 9-col 2-column Bento plugin cards with GitHub avatars / gradient squircle icons,
+    semantic pastel capability micro-tags, and one-click Catalog ID / git clone copy actions
+  - Dual-card Developer Quickstart featuring a contrasted #0F172A macOS traffic-light terminal
+  - Full Google SEO pre-rendering: 194 items in static HTML, JSON-LD (@graph), hreflang, sitemap.xml,
+    robots.txt, llms.txt, and Google Search Console verification tag support
 """
 
 from __future__ import annotations
@@ -66,129 +69,154 @@ SKIP_SECTIONS = {
 TIER_META = {
     "🛡️": {
         "key": "official",
+        "icon_name": "verified",
         "en": "Verified",
-        "en_full": "Official / Verified Partner",
+        "en_chip": "Official Verified",
+        "en_full": "First-party Google & verified Marketplace partner extension",
         "zh": "官方认证",
-        "zh_full": "官方及认证合作伙伴扩展",
+        "zh_chip": "官方与伙伴认证",
+        "zh_full": "Google 官方及内置市场认证合作伙伴扩展",
+        "badge_cls": "bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/25",
+        "chip_cls": "bg-emerald-50 text-emerald-700 border-emerald-200/80 hover:bg-emerald-100/70 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/25",
+        "icon_cls": "text-emerald-600 dark:text-emerald-400",
     },
     "🟢": {
         "key": "standard",
+        "icon_name": "shield",
         "en": "Sandboxed",
-        "en_full": "Standard Sandboxed Surface",
+        "en_chip": "Sandboxed Core",
+        "en_full": "Source-auditable bundle using official sandboxed Antigravity surfaces",
         "zh": "标准沙箱",
-        "zh_full": "基于官方插件标准沙箱构建",
+        "zh_chip": "标准沙箱插件",
+        "zh_full": "源码可审计且完全基于官方标准沙箱扩展接口构建",
+        "badge_cls": "bg-sky-50 text-sky-700 border-sky-200/80 dark:bg-sky-500/10 dark:text-sky-300 dark:border-sky-500/25",
+        "chip_cls": "bg-sky-50 text-sky-700 border-sky-200/80 hover:bg-sky-100/70 dark:bg-sky-500/10 dark:text-sky-300 dark:border-sky-500/25",
+        "icon_cls": "text-sky-600 dark:text-sky-400",
     },
     "🔵": {
         "key": "extended",
+        "icon_name": "bolt",
         "en": "Extended",
-        "en_full": "Extended Runtime / Bridge",
+        "en_chip": "Extended Bridge",
+        "en_full": "Runtime CDP UI enhancement, OS-level GUI, or cross-agent bridge",
         "zh": "扩展桥接",
-        "zh_full": "跨进程桥接 / 系统 GUI / CDP 增强",
+        "zh_chip": "扩展桥接工具",
+        "zh_full": "涉及跨进程桥接、系统级 GUI 控制或运行时 CDP 增强",
+        "badge_cls": "bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/25",
+        "chip_cls": "bg-amber-50 text-amber-800 border-amber-200/80 hover:bg-amber-100/70 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/25",
+        "icon_cls": "text-amber-600 dark:text-amber-400",
     },
     "🟡": {
         "key": "patcher",
+        "icon_name": "build",
         "en": "Patcher",
-        "en_full": "Client Bundle Patcher / Binary",
+        "en_chip": "Client Patcher",
+        "en_full": "Modifies local client bundle files or ships precompiled binaries",
         "zh": "客户端补丁",
-        "zh_full": "涉及客户端包体修改或含预编译二进制",
+        "zh_chip": "客户端补丁",
+        "zh_full": "涉及本地客户端包体修改或含预编译二进制（升级前建议备份）",
+        "badge_cls": "bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-500/25",
+        "chip_cls": "bg-rose-50 text-rose-700 border-rose-200/80 hover:bg-rose-100/70 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-500/25",
+        "icon_cls": "text-rose-600 dark:text-rose-400",
     },
     "🔴": {
         "key": "alert",
+        "icon_name": "warning",
         "en": "Audit",
-        "en_full": "Link / Security Audit Pending",
+        "en_chip": "Audit Alert",
+        "en_full": "Repository temporarily unreachable or pending security review",
         "zh": "待巡检",
-        "zh_full": "仓库暂时不可达或待安全复核",
+        "zh_chip": "待安全复核",
+        "zh_full": "仓库暂时不可达或正在等待每日安全扫描复核",
+        "badge_cls": "bg-red-50 text-red-700 border-red-200/80 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/25",
+        "chip_cls": "bg-red-50 text-red-700 border-red-200/80 dark:bg-red-500/10 dark:text-red-300",
+        "icon_cls": "text-red-600 dark:text-red-400",
     },
 }
 
-MONOCHROME_HUES = [
-    ("#0EA5E9", "#2563EB"),
-    ("#10B981", "#059669"),
-    ("#F59E0B", "#EA580C"),
-    ("#6366F1", "#7C3AED"),
-    ("#EC4899", "#E11D48"),
-    ("#14B8A6", "#0891B2"),
-    ("#8B5CF6", "#C026D3"),
-    ("#F97316", "#DC2626"),
+CATEGORY_THEMES = [
+    {
+        "icon": "view_sidebar",
+        "dot": "bg-indigo-600 dark:bg-indigo-400",
+        "icon_cls": "text-indigo-600 dark:text-indigo-400",
+        "emblem_cls": "bg-indigo-50 text-indigo-600 border-indigo-200/70 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30",
+        "active_cls": "bg-indigo-50/90 border-indigo-200/80 text-indigo-950 dark:bg-indigo-500/15 dark:border-indigo-500/30 dark:text-white",
+    },
+    {
+        "icon": "vital_signs",
+        "dot": "bg-emerald-600 dark:bg-emerald-400",
+        "icon_cls": "text-emerald-600 dark:text-emerald-400",
+        "emblem_cls": "bg-emerald-50 text-emerald-600 border-emerald-200/70 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30",
+        "active_cls": "bg-emerald-50/90 border-emerald-200/80 text-emerald-950 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-white",
+    },
+    {
+        "icon": "bolt",
+        "dot": "bg-violet-600 dark:bg-violet-400",
+        "icon_cls": "text-violet-600 dark:text-violet-400",
+        "emblem_cls": "bg-violet-50 text-violet-600 border-violet-200/70 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-500/30",
+        "active_cls": "bg-violet-50/90 border-violet-200/80 text-violet-950 dark:bg-violet-500/15 dark:border-violet-500/30 dark:text-white",
+    },
+    {
+        "icon": "public",
+        "dot": "bg-rose-600 dark:bg-rose-400",
+        "icon_cls": "text-rose-600 dark:text-rose-400",
+        "emblem_cls": "bg-rose-50 text-rose-600 border-rose-200/70 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30",
+        "active_cls": "bg-rose-50/90 border-rose-200/80 text-rose-950 dark:bg-rose-500/15 dark:border-rose-500/30 dark:text-white",
+    },
+    {
+        "icon": "hub",
+        "dot": "bg-sky-600 dark:bg-sky-400",
+        "icon_cls": "text-sky-600 dark:text-sky-400",
+        "emblem_cls": "bg-sky-50 text-sky-600 border-sky-200/70 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30",
+        "active_cls": "bg-sky-50/90 border-sky-200/80 text-sky-950 dark:bg-sky-500/15 dark:border-sky-500/30 dark:text-white",
+    },
+    {
+        "icon": "verified",
+        "dot": "bg-teal-600 dark:bg-teal-400",
+        "icon_cls": "text-teal-600 dark:text-teal-400",
+        "emblem_cls": "bg-teal-50 text-teal-600 border-teal-200/70 dark:bg-teal-500/15 dark:text-teal-300 dark:border-teal-500/30",
+        "active_cls": "bg-teal-50/90 border-teal-200/80 text-teal-950 dark:bg-teal-500/15 dark:border-teal-500/30 dark:text-white",
+    },
+    {
+        "icon": "deployed_code",
+        "dot": "bg-blue-600 dark:bg-blue-400",
+        "icon_cls": "text-blue-600 dark:text-blue-400",
+        "emblem_cls": "bg-blue-50 text-blue-600 border-blue-200/70 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30",
+        "active_cls": "bg-blue-50/90 border-blue-200/80 text-blue-950 dark:bg-blue-500/15 dark:border-blue-500/30 dark:text-white",
+    },
+    {
+        "icon": "layers",
+        "dot": "bg-amber-600 dark:bg-amber-400",
+        "icon_cls": "text-amber-600 dark:text-amber-400",
+        "emblem_cls": "bg-amber-50 text-amber-700 border-amber-200/70 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30",
+        "active_cls": "bg-amber-50/90 border-amber-200/80 text-amber-950 dark:bg-amber-500/15 dark:border-amber-500/30 dark:text-white",
+    },
+    {
+        "icon": "palette",
+        "dot": "bg-fuchsia-600 dark:bg-fuchsia-400",
+        "icon_cls": "text-fuchsia-600 dark:text-fuchsia-400",
+        "emblem_cls": "bg-fuchsia-50 text-fuchsia-600 border-fuchsia-200/70 dark:bg-fuchsia-500/15 dark:text-fuchsia-300 dark:border-fuchsia-500/30",
+        "active_cls": "bg-fuchsia-50/90 border-fuchsia-200/80 text-fuchsia-950 dark:bg-fuchsia-500/15 dark:border-fuchsia-500/30 dark:text-white",
+    },
+    {
+        "icon": "radar",
+        "dot": "bg-cyan-600 dark:bg-cyan-400",
+        "icon_cls": "text-cyan-600 dark:text-cyan-400",
+        "emblem_cls": "bg-cyan-50 text-cyan-700 border-cyan-200/70 dark:bg-cyan-500/15 dark:text-cyan-300 dark:border-cyan-500/30",
+        "active_cls": "bg-cyan-50/90 border-cyan-200/80 text-cyan-950 dark:bg-cyan-500/15 dark:border-cyan-500/30 dark:text-white",
+    },
 ]
 
-CATEGORY_PALETTES = [
-    {
-        "color": "#38BDF8",
-        "soft": "rgba(56, 189, 248, 0.14)",
-        "border": "rgba(56, 189, 248, 0.30)",
-        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1.8" y="2.5" width="12.4" height="11" rx="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M10.2 2.5v11M1.8 6h8.4" stroke="currentColor" stroke-width="1.4"/></svg>',
-    },
-    {
-        "color": "#34D399",
-        "soft": "rgba(52, 211, 153, 0.14)",
-        "border": "rgba(52, 211, 153, 0.30)",
-        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1.5 8.5h2.8l1.9-4.2 3.1 7.4 2.1-3.2h3.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    },
-    {
-        "color": "#A78BFA",
-        "soft": "rgba(167, 139, 250, 0.15)",
-        "border": "rgba(167, 139, 250, 0.32)",
-        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8.8 1.6L3.4 9h4.1l-.9 5.4L12.6 7H8.5l.3-5.4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
-    },
-    {
-        "color": "#F472B6",
-        "soft": "rgba(244, 114, 182, 0.14)",
-        "border": "rgba(244, 114, 182, 0.30)",
-        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M2.2 8h11.6M8 2c1.9 1.8 1.9 10.2 0 12M8 2c-1.9 1.8-1.9 10.2 0 12" stroke="currentColor" stroke-width="1.3"/></svg>',
-    },
-    {
-        "color": "#FB923C",
-        "soft": "rgba(251, 146, 60, 0.14)",
-        "border": "rgba(251, 146, 60, 0.30)",
-        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6.4 9.6l3.2-3.2M5.2 11.5l-1.3 1.3a2.4 2.4 0 01-3.4-3.4l1.3-1.3m9-2.2l1.3-1.3a2.4 2.4 0 00-3.4-3.4L7.4 2.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg>',
-    },
-    {
-        "color": "#2DD4BF",
-        "soft": "rgba(45, 212, 191, 0.14)",
-        "border": "rgba(45, 212, 191, 0.30)",
-        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5l5.2 2.1v4c0 3.3-2.2 6.3-5.2 7.1-3-.8-5.2-3.8-5.2-7.1v-4L8 1.5z" stroke="currentColor" stroke-width="1.4"/><path d="M5.7 8l1.6 1.6 3.1-3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    },
-    {
-        "color": "#818CF8",
-        "soft": "rgba(129, 140, 248, 0.15)",
-        "border": "rgba(129, 140, 248, 0.32)",
-        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.8l5.5 3.1v6.2L8 14.2 2.5 11.1V4.9L8 1.8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2" stroke="currentColor" stroke-width="1.4"/></svg>',
-    },
-    {
-        "color": "#FBBF24",
-        "soft": "rgba(251, 191, 36, 0.14)",
-        "border": "rgba(251, 191, 36, 0.30)",
-        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L2 5.3 8 8.6l6-3.3L8 2zM2 8.2l6 3.3 6-3.3M2 11.1l6 3.3 6-3.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    },
-    {
-        "color": "#E879F9",
-        "soft": "rgba(232, 121, 249, 0.14)",
-        "border": "rgba(232, 121, 249, 0.30)",
-        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="6.2" r="1" fill="currentColor"/><circle cx="10" cy="6.2" r="1" fill="currentColor"/><circle cx="5.6" cy="9.8" r="1" fill="currentColor"/></svg>',
-    },
-    {
-        "color": "#4ADE80",
-        "soft": "rgba(74, 222, 128, 0.14)",
-        "border": "rgba(74, 222, 128, 0.30)",
-        "svg": '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 8l4.2-4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
-    },
+SQUIRCLE_GRADIENTS = [
+    ("from-indigo-500 to-blue-600", "shadow-indigo-500/20", "widgets"),
+    ("from-emerald-500 to-teal-500", "shadow-emerald-500/20", "monitoring"),
+    ("from-violet-500 to-purple-600", "shadow-violet-500/20", "auto_awesome"),
+    ("from-sky-500 to-cyan-600", "shadow-sky-500/20", "terminal"),
+    ("from-rose-500 to-pink-600", "shadow-rose-500/20", "extension"),
+    ("from-amber-500 to-orange-600", "shadow-amber-500/20", "bolt"),
+    ("from-blue-500 to-indigo-600", "shadow-blue-500/20", "hub"),
+    ("from-fuchsia-500 to-purple-600", "shadow-fuchsia-500/20", "layers"),
 ]
-
-
-def tag_tone_class(tag: str) -> str:
-    low = tag.lower()
-    if any(k in low for k in ("sidecar", "aux pane", "sidebar", "desktop ui", "ui", "workbench")):
-        return "tone-sky"
-    if any(k in low for k in ("mcp", "acp", "bridge", "server", "harness", "↔")):
-        return "tone-violet"
-    if any(k in low for k in ("skill", "subagent", "rules", "swarm", "sdd", "agent", "精选")):
-        return "tone-emerald"
-    if any(k in low for k in ("hud", "statusline", "hook", "cli", "tui", "tray", "tracker")):
-        return "tone-amber"
-    if any(k in low for k in ("zh-", "pt-", "rtl", "theme", "companion", "pet")):
-        return "tone-rose"
-    return "tone-cyan"
 
 
 def slugify(heading: str) -> str:
@@ -205,7 +233,7 @@ def slugify(heading: str) -> str:
 
 
 def render_inline_md(text: str) -> str:
-    """Safely escape HTML while rendering inline `code` and [links](https://...)."""
+    """Safely escape HTML while rendering inline `code`, **bold**, and [links](https://...)."""
     tokens: list[str] = []
 
     def save_token(rendered: str) -> str:
@@ -214,15 +242,21 @@ def render_inline_md(text: str) -> str:
         return f"\x00TOK{idx}\x00"
 
     def repl_code(m: re.Match[str]) -> str:
-        return save_token(f"<code>{html.escape(m.group(1))}</code>")
+        return save_token(
+            '<code class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-indigo-50/80 text-indigo-700 border border-indigo-200/60 '
+            'dark:bg-slate-800 dark:text-indigo-300 dark:border-slate-700">'
+            f"{html.escape(m.group(1))}</code>"
+        )
 
     def repl_link(m: re.Match[str]) -> str:
         label = html.escape(m.group(1))
         url = html.escape(m.group(2), quote=True)
-        return save_token(f'<a href="{url}" target="_blank" rel="noopener">{label}</a>')
+        return save_token(
+            f'<a class="text-indigo-600 dark:text-indigo-400 font-medium hover:underline" href="{url}" target="_blank" rel="noopener">{label}</a>'
+        )
 
     def repl_bold(m: re.Match[str]) -> str:
-        return save_token(f"<strong>{html.escape(m.group(1))}</strong>")
+        return save_token(f'<strong class="font-semibold text-slate-900 dark:text-white">{html.escape(m.group(1))}</strong>')
 
     staged = INLINE_CODE_RE.sub(repl_code, text)
     staged = INLINE_LINK_RE.sub(repl_link, staged)
@@ -236,6 +270,7 @@ def render_inline_md(text: str) -> str:
 def strip_md(text: str) -> str:
     cleaned = INLINE_LINK_RE.sub(r"\1", text)
     cleaned = INLINE_CODE_RE.sub(r"\1", cleaned)
+    cleaned = INLINE_BOLD_RE.sub(r"\1", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
@@ -259,20 +294,6 @@ def parse_github_owner_repo(url: str) -> tuple[str, str]:
     return "", ""
 
 
-def compute_monogram(title: str) -> str:
-    words = re.findall(r"[A-Za-z0-9]+", title)
-    if len(words) >= 2:
-        if words[0].upper() in {"AGY", "ANTIGRAVITY", "GOOGLE"} and len(words) >= 3:
-            return (words[1][0] + words[2][0]).upper()
-        return (words[0][0] + words[1][0]).upper()
-    if words:
-        return words[0][:2].upper()
-    for ch in title:
-        if ch.strip():
-            return ch
-    return "AG"
-
-
 def split_micro_tags(tag_str: str) -> list[str]:
     if not tag_str:
         return []
@@ -282,6 +303,21 @@ def split_micro_tags(tag_str: str) -> list[str]:
         if cleaned:
             parts.append(cleaned)
     return parts[:4]
+
+
+def tag_pill_classes(tag: str) -> str:
+    low = tag.lower()
+    if any(k in low for k in ("sidecar", "aux pane", "sidebar", "desktop ui", "ui", "workbench")):
+        return "bg-indigo-50 border-indigo-200/70 text-indigo-700 dark:bg-indigo-500/12 dark:border-indigo-500/25 dark:text-indigo-300"
+    if any(k in low for k in ("mcp", "acp", "bridge", "server", "harness", "↔")):
+        return "bg-purple-50 border-purple-200/70 text-purple-700 dark:bg-purple-500/12 dark:border-purple-500/25 dark:text-purple-300"
+    if any(k in low for k in ("skill", "subagent", "rules", "swarm", "sdd", "agent", "精选", "official")):
+        return "bg-emerald-50 border-emerald-200/70 text-emerald-700 dark:bg-emerald-500/12 dark:border-emerald-500/25 dark:text-emerald-300"
+    if any(k in low for k in ("hud", "statusline", "hook", "cli", "tui", "tray", "tracker")):
+        return "bg-amber-50 border-amber-200/70 text-amber-800 dark:bg-amber-500/12 dark:border-amber-500/25 dark:text-amber-300"
+    if any(k in low for k in ("zh-", "pt-", "rtl", "theme", "companion", "pet", "partner")):
+        return "bg-rose-50 border-rose-200/70 text-rose-700 dark:bg-rose-500/12 dark:border-rose-500/25 dark:text-rose-300"
+    return "bg-sky-50 border-sky-200/70 text-sky-700 dark:bg-sky-500/12 dark:border-sky-500/25 dark:text-sky-300"
 
 
 def detect_surfaces(item: dict) -> list[str]:
@@ -431,6 +467,10 @@ def parse_catalog(readme_path: Path) -> tuple[list[dict], list[dict], Counter[st
             is_official_ns = catalog_id.startswith("antigravity-plugins-official/")
             vendor_label = "Google Official" if is_official_ns else "Verified Partner"
 
+            micro = ["Google Official" if is_official_ns else "Official Partner", "Marketplace"]
+            if extra_clean:
+                micro.append(strip_md(extra_clean))
+
             item = {
                 "kind": "marketplace",
                 "icon": "🛡️",
@@ -448,7 +488,7 @@ def parse_catalog(readme_path: Path) -> tuple[list[dict], list[dict], Counter[st
                 "desc_html": render_inline_md(highlights),
                 "desc_plain": strip_md(highlights),
                 "tag": "Marketplace",
-                "micro_tags": ["Official" if is_official_ns else "Partner", "Marketplace"],
+                "micro_tags": micro[:3],
                 "category": current_h2["title"],
                 "subcategory": current_group["title"],
             }
@@ -582,75 +622,112 @@ def build_json_ld(
     return json.dumps(graph, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-SHIELD_SVG = (
-    '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
-    '<path d="M8 1.3L2.6 3.5v4.1c0 3.45 2.3 6.58 5.4 7.4 3.1-.82 5.4-3.95 5.4-7.4V3.5L8 1.3z" '
-    'stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>'
-    '<path d="M5.7 8.1l1.55 1.55L10.5 6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
-    "</svg>"
-)
-
-COPY_SVG = (
-    '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
-    '<rect x="5.2" y="5.2" width="8.3" height="8.3" rx="1.8" stroke="currentColor" stroke-width="1.4"/>'
-    '<path d="M3.5 10.8H3A1.5 1.5 0 011.5 9.3V3A1.5 1.5 0 013 1.5h6.3A1.5 1.5 0 0110.8 3v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>'
-    "</svg>"
-)
-
-CHECK_SVG = (
-    '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
-    '<path d="M3.2 8.4l3.1 3.1 6.5-6.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>'
-    "</svg>"
-)
-
-ARROW_UP_RIGHT_SVG = (
-    '<svg class="ext-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
-    '<path d="M4.5 11.5L11.5 4.5M5.8 4.5h5.7v5.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
-    "</svg>"
-)
-
-
-def title_with_arrow(name: str) -> str:
-    """Bind the external-link arrow to the final word so it never orphans on a new line."""
-    parts = name.rsplit(" ", 1)
-    if len(parts) == 2:
-        return f'{html.escape(parts[0])} <span class="tail-nw">{html.escape(parts[1])}{ARROW_UP_RIGHT_SVG}</span>'
-    return f'<span class="tail-nw">{html.escape(name)}{ARROW_UP_RIGHT_SVG}</span>'
-
-
-def render_avatar_html(item: dict, seq: int) -> str:
-    mono = html.escape(compute_monogram(item["name"]))
-    c1, c2 = MONOCHROME_HUES[seq % len(MONOCHROME_HUES)]
+def render_app_icon(item: dict, seq: int) -> str:
+    grad, shadow, mat_icon = SQUIRCLE_GRADIENTS[seq % len(SQUIRCLE_GRADIENTS)]
     owner = item["owner"]
-    if owner:
-        avatar_url = f"https://github.com/{html.escape(owner, quote=True)}.png?size=80"
-        return (
-            f'<div class="card-icon" style="--mono-a:{c1};--mono-b:{c2}">'
-            f'<img src="{avatar_url}" alt="" width="38" height="38" loading="lazy" decoding="async" '
-            f'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'" />'
-            f'<span class="mono-fallback" style="display:none">{mono}</span>'
-            f"</div>"
-        )
-    return (
-        f'<div class="card-icon" style="--mono-a:{c1};--mono-b:{c2}">'
-        f'<span class="mono-fallback">{mono}</span>'
+    fallback_div = (
+        f'<div class="w-11 h-11 rounded-xl bg-gradient-to-tr {grad} flex items-center justify-center shadow-md {shadow} shrink-0"'
+        f'{" style=\"display:none\"" if owner else ""}>'
+        f'<span class="material-symbols-outlined text-white text-[22px]">{mat_icon}</span>'
         f"</div>"
     )
-
-
-def render_tier_badge(icon: str, is_zh: bool) -> str:
-    meta = TIER_META[icon]
-    label = meta["zh"] if is_zh else meta["en"]
-    tooltip = meta["zh_full"] if is_zh else meta["en_full"]
-    key = meta["key"]
-    if key == "official":
+    if owner:
+        avatar_url = f"https://github.com/{html.escape(owner, quote=True)}.png?size=88"
         return (
-            f'<span class="trust-pill tier-{key}" title="{html.escape(tooltip, quote=True)}">'
-            f"{SHIELD_SVG}<span>{html.escape(label)}</span></span>"
+            f'<div class="w-11 h-11 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800 shadow-xs shrink-0 flex items-center justify-center">'
+            f'<img src="{avatar_url}" alt="" width="44" height="44" loading="lazy" decoding="async" class="w-full h-full object-cover" '
+            f'onerror="this.parentElement.style.display=\'none\';this.parentElement.nextElementSibling.style.display=\'flex\'" />'
+            f"</div>{fallback_div}"
         )
+    return fallback_div
+
+
+def render_spotlight_section(items: list[dict], is_zh: bool, copy_done: str) -> str:
+    # Pick 3 iconic native workbenches from our real catalog
+    targets = [
+        "https://github.com/bitq-m/agy-floating-hud",
+        "https://github.com/bitq-m/agy-pin-projects",
+        "https://github.com/bitq-m/agy-postman",
+    ]
+    by_url = {i["url"].lower(): i for i in items}
+    picked = [by_url[u] for u in targets if u in by_url]
+    if len(picked) < 3:
+        picked = items[:3]
+
+    styles = [
+        (
+            "from-indigo-50/90 via-blue-50/40 to-transparent dark:from-indigo-500/15 dark:via-blue-500/5",
+            "from-indigo-600 to-blue-500 shadow-indigo-500/25",
+            "dock_to_bottom",
+            "text-indigo-600 dark:text-indigo-400",
+        ),
+        (
+            "from-sky-50/90 via-teal-50/40 to-transparent dark:from-sky-500/15 dark:via-teal-500/5",
+            "from-sky-500 to-teal-500 shadow-sky-500/25",
+            "splitscreen_left",
+            "text-sky-600 dark:text-sky-400",
+        ),
+        (
+            "from-rose-50/90 via-purple-50/40 to-transparent dark:from-rose-500/15 dark:via-purple-500/5",
+            "from-rose-500 to-violet-600 shadow-rose-500/25",
+            "api",
+            "text-rose-600 dark:text-rose-400",
+        ),
+    ]
+
+    heading = "精选原生工作台与灵动岛套件" if is_zh else "Featured Native Workbenches"
+    eyebrow = "BUILT FOR ANTIGRAVITY 2.0" if not is_zh else "ANTIGRAVITY 2.0 原生桌面增强"
+    open_lbl = "打开仓库" if is_zh else "Open Repo"
+
+    cards: list[str] = []
+    for idx, it in enumerate(picked):
+        wash, sq_grad, mat_ic, sub_color = styles[idx % 3]
+        tmeta = TIER_META[it["icon"]]
+        tlabel = tmeta["zh"] if is_zh else tmeta["en"]
+        clone_cmd = f"git clone {it['url']}.git"
+        short_cmd = f"git clone {it['repo_name'] or it['subtitle']}"
+
+        cards.append(
+            f'<div class="relative rounded-2xl p-6 bg-white dark:bg-[#11192D] border border-slate-200/90 dark:border-slate-800 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">'
+            f'<div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b {wash} pointer-events-none"></div>'
+            f'<div class="relative z-10">'
+            f'<div class="flex items-center justify-between mb-4">'
+            f'<div class="w-12 h-12 rounded-xl bg-gradient-to-tr {sq_grad} flex items-center justify-center shadow-md">'
+            f'<span class="material-symbols-outlined text-white text-2xl">{mat_ic}</span>'
+            f"</div>"
+            f'<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold border {tmeta["badge_cls"]} flex items-center gap-1">'
+            f'<span class="material-symbols-outlined text-[13px] {tmeta["icon_cls"]}">{tmeta["icon_name"]}</span> {html.escape(tlabel)}'
+            f"</span>"
+            f"</div>"
+            f'<h3 class="text-lg font-headline font-bold text-slate-900 dark:text-white mb-1">'
+            f'<a href="{html.escape(it["url"], quote=True)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">'
+            f'{html.escape(it["name"])}'
+            f'<span class="material-symbols-outlined text-slate-400 text-[16px]">open_in_new</span>'
+            f"</a></h3>"
+            f'<p class="text-xs font-mono font-semibold {sub_color} mb-3">{html.escape(it["subtitle"])}</p>'
+            f'<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">{it["desc_html"]}</p>'
+            f"</div>"
+            f'<div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 relative z-10">'
+            f'<button type="button" class="copy-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-xs font-mono text-slate-800 dark:text-slate-200 transition-all border border-slate-200/60 dark:border-slate-700 min-w-0" data-copy="{html.escape(clone_cmd, quote=True)}">'
+            f'<span class="material-symbols-outlined text-[14px] text-slate-500 dark:text-slate-400 shrink-0">content_copy</span>'
+            f'<span class="truncate max-w-[185px]">{html.escape(short_cmd)}</span>'
+            f"</button>"
+            f'<a href="{html.escape(it["url"], quote=True)}" target="_blank" rel="noopener" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">{open_lbl} →</a>'
+            f"</div>"
+            f"</div>"
+        )
+
     return (
-        f'<span class="trust-pill tier-{key}" title="{html.escape(tooltip, quote=True)}">'
-        f'<i class="status-dot"></i><span>{html.escape(label)}</span></span>'
+        f'<section id="spotlight-section" class="mt-14">'
+        f'<div class="flex items-center justify-between mb-5 flex-wrap gap-2">'
+        f'<div class="flex items-center gap-2.5">'
+        f'<span class="material-symbols-outlined text-amber-500 text-[24px]" style="font-variation-settings: \'FILL\' 1;">stars</span>'
+        f'<h2 class="text-xl font-headline font-bold text-slate-900 dark:text-white tracking-tight">{html.escape(heading)}</h2>'
+        f"</div>"
+        f'<span class="text-xs font-mono font-semibold text-slate-400 dark:text-slate-500">{html.escape(eyebrow)}</span>'
+        f"</div>"
+        f'<div class="grid grid-cols-1 md:grid-cols-3 gap-6">{"".join(cards)}</div>'
+        f"</section>"
     )
 
 
@@ -675,6 +752,16 @@ def render_page(
     mkt_count = sum(1 for i in items if i["kind"] == "marketplace")
     cat_total = len(categories)
 
+    surf_counts = Counter()
+    for it in items:
+        for s in it["surfaces"]:
+            surf_counts[s] += 1
+
+    mkt_cat_slug = next(
+        (c["slug"] for c in categories if "marketplace" in c["slug"] or "应用市场" in c["title"]),
+        categories[0]["slug"],
+    )
+
     if is_zh:
         title = f"Awesome Antigravity Plugins — {total}+ Google Antigravity 插件、Sidecar、HUD 与技能目录"
         description = (
@@ -685,56 +772,61 @@ def render_page(
             "Google Antigravity, Antigravity 插件, Antigravity Plugins, agy CLI, Antigravity 2.0, "
             "UI Sidecar, MCP App, Antigravity HUD, Antigravity 汉化, Antigravity Skills, Awesome Antigravity"
         )
-        status_banner = f"已收录 {total} 款扩展 · 每小时 PR 自动巡检 · 每日安全扫描"
-        hero_h1_html = 'Google <span class="grad-word">Antigravity</span> 精选插件目录'
-        hero_sub = (
-            "面向 <strong>Antigravity 2.0 Desktop / IDE</strong> 与 <strong><code>agy</code> CLI</strong> 的开源扩展生态索引。"
-            "一站检索右侧辅助栏 Sidecar、交互式 MCP App、macOS 灵动岛 HUD、CLI 状态栏、智能体技能与官方认证插件。"
-        )
-        metrics = [
-            (str(total), "总计收录扩展"),
-            (str(comm_count), "开源社区仓库"),
-            (str(mkt_count), "官方与伙伴插件"),
-            (str(cat_total), "核心技术领域"),
-        ]
-        search_placeholder = "搜索插件名称、能力描述、作者、Catalog ID… "
-        surface_pills = [
-            ("all", "全部扩展"),
-            ("sidecar", "辅助栏 Sidecar"),
-            ("mcp", "MCP 应用与服务"),
-            ("hud", "HUD 与状态栏"),
-            ("skills", "Skills 与智能体"),
-            ("marketplace", "官方应用市场"),
-            ("themes", "主题与多语言"),
-        ]
-        scope_all = "全部等级"
-        nav_install = "快速安装"
-        star_cta = "GitHub Star"
+        nav_explore = "浏览全部"
+        nav_mkt = "官方市场"
+        nav_cats = "分类导航"
+        nav_quick = "快速安装"
         submit_cta = "提交插件"
-        toc_heading = "分类索引"
-        showing_tpl = "共展示 {n} 款扩展"
-        empty_title = "没有找到匹配的插件"
-        empty_msg = "请尝试更换搜索词，或点击下方按钮重置筛选条件。"
-        reset_btn = "重置所有筛选"
-        copy_id_label = "复制 ID"
-        clone_label = "复制安装"
-        copied_label = "已复制"
-        source_label = "源码"
-        install_heading = "30 秒快速上手与常见问题"
-        install_sub = "支持从 Antigravity 2.0 内置应用市场一键安装，或直接克隆至本地插件目录实时热加载。"
-        mkt_box_title = "方式一 · 内置应用市场（官方与认证伙伴）"
-        mkt_box_desc = "打开 Antigravity 2.0 桌面端 <strong>Customizations → Plugins</strong>，粘贴卡片底部的 <code>Catalog ID</code> 即可一键启用。"
-        cli_box_title = "方式二 · 开源社区插件（本地热加载）"
-        faq_cards = [
-            (
-                "什么是 Google Antigravity 插件（plugin.json）？",
-                "在 Antigravity 2.0 与 <code>agy</code> CLI 中，<code>plugin.json</code> 将右侧辅助栏 <code>sidecars/</code>、交互式 <code>MCP App</code>（<code>ui://</code>）、<code>skills/</code>、<code>mcp_config.json</code>、<code>hooks.json</code>、<code>rules/AGENTS.md</code> 与 <code>agents/</code> 封装为可整体启停的独立命名空间单元。",
-            ),
-            (
-                "四个安全与权限等级标签分别代表什么？",
-                "<strong>官方认证</strong>代表 Google 第一方及官方市场认证伙伴；<strong>标准沙箱</strong>代表纯源码可审计且仅使用标准扩展接口；<strong>扩展桥接</strong>涉及运行时 CDP 增强、系统级 GUI 或外部网关；<strong>客户端补丁</strong>涉及修改本地安装包体（升级前建议备份）。",
-            ),
+        star_cta = "Star"
+        status_pill = f"已收录 {total} 款扩展 · 每小时 PR 自动巡检 · 每日安全扫描"
+        hero_h1 = (
+            '用社区与官方精选插件全面强化 '
+            '<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 '
+            'dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400">Google Antigravity</span>'
+        )
+        hero_sub = (
+            '面向 <strong class="font-semibold text-slate-900 dark:text-white">Antigravity 2.0 Desktop / IDE</strong> 与 '
+            '<code class="font-mono text-xs px-2 py-0.5 rounded-md bg-indigo-50 border border-indigo-200/60 text-indigo-700 font-semibold '
+            'dark:bg-indigo-500/15 dark:border-indigo-500/30 dark:text-indigo-300">plugin.json</code> 生态的双语检索站——'
+            "一站发现右侧辅助栏 Sidecar、交互式 MCP App、macOS 灵动岛 HUD、CLI 状态栏与智能体技能。"
+        )
+        search_ph = f"搜索 {total} 款插件名称、功能关键词、作者或 Catalog ID（按 ⌘K 聚焦）…"
+        surface_pills = [
+            ("all", f"全部扩展 ({total})"),
+            ("sidecar", f"辅助栏 Sidecar ({surf_counts['sidecar']})"),
+            ("mcp", f"MCP 应用与服务 ({surf_counts['mcp']})"),
+            ("hud", f"灵动岛 HUD 与状态栏 ({surf_counts['hud']})"),
+            ("skills", f"Skills 与智能体 ({surf_counts['skills']})"),
+            ("marketplace", f"官方应用市场 ({mkt_count})"),
+            ("themes", f"主题与多语言 ({surf_counts['themes']})"),
         ]
+        trust_label = "安全边界:"
+        trust_all = "全部等级"
+        stat_cards = [
+            ("实时索引库", str(total), "每小时自动校验双语条目同步", "database", "from-indigo-500 to-indigo-600", "bg-indigo-50 text-indigo-600 border-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30", True),
+            ("开源社区仓库", str(comm_count), "MIT / Apache-2.0 等开放源码审计", "code", "from-emerald-500 to-teal-500", "bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30", False),
+            ("官方与伙伴扩展", str(mkt_count), "内置应用市场一键搜索 Catalog ID 安装", "verified_user", "from-sky-500 to-blue-600", "bg-sky-50 text-sky-600 border-sky-100 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30", False),
+            ("生态技术分类", str(cat_total), "覆盖桌面 HUD、MCP App 到多智能体编排", "category", "from-rose-500 to-pink-500", "bg-rose-50 text-rose-600 border-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30", False),
+        ]
+        rail_heading = "生态分类导航"
+        showing_tpl = "当前匹配 {n} 款扩展"
+        cta_box_title = "提交你的开源插件"
+        cta_box_desc = "开发了 Antigravity Sidecar、MCP App、HUD 或技能包？提交 Issue 或 PR 即可纳入每日自动巡检索引。"
+        cta_box_btn = "立即提交收录"
+        empty_title = "未找到匹配的扩展"
+        empty_desc = "请尝试更换关键词，或点击下方按钮重置当前的分类与安全等级筛选。"
+        reset_lbl = "重置所有筛选"
+        copy_done = "已复制!"
+        source_lbl = "源码 ↗"
+        repo_lbl = "仓库 ↗"
+        qs_title = "30 秒快速安装与 Manifest 指南"
+        qs_sub = "通过 Antigravity 2.0 桌面端应用市场一键安装，或使用终端克隆热加载本地开源插件。"
+        qs_schema_btn = "查看插件目录规范 →"
+        qs_a_title = "方式一：内置应用市场一键安装"
+        qs_a_desc = "打开 Antigravity 2.0 桌面端，进入 Customizations → Plugins，直接粘贴任意官方扩展的 Catalog ID："
+        qs_b_title = "方式二：终端克隆与 CLI 实时启停"
+        qs_b_desc = "将开源社区插件克隆至本机全局目录并一键启用（无需重启客户端）："
+        footer_tagline = "面向 Google Antigravity（agy CLI 与 Antigravity 2.0 Desktop/IDE）的双语开源插件、UI Sidecar、MCP App 与智能体技能精选索引。"
     else:
         title = f"Awesome Antigravity Plugins — {total}+ Google Antigravity Sidecars, MCP Apps, HUDs & Skills"
         description = (
@@ -745,57 +837,59 @@ def render_page(
             "Google Antigravity, Antigravity plugins, Awesome Antigravity Plugins, agy CLI, Antigravity 2.0, "
             "Antigravity IDE, UI Sidecar, MCP Apps, Antigravity HUD, Antigravity statusline, Antigravity skills, MCP server"
         )
-        status_banner = f"{total} Curated Extensions · Hourly PR Triage · Daily Security Audit"
-        hero_h1_html = 'Awesome <span class="grad-word">Antigravity</span> Plugins'
-        hero_sub = (
-            "The open-source ecosystem directory for <strong>Google Antigravity 2.0 Desktop/IDE</strong> and "
-            "<strong><code>agy</code> CLI</strong>—indexing Auxiliary Pane UI sidecars, interactive MCP Apps, "
-            "Dynamic Island HUDs, statuslines, skills, and verified Marketplace bundles."
-        )
-        metrics = [
-            (str(total), "Indexed Extensions"),
-            (str(comm_count), "Open-Source Repos"),
-            (str(mkt_count), "Marketplace Bundles"),
-            (str(cat_total), "Ecosystem Categories"),
-        ]
-        search_placeholder = "Search plugins, UI sidecars, HUDs, authors, or Catalog IDs..."
-        surface_pills = [
-            ("all", "All Extensions"),
-            ("sidecar", "UI Sidecars"),
-            ("mcp", "MCP Apps & Servers"),
-            ("hud", "HUDs & Statuslines"),
-            ("skills", "Skills & Agents"),
-            ("marketplace", "Marketplace"),
-            ("themes", "Themes & i18n"),
-        ]
-        scope_all = "All Scopes"
-        nav_install = "Quickstart"
-        star_cta = "Star on GitHub"
+        nav_explore = "Explore"
+        nav_mkt = "Marketplace"
+        nav_cats = "Categories"
+        nav_quick = "Quickstart Guide"
         submit_cta = "Submit Plugin"
-        toc_heading = "Categories"
-        showing_tpl = "Showing {n} extensions"
-        empty_title = "No matching extensions"
-        empty_msg = "Try broadening your search query or resetting the active filters."
-        reset_btn = "Reset all filters"
-        copy_id_label = "Copy ID"
-        clone_label = "Clone"
-        copied_label = "Copied"
-        source_label = "Source"
-        install_heading = "Quick Install & Ecosystem Guide"
-        install_sub = "Install verified bundles in one click inside Antigravity 2.0 Desktop, or drop open-source plugins into your local config directory."
-        mkt_box_title = "01 · Official Marketplace Extensions"
-        mkt_box_desc = "Open <strong>Customizations → Plugins</strong> in Antigravity 2.0 Desktop and paste any card's <code>Catalog ID</code> for instant one-click installation."
-        cli_box_title = "02 · Open-Source Community Plugins"
-        faq_cards = [
-            (
-                "What is a Google Antigravity Plugin (plugin.json)?",
-                "A <code>plugin.json</code> bundle packages Auxiliary Pane <code>sidecars/</code>, interactive <code>MCP Apps</code> (<code>ui://</code>), <code>skills/&lt;name&gt;/SKILL.md</code>, <code>mcp_config.json</code>, <code>hooks.json</code>, <code>rules/AGENTS.md</code>, and <code>agents/</code> into one live-toggleable unit.",
-            ),
-            (
-                "How are extensions security-triaged?",
-                "Every listed repository undergoes automated daily reachability, license, and commit-diff checks. Cards clearly distinguish <strong>Verified</strong> vendor bundles, <strong>Sandboxed</strong> official-surface plugins, <strong>Extended</strong> runtime bridges, and <strong>Patcher</strong> utilities.",
-            ),
+        star_cta = "Star"
+        status_pill = f"{total} Curated Extensions · Hourly PR Triage · Daily Security Scan"
+        hero_h1 = (
+            'Supercharge <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 '
+            'dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400">Google Antigravity</span> with Community &amp; Official Plugins'
+        )
+        hero_sub = (
+            'The curated directory of <code class="font-mono text-xs px-2 py-0.5 rounded-md bg-indigo-50 border border-indigo-200/60 text-indigo-700 font-semibold '
+            'dark:bg-indigo-500/15 dark:border-indigo-500/30 dark:text-indigo-300">plugin.json</code> bundles, Aux Pane UI sidecars, '
+            "interactive Model Context Protocol (MCP) apps, macOS Dynamic Island HUDs, and verified AI Agent skills."
+        )
+        search_ph = f"Search {total} plugins by name, tag, author, or Catalog ID (Press ⌘K)..."
+        surface_pills = [
+            ("all", f"All Extensions ({total})"),
+            ("sidecar", f"UI Sidecars ({surf_counts['sidecar']})"),
+            ("mcp", f"MCP Apps ({surf_counts['mcp']})"),
+            ("hud", f"Dynamic Island & HUDs ({surf_counts['hud']})"),
+            ("skills", f"Skills & Swarm ({surf_counts['skills']})"),
+            ("marketplace", f"Official Marketplace ({mkt_count})"),
+            ("themes", f"Themes & i18n ({surf_counts['themes']})"),
         ]
+        trust_label = "TRUST TIER:"
+        trust_all = "All Tiers"
+        stat_cards = [
+            ("Live Registry", str(total), "Hourly PR parity check & daily audit", "database", "from-indigo-500 to-indigo-600", "bg-indigo-50 text-indigo-600 border-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30", True),
+            ("Permissive Code", str(comm_count), "Open-source community repositories", "code", "from-emerald-500 to-teal-500", "bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30", False),
+            ("Marketplace Catalog", str(mkt_count), "Official Google & verified partner bundles", "verified_user", "from-sky-500 to-blue-600", "bg-sky-50 text-sky-600 border-sky-100 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30", False),
+            ("Ecosystem Scope", str(cat_total), "Categories · CLI statuslines to swarms", "category", "from-rose-500 to-pink-500", "bg-rose-50 text-rose-600 border-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30", False),
+        ]
+        rail_heading = "Ecosystem Categories"
+        showing_tpl = "Showing {n} extensions"
+        cta_box_title = "Submit Your Plugin"
+        cta_box_desc = "Built an MCP App, Sidecar, HUD, or Skill suite? Submit a PR or issue to get indexed with daily security checks."
+        cta_box_btn = "Publish to Directory"
+        empty_title = "No matching extensions found"
+        empty_desc = "Try broadening your search terms or reset the active category and trust tier filters."
+        reset_lbl = "Reset Filters"
+        copy_done = "Copied!"
+        source_lbl = "Source ↗"
+        repo_lbl = "GitHub ↗"
+        qs_title = "Developer Installation & Manifest Quickstart"
+        qs_sub = "Get extensions running in under 30 seconds via Antigravity 2.0 Desktop UI or the agy CLI."
+        qs_schema_btn = "Plugin Anatomy Guide →"
+        qs_a_title = "1-Click Antigravity Marketplace"
+        qs_a_desc = "Open Antigravity 2.0 Desktop → Customizations → Plugins, and search by name or paste any Catalog ID:"
+        qs_b_title = "Terminal CLI & Git Clone"
+        qs_b_desc = "Clone open-source community plugins into ~/.gemini/config/plugins/ and enable live without restarting:"
+        footer_tagline = "Community-curated bilingual directory of Google Antigravity plugins, Auxiliary Pane UI sidecars, MCP apps, HUDs, statuslines, and Marketplace extensions."
 
     gsc_meta = (
         f'\n  <meta name="google-site-verification" content="{html.escape(gsc_token, quote=True)}" />'
@@ -813,54 +907,93 @@ def render_page(
         iso_date=iso_date,
     )
 
-    metric_tones = ["m-sky", "m-emerald", "m-violet", "m-amber"]
-    metrics_html = "".join(
-        f'<div class="metric-item {metric_tones[idx % 4]}"><span class="metric-val">{html.escape(v)}</span><span class="metric-lbl">{html.escape(lbl)}</span></div>'
-        for idx, (v, lbl) in enumerate(metrics)
-    )
+    # Surface Quick-Filter Buttons
+    surf_btns_html: list[str] = []
+    for idx, (skey, slbl) in enumerate(surface_pills):
+        if idx == 0:
+            cls = "surf-btn active px-4 py-2 rounded-xl bg-indigo-600 text-white font-semibold whitespace-nowrap shadow-md shadow-indigo-500/20 hover:bg-indigo-700 transition-all"
+        else:
+            cls = "surf-btn px-4 py-2 rounded-xl bg-white dark:bg-[#11192D] hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 font-medium whitespace-nowrap shadow-xs transition-all"
+        surf_btns_html.append(
+            f'<button type="button" class="{cls}" data-surface="{skey}">{html.escape(slbl)}</button>'
+        )
 
-    surface_btns = "".join(
-        f'<button type="button" class="surface-pill{" active" if idx == 0 else ""}" data-surface="{key}">{html.escape(lbl)}</button>'
-        for idx, (key, lbl) in enumerate(surface_pills)
-    )
-
-    scope_btns = [
-        f'<button type="button" class="scope-btn active" data-tier="all">{html.escape(scope_all)}</button>'
+    # Trust Tier Filter Chips
+    tier_btns_html = [
+        f'<button type="button" class="tier-btn active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 border border-slate-900 dark:border-white font-semibold transition-all" data-tier="all">{html.escape(trust_all)}</button>'
     ]
     for icon in ("🛡️", "🟢", "🔵", "🟡"):
         if tier_counts[icon]:
-            meta = TIER_META[icon]
-            lbl = meta["zh"] if is_zh else meta["en"]
-            scope_btns.append(
-                f'<button type="button" class="scope-btn" data-tier="{meta["key"]}">'
-                f'<i class="dot dot-{meta["key"]}"></i>{html.escape(lbl)} <span class="cnt">{tier_counts[icon]}</span>'
+            tm = TIER_META[icon]
+            lbl = tm["zh_chip"] if is_zh else tm["en_chip"]
+            tier_btns_html.append(
+                f'<button type="button" class="tier-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border {tm["chip_cls"]} font-semibold transition-all" data-tier="{tm["key"]}">'
+                f'<span class="material-symbols-outlined text-[15px] {tm["icon_cls"]}">{tm["icon_name"]}</span>'
+                f"{html.escape(lbl)} <span class=\"font-mono text-[11px] opacity-75\">({tier_counts[icon]})</span>"
                 f"</button>"
             )
 
-    toc_links: list[str] = []
-    section_blocks: list[str] = []
+    # 4 Bento Stat Cards
+    stat_cards_html: list[str] = []
+    for slbl, sval, ssub, sic, sbar, sbox, is_green in stat_cards:
+        sub_html = (
+            f'<p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1 flex items-center gap-1">'
+            f'<span class="material-symbols-outlined text-[14px]">trending_up</span> {html.escape(ssub)}</p>'
+            if is_green
+            else f'<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">{html.escape(ssub)}</p>'
+        )
+        stat_cards_html.append(
+            f'<div class="relative overflow-hidden rounded-2xl bg-white dark:bg-[#11192D] border border-slate-200/90 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">'
+            f'<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r {sbar}"></div>'
+            f'<div class="flex items-center justify-between">'
+            f'<span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{html.escape(slbl)}</span>'
+            f'<div class="w-8 h-8 rounded-xl border {sbox} flex items-center justify-center">'
+            f'<span class="material-symbols-outlined text-[18px]">{sic}</span>'
+            f"</div></div>"
+            f'<div class="mt-4">'
+            f'<div class="text-3xl font-headline font-extrabold text-slate-900 dark:text-white">{html.escape(sval)}</div>'
+            f"{sub_html}"
+            f"</div></div>"
+        )
+
+    spotlight_html = render_spotlight_section(items, is_zh, copy_done)
+
+    # Left Category Rail & Right Plugin Bento Sections
+    rail_links_html: list[str] = []
+    sections_html: list[str] = []
     item_seq = 0
 
     for cat_idx, cat in enumerate(categories):
         cat_slug = html.escape(cat["slug"], quote=True)
-        pal = CATEGORY_PALETTES[cat_idx % len(CATEGORY_PALETTES)]
-        cat_style = f"--cat-color:{pal['color']};--cat-soft:{pal['soft']};--cat-border:{pal['border']}"
-        nav_active_cls = " active" if cat_idx == 0 else ""
-        toc_links.append(
-            f'<a href="#{cat_slug}" class="nav-item{nav_active_cls}" data-target="{cat_slug}" style="{cat_style}">'
-            f'<i class="nav-dot"></i>'
-            f'<span class="nav-label">{html.escape(cat["title"])}</span>'
-            f'<span class="nav-count" data-cat-count="{cat_slug}">{cat["count"]}</span>'
+        ctheme = CATEGORY_THEMES[cat_idx % len(CATEGORY_THEMES)]
+        is_first = cat_idx == 0
+        rail_base = (
+            f"nav-cat-link flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-all "
+            + (
+                f"{ctheme['active_cls']} font-semibold shadow-xs"
+                if is_first
+                else "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 font-medium"
+            )
+        )
+        rail_links_html.append(
+            f'<a class="{rail_base}" href="#{cat_slug}" data-target="{cat_slug}" data-active-cls="{ctheme["active_cls"]}">'
+            f'<span class="flex items-center gap-2.5 min-w-0">'
+            f'<span class="material-symbols-outlined text-[18px] {ctheme["icon_cls"]} shrink-0">{ctheme["icon"]}</span>'
+            f'<span class="leading-snug">{html.escape(cat["title"])}</span>'
+            f"</span>"
+            f'<span class="nav-cat-cnt px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0" data-cat-count="{cat_slug}">{cat["count"]}</span>'
             f"</a>"
         )
 
-        group_blocks: list[str] = []
+        group_blocks_html: list[str] = []
         for grp in cat["groups"]:
             cards_html: list[str] = []
             for it in grp["items"]:
                 item_seq += 1
-                avatar_html = render_avatar_html(it, item_seq)
-                tier_html = render_tier_badge(it["icon"], is_zh)
+                icon_html = render_app_icon(it, item_seq)
+                tmeta = TIER_META[it["icon"]]
+                tlabel = tmeta["zh"] if is_zh else tmeta["en"]
+                ttooltip = tmeta["zh_full"] if is_zh else tmeta["en_full"]
                 surfaces_attr = " ".join(it["surfaces"])
                 search_blob = " ".join(
                     [
@@ -876,138 +1009,131 @@ def render_page(
                     ]
                 ).lower()
 
+                micro_pills = "".join(
+                    f'<span class="px-2 py-0.5 rounded-md border text-[10px] font-mono font-medium {tag_pill_classes(t)}">{html.escape(t)}</span>'
+                    for t in it["micro_tags"][:3]
+                )
+
                 if it["kind"] == "marketplace":
                     cid_esc = html.escape(it["catalog_id"])
-                    cid_parts = it["catalog_id"].split("/")
-                    if len(cid_parts) == 3:
-                        ns_short = "official" if "official" in cid_parts[0] else "partners"
-                        cid_display_html = f'<span class="cid-ns">{ns_short}/</span>{html.escape(cid_parts[2])}'
-                    else:
-                        cid_display_html = cid_esc
-                    primary_href = it["repo_url"] or ""
-                    title_inner = (
-                        f'<a class="card-link" href="{html.escape(primary_href, quote=True)}" target="_blank" rel="noopener">'
-                        f"{title_with_arrow(it['name'])}</a>"
-                        if primary_href
-                        else f'<span class="card-link-static">{html.escape(it["name"])}</span>'
-                    )
-                    source_link_html = (
-                        f'<a class="subtle-action" href="{html.escape(it["repo_url"], quote=True)}" target="_blank" rel="noopener">{source_label} ↗</a>'
+                    title_el = (
+                        f'<a href="{html.escape(it["repo_url"], quote=True)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">'
+                        f'{html.escape(it["name"])}'
+                        f'<span class="material-symbols-outlined text-slate-400 text-[14px]">open_in_new</span></a>'
                         if it["repo_url"]
-                        else ""
+                        else html.escape(it["name"])
                     )
-                    extra_badge = (
-                        f'<span class="extra-count" title="{html.escape(it["extra_ids"], quote=True)}">{html.escape(it["extra_ids"])}</span>'
-                        if it["extra_ids"]
-                        else ""
+                    right_link = (
+                        f'<a href="{html.escape(it["repo_url"], quote=True)}" target="_blank" rel="noopener" class="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">{source_lbl}</a>'
+                        if it["repo_url"]
+                        else '<span class="text-[11px] font-mono text-slate-400 dark:text-slate-500 shrink-0">Marketplace</span>'
                     )
-                    cards_html.append(
-                        f'<article id="item-{item_seq}" class="plugin-card is-marketplace" '
-                        f'data-tier="{it["tier_key"]}" data-surfaces="{html.escape(surfaces_attr, quote=True)}" '
-                        f'data-search="{html.escape(search_blob, quote=True)}">'
-                        f'<div class="card-head">'
-                        f"{avatar_html}"
-                        f'<div class="card-title-group">'
-                        f'<h4 class="card-title">{title_inner}</h4>'
-                        f'<div class="card-sub" title="{html.escape(it["subtitle"], quote=True)}">{html.escape(it["subtitle"])}</div>'
-                        f"</div>"
-                        f"{tier_html}"
-                        f"</div>"
-                        f'<p class="card-body">{it["desc_html"]}</p>'
-                        f'<div class="card-foot mkt-foot">'
-                        f'<div class="cid-box" title="{cid_esc}">'
-                        f'<code class="cid-code">{cid_display_html}</code>'
-                        f"{extra_badge}"
-                        f"</div>"
-                        f'<div class="foot-actions">'
-                        f"{source_link_html}"
-                        f'<button type="button" class="action-copy" data-copy="{cid_esc}" title="{cid_esc}">'
-                        f'{COPY_SVG}<span class="btn-txt">{copy_id_label}</span></button>'
-                        f"</div>"
-                        f"</div>"
-                        f"</article>"
+                    foot_cmd_btn = (
+                        f'<button type="button" class="copy-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-xs font-mono text-slate-800 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700 transition-all min-w-0" data-copy="{cid_esc}" title="{cid_esc}">'
+                        f'<span class="material-symbols-outlined text-[13px] text-indigo-600 dark:text-indigo-400 shrink-0">content_copy</span>'
+                        f'<span class="truncate max-w-[250px]">{cid_esc}</span>'
+                        f"</button>"
                     )
                 else:
-                    micro_html = "".join(
-                        f'<span class="micro-tag {tag_tone_class(t)}">{html.escape(t)}</span>'
-                        for t in it["micro_tags"][:3]
+                    title_el = (
+                        f'<a href="{html.escape(it["url"], quote=True)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">'
+                        f'{html.escape(it["name"])}'
+                        f'<span class="material-symbols-outlined text-slate-400 text-[14px]">open_in_new</span></a>'
                     )
                     clone_cmd = (
                         f"git clone {it['repo_url']}.git"
                         if it["repo_url"] and it["repo_url"].startswith("https://github.com/")
-                        else ""
+                        else it["url"]
                     )
-                    clone_btn_html = (
-                        f'<button type="button" class="action-copy ghost" data-copy="{html.escape(clone_cmd, quote=True)}" '
-                        f'title="{html.escape(clone_cmd, quote=True)}">'
-                        f'{COPY_SVG}<span class="btn-txt">{clone_label}</span></button>'
-                        if clone_cmd
-                        else ""
+                    btn_label = (
+                        f"git clone {it['repo_name']}"
+                        if it["repo_name"] and it["repo_url"].startswith("https://github.com/")
+                        else it["subtitle"]
                     )
-                    cards_html.append(
-                        f'<article id="item-{item_seq}" class="plugin-card" '
-                        f'data-tier="{it["tier_key"]}" data-surfaces="{html.escape(surfaces_attr, quote=True)}" '
-                        f'data-search="{html.escape(search_blob, quote=True)}">'
-                        f'<div class="card-head">'
-                        f"{avatar_html}"
-                        f'<div class="card-title-group">'
-                        f'<h4 class="card-title">'
-                        f'<a class="card-link" href="{html.escape(it["url"], quote=True)}" target="_blank" rel="noopener">'
-                        f"{title_with_arrow(it['name'])}</a></h4>"
-                        f'<div class="card-sub" title="{html.escape(it["subtitle"], quote=True)}">{html.escape(it["subtitle"])}</div>'
-                        f"</div>"
-                        f"{tier_html}"
-                        f"</div>"
-                        f'<p class="card-body">{it["desc_html"]}</p>'
-                        f'<div class="card-foot">'
-                        f'<div class="tag-cluster">{micro_html}</div>'
-                        f'<div class="foot-actions">{clone_btn_html}</div>'
-                        f"</div>"
-                        f"</article>"
+                    foot_cmd_btn = (
+                        f'<button type="button" class="copy-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-xs font-mono text-slate-800 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700 transition-all min-w-0" data-copy="{html.escape(clone_cmd, quote=True)}" title="{html.escape(clone_cmd, quote=True)}">'
+                        f'<span class="material-symbols-outlined text-[13px] text-slate-500 dark:text-slate-400 shrink-0">terminal</span>'
+                        f'<span class="truncate max-w-[235px]">{html.escape(btn_label)}</span>'
+                        f"</button>"
+                    )
+                    right_link = (
+                        f'<a href="{html.escape(it["url"], quote=True)}" target="_blank" rel="noopener" class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0">{repo_lbl}</a>'
                     )
 
-            sub_h3 = (
-                f'<div class="subcat-bar"><h3 id="{html.escape(grp["slug"], quote=True)}">{html.escape(grp["title"])}</h3>'
-                f'<span class="subcat-line"></span></div>'
+                cards_html.append(
+                    f'<article id="item-{item_seq}" class="plugin-card rounded-2xl bg-white dark:bg-[#11192D] border border-slate-200/90 dark:border-slate-800 p-5 shadow-xs hover:shadow-lg hover:border-slate-300 dark:hover:border-slate-700 hover:-translate-y-0.5 transition-all flex flex-col justify-between group" '
+                    f'data-tier="{it["tier_key"]}" data-surfaces="{html.escape(surfaces_attr, quote=True)}" data-search="{html.escape(search_blob, quote=True)}">'
+                    f"<div>"
+                    f'<div class="flex items-start justify-between gap-3 mb-3">'
+                    f'<div class="flex items-center gap-3 min-w-0">'
+                    f"{icon_html}"
+                    f'<div class="min-w-0">'
+                    f'<h4 class="text-sm font-headline font-bold text-slate-900 dark:text-white leading-snug">{title_el}</h4>'
+                    f'<div class="font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate" title="{html.escape(it["subtitle"], quote=True)}">{html.escape(it["subtitle"])}</div>'
+                    f"</div></div>"
+                    f'<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border {tmeta["badge_cls"]} shrink-0 flex items-center gap-1" title="{html.escape(ttooltip, quote=True)}">'
+                    f'<span class="material-symbols-outlined text-[12px] {tmeta["icon_cls"]}">{tmeta["icon_name"]}</span>{html.escape(tlabel)}'
+                    f"</span>"
+                    f"</div>"
+                    f'<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3.5">{it["desc_html"]}</p>'
+                    f'<div class="flex flex-wrap gap-1.5 mb-4">{micro_pills}</div>'
+                    f"</div>"
+                    f'<div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">'
+                    f"{foot_cmd_btn}"
+                    f"{right_link}"
+                    f"</div>"
+                    f"</article>"
+                )
+
+            sub_header = (
+                f'<div class="flex items-center gap-3 mt-6 mb-3.5">'
+                f'<h3 id="{html.escape(grp["slug"], quote=True)}" class="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 scroll-mt-24">{html.escape(grp["title"])}</h3>'
+                f'<div class="h-px flex-1 bg-slate-200/80 dark:bg-slate-800"></div>'
+                f"</div>"
                 if grp["title"]
                 else ""
             )
-            group_blocks.append(
-                f'<div class="group-wrap">{sub_h3}<div class="bento-grid">{"".join(cards_html)}</div></div>'
+            group_blocks_html.append(
+                f'<div class="group-block">{sub_header}<div class="plugin-grid grid grid-cols-1 md:grid-cols-2 gap-4">{"".join(cards_html)}</div></div>'
             )
 
-        intro_p = (
-            f'<p class="section-desc">{render_inline_md(cat["intro"])}</p>'
+        intro_html = (
+            f'<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5">{render_inline_md(cat["intro"])}</p>'
             if cat["intro"]
             else ""
         )
-        section_blocks.append(
-            f'<section id="{cat_slug}" class="dir-section" data-section="{cat_slug}" style="{cat_style}">'
-            f'<div class="section-head">'
-            f'<div class="section-title-row">'
-            f'<span class="cat-emblem" aria-hidden="true">{pal["svg"]}</span>'
-            f"<h2>{html.escape(cat['title'])}</h2>"
-            f'<span class="section-pill" data-sec-pill="{cat_slug}">{cat["count"]}</span>'
+        sections_html.append(
+            f'<section id="{cat_slug}" class="cat-section scroll-mt-24" data-section="{cat_slug}">'
+            f'<div class="mb-5 pb-3 border-b border-slate-200/80 dark:border-slate-800">'
+            f'<div class="flex items-center gap-3 flex-wrap">'
+            f'<div class="w-8 h-8 rounded-xl border {ctheme["emblem_cls"]} flex items-center justify-center shrink-0">'
+            f'<span class="material-symbols-outlined text-[18px]">{ctheme["icon"]}</span>'
             f"</div>"
-            f"{intro_p}"
+            f'<h2 class="text-xl font-headline font-bold text-slate-900 dark:text-white tracking-tight">{html.escape(cat["title"])}</h2>'
+            f'<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300" data-sec-pill="{cat_slug}">{cat["count"]}</span>'
             f"</div>"
-            f'{"".join(group_blocks)}'
+            f"{intro_html}"
+            f"</div>"
+            f'<div class="space-y-6">{"".join(group_blocks_html)}</div>'
             f"</section>"
         )
 
-    faq_html = "".join(
-        f'<div class="guide-card"><h3>{html.escape(q)}</h3><p>{a}</p></div>'
-        for q, a in faq_cards
+    en_btn_cls = (
+        "px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+        if is_zh
+        else "px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs"
+    )
+    zh_btn_cls = (
+        "px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs"
+        if is_zh
+        else "px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
     )
 
-    en_active = "" if is_zh else " active"
-    zh_active = " active" if is_zh else ""
-
     return f"""<!DOCTYPE html>
-<html lang="{lang}" data-theme="dark">
+<html lang="{lang}">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description, quote=True)}" />
   <meta name="keywords" content="{html.escape(keywords, quote=True)}" />
@@ -1033,1402 +1159,467 @@ def render_page(
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <script>
     (() => {{
       try {{
-        const saved = localStorage.getItem('agy-dir-theme');
-        if (saved === 'light' || saved === 'dark') {{
-          document.documentElement.setAttribute('data-theme', saved);
-        }}
+        const saved = localStorage.getItem('agy-stitch-theme');
+        if (saved === 'dark') document.documentElement.classList.add('dark');
       }} catch (_) {{}}
     }})();
   </script>
 
-  <script type="application/ld+json">{json_ld}</script>
-
   <style>
-    :root, [data-theme="dark"] {{
-      --bg: #0D1322;
-      --bg-elevated: #11192C;
-      --surface: #162036;
-      --surface-hover: #1C2844;
-      --surface-subtle: #1E2B48;
-      --code-bg: rgba(56, 189, 248, 0.08);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.34);
-      --card-bevel: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-      --card-shadow-hover: 0 16px 36px -10px rgba(4, 9, 20, 0.62);
-      --text-primary: #F8FAFC;
-      --text-secondary: #CBD5E1;
-      --text-tertiary: #94A3B8;
-      --cta-bg: linear-gradient(135deg, #0EA5E9 0%, #6366F1 55%, #8B5CF6 100%);
-      --cta-fg: #FFFFFF;
-      --pill-active-bg: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
-      --pill-active-fg: #FFFFFF;
-      --accent-sky: #38BDF8;
-      --grid-line: rgba(148, 163, 184, 0.065);
-      --aurora-1: rgba(56, 189, 248, 0.24);
-      --aurora-2: rgba(129, 140, 248, 0.22);
-      --aurora-3: rgba(244, 114, 182, 0.16);
-      --body-mesh: radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.07), transparent 36%), radial-gradient(circle at 88% 42%, rgba(139, 92, 246, 0.07), transparent 38%), radial-gradient(circle at 20% 78%, rgba(45, 212, 191, 0.055), transparent 36%);
-      --header-bg: rgba(13, 19, 34, 0.78);
-      --dock-bg: rgba(22, 32, 54, 0.86);
-    }}
-
-    [data-theme="light"] {{
-      --bg: #F4F7FC;
-      --bg-elevated: #EDF2FA;
-      --surface: #FFFFFF;
-      --surface-hover: #FFFFFF;
-      --surface-subtle: #EEF3FB;
-      --code-bg: rgba(14, 165, 233, 0.075);
-      --border: rgba(51, 65, 85, 0.11);
-      --border-strong: rgba(51, 65, 85, 0.25);
-      --card-bevel: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
-      --card-shadow-hover: 0 14px 30px -8px rgba(30, 41, 59, 0.10);
-      --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --text-tertiary: #64748B;
-      --cta-bg: linear-gradient(135deg, #0284C7 0%, #4F46E5 60%, #7C3AED 100%);
-      --cta-fg: #FFFFFF;
-      --pill-active-bg: linear-gradient(135deg, #0284C7 0%, #4F46E5 100%);
-      --pill-active-fg: #FFFFFF;
-      --accent-sky: #0284C7;
-      --grid-line: rgba(51, 65, 85, 0.055);
-      --aurora-1: rgba(56, 189, 248, 0.20);
-      --aurora-2: rgba(129, 140, 248, 0.18);
-      --aurora-3: rgba(244, 114, 182, 0.14);
-      --body-mesh: radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.08), transparent 36%), radial-gradient(circle at 88% 42%, rgba(139, 92, 246, 0.07), transparent 38%);
-      --header-bg: rgba(244, 247, 252, 0.84);
-      --dock-bg: rgba(255, 255, 255, 0.92);
-    }}
-
-    * {{ box-sizing: border-box; }}
-    html {{
-      scroll-behavior: smooth;
-      background: var(--bg);
-      color: var(--text-primary);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }}
-    body {{ margin: 0; background-color: var(--bg); background-image: var(--body-mesh); background-attachment: fixed; color: var(--text-primary); overflow-x: hidden; }}
-    a {{ color: inherit; text-decoration: none; }}
-    code {{
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82em;
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      padding: 0.1em 0.4em;
-      border-radius: 5px;
-      color: var(--text-primary);
-    }}
-
-    /* Top Header */
-    .site-header {{
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      height: 58px;
-      backdrop-filter: saturate(180%) blur(16px);
-      -webkit-backdrop-filter: saturate(180%) blur(16px);
-      background: var(--header-bg);
-      border-bottom: 1px solid var(--border);
-    }}
-    .header-inner {{
-      max-width: 1360px;
-      height: 100%;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }}
-    .brand {{
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 0.96rem;
-      letter-spacing: -0.02em;
-    }}
-    .brand-mark {{
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #38BDF8 0%, #6366F1 55%, #EC4899 100%);
-      color: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
-    }}
-    .brand-tag {{
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--accent-sky);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      background: rgba(56, 189, 248, 0.10);
-      padding: 0.1rem 0.48rem;
-      border-radius: 999px;
-    }}
-    .header-right {{
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }}
-    .nav-text-link {{
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 0.35rem 0.6rem;
-      border-radius: 7px;
-      transition: color 0.15s, background 0.15s;
-    }}
-    .nav-text-link:hover {{ color: var(--text-primary); background: var(--code-bg); }}
-
-    .lang-seg {{
-      display: inline-flex;
-      align-items: center;
-      padding: 2px;
-      border-radius: 8px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-    }}
-    .lang-seg a {{
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.22rem 0.52rem;
-      border-radius: 6px;
-      color: var(--text-secondary);
-      transition: all 0.15s;
-    }}
-    .lang-seg a.active {{
-      background: var(--surface);
-      color: var(--text-primary);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-    }}
-
-    .icon-btn {{
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: border-color 0.15s, color 0.15s;
-    }}
-    .icon-btn:hover {{ border-color: var(--border-strong); color: var(--text-primary); }}
-    [data-theme="dark"] .sun-icon {{ display: block; }}
-    [data-theme="dark"] .moon-icon {{ display: none; }}
-    [data-theme="light"] .sun-icon {{ display: none; }}
-    [data-theme="light"] .moon-icon {{ display: block; }}
-
-    .btn-ghost, .btn-primary {{
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-      height: 34px;
-      padding: 0 0.85rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      transition: all 0.15s;
-      white-space: nowrap;
-    }}
-    .btn-ghost {{
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-primary);
-    }}
-    .btn-ghost:hover {{ border-color: var(--border-strong); }}
-    .btn-primary {{
-      background: var(--cta-bg);
-      color: var(--cta-fg);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }}
-    .btn-primary:hover {{ filter: brightness(1.08); transform: translateY(-1px); }}
-
-    /* Architectural Hero */
-    .hero-wrap {{
-      position: relative;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-    }}
-    .hero-grid-bg {{
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 36px 36px;
-      mask-image: radial-gradient(ellipse 75% 85% at 50% 0%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 0%, #000 35%, transparent 100%);
-      pointer-events: none;
-    }}
-    .hero-spotlight {{
-      position: absolute;
-      inset: -120px 0 0 0;
-      background:
-        radial-gradient(ellipse 46% 68% at 18% 8%, var(--aurora-1), transparent 70%),
-        radial-gradient(ellipse 44% 62% at 54% 0%, var(--aurora-2), transparent 72%),
-        radial-gradient(ellipse 40% 58% at 86% 14%, var(--aurora-3), transparent 70%);
-      pointer-events: none;
-    }}
-    .hero-inner {{
-      position: relative;
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 3.2rem 1.5rem 2.3rem;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }}
-    .status-chip {{
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.28rem 0.72rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      box-shadow: var(--card-bevel);
-    }}
-    .pulse-dot {{
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10B981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-    }}
-    .hero-title {{
-      margin: 1rem 0 0.7rem;
-      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      font-size: clamp(2rem, 4.2vw, 3.15rem);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.14;
-      color: var(--text-primary);
-    }}
-    .grad-word {{
-      background: linear-gradient(95deg, #38BDF8 0%, #818CF8 52%, #F472B6 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }}
-    .hero-desc {{
-      margin: 0;
-      max-width: 780px;
-      font-size: 1rem;
-      line-height: 1.65;
-      color: var(--text-secondary);
-    }}
-    .hero-desc strong {{ color: var(--text-primary); font-weight: 600; }}
-
-    .metrics-strip {{
-      width: 100%;
-      margin-top: 1.75rem;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(150px, 240px));
-      gap: 0.9rem;
-    }}
-    .metric-item {{
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 0.16rem;
-      padding: 0.85rem 1.05rem;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--card-bevel);
-      overflow: hidden;
-    }}
-    .metric-item::before {{
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--m-color, #38BDF8);
-      opacity: 0.85;
-    }}
-    .m-sky {{ --m-color: #38BDF8; }}
-    .m-emerald {{ --m-color: #34D399; }}
-    .m-violet {{ --m-color: #A78BFA; }}
-    .m-amber {{ --m-color: #FBBF24; }}
-    [data-theme="light"] .m-sky {{ --m-color: #0284C7; }}
-    [data-theme="light"] .m-emerald {{ --m-color: #059669; }}
-    [data-theme="light"] .m-violet {{ --m-color: #7C3AED; }}
-    [data-theme="light"] .m-amber {{ --m-color: #D97706; }}
-    .metric-val {{
-      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      color: var(--m-color, var(--text-primary));
-    }}
-    .metric-lbl {{ font-size: 0.78rem; color: var(--text-secondary); font-weight: 500; }}
-
-    /* Command & Filter Bar */
-    .command-dock {{
-      max-width: 1360px;
-      margin: 1.5rem auto 0;
-      padding: 0 1.5rem;
-    }}
-    .dock-panel {{
-      background: var(--dock-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.85rem 1rem;
-      box-shadow: var(--card-bevel);
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }}
-    .search-row {{
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0 0.85rem;
-      height: 44px;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }}
-    .search-row:focus-within {{
-      border-color: var(--border-strong);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
-    }}
-    .search-icon {{ color: var(--text-tertiary); flex-shrink: 0; }}
-    .search-input {{
-      flex: 1;
-      height: 100%;
-      border: none;
-      background: transparent;
-      color: var(--text-primary);
-      font-size: 0.92rem;
-      font-family: inherit;
-      outline: none;
-    }}
-    .search-input::placeholder {{ color: var(--text-tertiary); }}
-    .clear-btn {{
-      display: none;
-      border: none;
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      font-size: 0.8rem;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-    }}
-    .clear-btn:hover {{ color: var(--text-primary); }}
-    .kbd-hint {{
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      color: var(--text-tertiary);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 0.14rem 0.45rem;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }}
-
-    .filter-bar {{
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }}
-    .surface-scroll {{
-      display: flex;
-      align-items: center;
-      gap: 0.38rem;
-      flex-wrap: wrap;
-    }}
-    .surface-pill {{
-      cursor: pointer;
-      height: 30px;
-      padding: 0 0.72rem;
-      border-radius: 7px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 500;
-      transition: all 0.15s;
-    }}
-    .surface-pill:hover {{ color: var(--text-primary); background: var(--surface-subtle); }}
-    .surface-pill.active {{
-      background: var(--pill-active-bg);
-      color: var(--pill-active-fg);
-      font-weight: 600;
-    }}
-
-    .right-controls {{
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }}
-    .scope-group {{
-      display: inline-flex;
-      align-items: center;
-      gap: 0.2rem;
-      padding: 3px;
-      border-radius: 8px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      flex-wrap: wrap;
-    }}
-    .scope-btn {{
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      height: 25px;
-      padding: 0 0.55rem;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 500;
-      transition: all 0.15s;
-    }}
-    .scope-btn:hover {{ color: var(--text-primary); }}
-    .scope-btn.active {{
-      background: var(--surface);
-      color: var(--text-primary);
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
-    }}
-    .scope-btn .cnt {{
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
-      color: var(--text-tertiary);
-    }}
-    .dot {{ width: 6px; height: 6px; border-radius: 50%; display: inline-block; }}
-    .dot-official {{ background: #10B981; }}
-    .dot-standard {{ background: #22C55E; }}
-    .dot-extended {{ background: #0EA5E9; }}
-    .dot-patcher {{ background: #F59E0B; }}
-
-    .view-toggle {{
-      display: inline-flex;
-      padding: 2px;
-      border-radius: 8px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-    }}
-    .view-btn {{
-      cursor: pointer;
-      width: 28px;
-      height: 26px;
-      border: none;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--text-tertiary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }}
-    .view-btn.active {{
-      background: var(--surface);
-      color: var(--text-primary);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-    }}
-
-    /* Workspace Grid */
-    .workspace {{
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 1.65rem 1.5rem 4rem;
-      display: grid;
-      grid-template-columns: 268px minmax(0, 1fr);
-      gap: 2.25rem;
-      align-items: start;
-    }}
-
-    /* Left Sticky Navigation Rail */
-    .nav-rail {{
-      position: sticky;
-      top: 76px;
-      max-height: calc(100vh - 96px);
-      overflow-y: auto;
-      padding-right: 0.35rem;
-      scrollbar-width: thin;
-    }}
-    .rail-header {{
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 0 0 0.6rem 0.6rem;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
-    }}
-    .result-counter {{
-      margin: 0 0 0.85rem 0.6rem;
-      font-size: 0.76rem;
-      color: var(--text-tertiary);
-      font-variant-numeric: tabular-nums;
-    }}
-    .nav-item {{
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      padding: 0.48rem 0.68rem;
-      margin-bottom: 2px;
-      border-radius: 8px;
-      font-size: 0.81rem;
-      line-height: 1.32;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: color 0.15s, background 0.15s;
-    }}
-    .nav-dot {{
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cat-color, var(--accent-sky));
-      opacity: 0.65;
-      flex-shrink: 0;
-      transition: transform 0.15s, opacity 0.15s;
-    }}
-    .nav-item:hover .nav-dot, .nav-item.active .nav-dot {{
-      opacity: 1;
-      transform: scale(1.2);
-      box-shadow: 0 0 8px var(--cat-color, var(--accent-sky));
-    }}
-    .nav-item:hover {{ color: var(--text-primary); background: var(--surface-subtle); }}
-    .nav-item.active {{
-      color: var(--text-primary);
-      background: var(--cat-soft, var(--surface-subtle));
-      border-color: var(--cat-border, transparent);
-      font-weight: 600;
-    }}
-    .nav-item.active::before {{
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 6px;
-      bottom: 6px;
-      width: 3px;
-      border-radius: 2px;
-      background: var(--cat-color, var(--accent-sky));
-    }}
-    .nav-label {{
-      flex: 1;
-      min-width: 0;
-    }}
-    .nav-count {{
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.7rem;
-      color: var(--text-tertiary);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }}
-
-    /* Directory Sections */
-    .dir-section {{
-      margin-bottom: 3rem;
-      scroll-margin-top: 76px;
-    }}
-    .section-head {{
-      margin-bottom: 1.15rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-    }}
-    .section-title-row {{
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }}
-    .cat-emblem {{
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--cat-color, var(--accent-sky));
-      background: var(--cat-soft, var(--surface));
-      border: 1px solid var(--cat-border, var(--border));
-      flex-shrink: 0;
-    }}
-    .section-title-row h2 {{
-      margin: 0;
-      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      font-size: 1.32rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-    }}
-    .section-pill {{
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.14rem 0.55rem;
-      border-radius: 999px;
-      border: 1px solid var(--cat-border, var(--border));
-      background: var(--cat-soft, var(--surface));
-      color: var(--cat-color, var(--text-secondary));
-    }}
-    .section-desc {{
-      margin: 0.38rem 0 0;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }}
-
-    .group-wrap {{ margin-bottom: 1.65rem; }}
-    .subcat-bar {{
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin: 1.25rem 0 0.8rem;
-    }}
-    .subcat-bar h3 {{
-      margin: 0;
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      scroll-margin-top: 76px;
-    }}
-    .subcat-line {{
-      height: 1px;
-      flex: 1;
-      background: var(--border);
-    }}
-
-    /* Bento Cards */
-    .bento-grid {{
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 0.9rem;
-    }}
-    .plugin-card {{
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 1.05rem 1.1rem 0.9rem;
-      box-shadow: var(--card-bevel);
-      display: flex;
-      flex-direction: column;
-      gap: 0.72rem;
-      overflow: hidden;
-      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-    }}
-    .plugin-card::before {{
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--cat-color, var(--accent-sky)), transparent);
-      opacity: 0.32;
-      transition: opacity 0.2s ease;
-    }}
-    .plugin-card:hover {{
-      border-color: var(--cat-border, var(--border-strong));
-      background: var(--surface-hover);
-      transform: translateY(-2px);
-      box-shadow: var(--card-shadow-hover), var(--card-bevel);
-    }}
-    .plugin-card:hover::before {{ opacity: 0.95; }}
-
-    .card-head {{
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }}
-    .card-icon {{
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }}
-    .card-icon img {{
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }}
-    .mono-fallback {{
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #fff;
-      background: linear-gradient(135deg, var(--mono-a), var(--mono-b));
-    }}
-
-    .card-title-group {{
-      min-width: 0;
-      flex: 1;
-    }}
-    .card-title {{
-      margin: 0;
-      font-size: 0.95rem;
-      font-weight: 600;
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-    }}
-    .card-link {{
-      display: inline;
-      color: var(--text-primary);
-    }}
-    .tail-nw {{ white-space: nowrap; }}
-    .ext-arrow {{
-      display: inline-block;
-      vertical-align: -1px;
-      margin-left: 0.24rem;
-      color: var(--text-tertiary);
-      transition: transform 0.16s ease, color 0.16s ease;
-    }}
-    .plugin-card:hover .ext-arrow {{
-      color: var(--text-primary);
-      transform: translate(2px, -2px);
-    }}
-    .card-sub {{
-      margin-top: 0.16rem;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      color: var(--text-tertiary);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }}
-
-    /* Trust Pills */
-    .trust-pill {{
-      display: inline-flex;
-      align-items: center;
-      gap: 0.32rem;
-      height: 22px;
-      padding: 0 0.5rem;
-      border-radius: 999px;
-      font-size: 0.69rem;
-      font-weight: 600;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
-    }}
-    .trust-pill .status-dot {{ width: 6px; height: 6px; border-radius: 50%; }}
-    .tier-official {{
-      color: #2DD4BF;
-      border-color: rgba(45, 212, 191, 0.30);
-      background: rgba(45, 212, 191, 0.11);
-    }}
-    .tier-standard {{
-      color: #4ADE80;
-      border-color: rgba(74, 222, 128, 0.26);
-      background: rgba(74, 222, 128, 0.09);
-    }}
-    .tier-standard .status-dot {{ background: #22C55E; }}
-    .tier-extended {{
-      color: #38BDF8;
-      border-color: rgba(56, 189, 248, 0.28);
-      background: rgba(56, 189, 248, 0.10);
-    }}
-    .tier-extended .status-dot {{ background: #0EA5E9; }}
-    .tier-patcher {{
-      color: #FBBF24;
-      border-color: rgba(251, 191, 36, 0.30);
-      background: rgba(251, 191, 36, 0.10);
-    }}
-    .tier-patcher .status-dot {{ background: #F59E0B; }}
-    .tier-alert {{
-      color: #FB7185;
-      border-color: rgba(251, 113, 133, 0.30);
-      background: rgba(251, 113, 133, 0.10);
-    }}
-    .tier-alert .status-dot {{ background: #F43F5E; }}
-    [data-theme="light"] .tier-official {{ color: #0F766E; }}
-    [data-theme="light"] .tier-standard {{ color: #15803D; }}
-    [data-theme="light"] .tier-extended {{ color: #0369A1; }}
-    [data-theme="light"] .tier-patcher {{ color: #B45309; }}
-
-    .card-body {{
-      margin: 0;
-      font-size: 0.855rem;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      flex: 1;
-    }}
-    .card-body a {{
-      color: var(--accent-sky);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }}
-
-    /* Card Footer */
-    .card-foot {{
-      margin-top: auto;
-      padding-top: 0.68rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }}
-    .tag-cluster {{
-      display: flex;
-      align-items: center;
-      gap: 0.32rem;
-      flex-wrap: wrap;
-      min-width: 0;
-    }}
-    .micro-tag {{
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.69rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 0.13rem 0.46rem;
-      border-radius: 6px;
-      white-space: nowrap;
-    }}
-    .micro-tag.tone-sky {{ color: #7DD3FC; background: rgba(56, 189, 248, 0.11); border-color: rgba(56, 189, 248, 0.24); }}
-    .micro-tag.tone-violet {{ color: #C4B5FD; background: rgba(167, 139, 250, 0.12); border-color: rgba(167, 139, 250, 0.26); }}
-    .micro-tag.tone-emerald {{ color: #6EE7B7; background: rgba(52, 211, 153, 0.11); border-color: rgba(52, 211, 153, 0.24); }}
-    .micro-tag.tone-amber {{ color: #FCD34D; background: rgba(251, 191, 36, 0.11); border-color: rgba(251, 191, 36, 0.24); }}
-    .micro-tag.tone-rose {{ color: #F9A8D4; background: rgba(244, 114, 182, 0.11); border-color: rgba(244, 114, 182, 0.24); }}
-    .micro-tag.tone-cyan {{ color: #A5F3FC; background: rgba(34, 211, 238, 0.09); border-color: rgba(34, 211, 238, 0.20); }}
-    [data-theme="light"] .micro-tag.tone-sky {{ color: #0369A1; }}
-    [data-theme="light"] .micro-tag.tone-violet {{ color: #5B21B6; }}
-    [data-theme="light"] .micro-tag.tone-emerald {{ color: #047857; }}
-    [data-theme="light"] .micro-tag.tone-amber {{ color: #B45309; }}
-    [data-theme="light"] .micro-tag.tone-rose {{ color: #BE185D; }}
-    [data-theme="light"] .micro-tag.tone-cyan {{ color: #0E7490; }}
-
-    .mkt-foot {{ gap: 0.55rem; }}
-    .cid-box {{
-      min-width: 0;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      overflow: hidden;
-    }}
-    .cid-code {{
-      font-size: 0.72rem;
-      color: var(--text-primary);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 0.2rem 0.5rem;
-      border-radius: 6px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }}
-    .cid-ns {{
-      color: var(--text-tertiary);
-      font-weight: 400;
-    }}
-    .extra-count {{
-      font-size: 0.69rem;
-      color: var(--text-tertiary);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }}
-
-    .foot-actions {{
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-      flex-shrink: 0;
-    }}
-    .subtle-action {{
-      font-size: 0.73rem;
-      font-weight: 500;
-      color: var(--text-tertiary);
-      padding: 0.2rem 0.35rem;
-    }}
-    .subtle-action:hover {{ color: var(--text-primary); }}
-
-    .action-copy {{
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.32rem;
-      height: 26px;
-      padding: 0 0.56rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 600;
-      transition: all 0.14s;
-    }}
-    .action-copy.ghost {{
-      background: transparent;
-      border-color: transparent;
-      color: var(--text-tertiary);
-    }}
-    .plugin-card:hover .action-copy.ghost {{
-      border-color: var(--border);
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
-    }}
-    .action-copy:hover {{
-      border-color: var(--border-strong) !important;
-      color: var(--text-primary) !important;
-    }}
-    .action-copy.copied {{
-      color: #10B981 !important;
-      border-color: rgba(16, 185, 129, 0.35) !important;
-      background: rgba(16, 185, 129, 0.1) !important;
-    }}
-
-    /* Compact List View Mode */
-    [data-view="list"] .bento-grid {{
-      grid-template-columns: 1fr;
-      gap: 0.45rem;
-    }}
-    [data-view="list"] .plugin-card {{
-      display: grid;
-      grid-template-columns: 280px minmax(0, 1fr) auto;
-      align-items: center;
-      padding: 0.72rem 1rem;
-      gap: 1.1rem;
-    }}
-    [data-view="list"] .plugin-card:hover {{ transform: none; }}
-    [data-view="list"] .card-head {{
-      align-items: center;
-      min-width: 0;
-    }}
-    [data-view="list"] .card-body {{
-      font-size: 0.83rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }}
-    [data-view="list"] .card-foot {{
-      margin-top: 0;
-      padding-top: 0;
-      border-top: none;
-      justify-content: flex-end;
-    }}
-
-    /* Empty State */
-    .empty-box {{
-      display: none;
-      padding: 3.5rem 1.5rem;
-      text-align: center;
-      border: 1px dashed var(--border-strong);
-      border-radius: 14px;
-      background: var(--surface);
-    }}
-    .empty-box h3 {{ margin: 0 0 0.4rem; font-size: 1.05rem; }}
-    .empty-box p {{ margin: 0 0 1.1rem; font-size: 0.88rem; color: var(--text-secondary); }}
-
-    /* Quickstart & FAQ Section */
-    .guide-wrap {{
-      border-top: 1px solid var(--border);
-      background: var(--bg-elevated);
-      padding: 3.5rem 1.5rem;
-    }}
-    .guide-inner {{
-      max-width: 1360px;
-      margin: 0 auto;
-    }}
-    .guide-head {{ margin-bottom: 1.6rem; }}
-    .guide-head h2 {{
-      margin: 0 0 0.35rem;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 1.45rem;
-      letter-spacing: -0.025em;
-    }}
-    .guide-head p {{ margin: 0; color: var(--text-secondary); font-size: 0.92rem; }}
-
-    .quickstart-grid {{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }}
-    .guide-card {{
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 1.25rem 1.35rem;
-      box-shadow: var(--card-bevel);
-    }}
-    .guide-card h3 {{
-      margin: 0 0 0.5rem;
-      font-size: 0.96rem;
-      font-weight: 600;
-    }}
-    .guide-card p {{
-      margin: 0;
-      font-size: 0.86rem;
-      line-height: 1.62;
-      color: var(--text-secondary);
-    }}
-    .pre-cmd {{
-      margin: 0.7rem 0 0;
-      padding: 0.75rem 0.9rem;
-      border-radius: 9px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.76rem;
-      line-height: 1.65;
-      color: var(--text-secondary);
-      overflow-x: auto;
-    }}
-
-    /* Footer */
-    .site-footer {{
-      border-top: 1px solid var(--border);
-      padding: 1.8rem 1.5rem;
-      font-size: 0.8rem;
-      color: var(--text-tertiary);
-    }}
-    .footer-inner {{
-      max-width: 1360px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }}
-    .footer-links {{ display: flex; gap: 1.1rem; flex-wrap: wrap; }}
-    .footer-links a:hover {{ color: var(--text-primary); }}
-
-    /* Responsive */
-    @media (max-width: 1024px) {{
-      .workspace {{ grid-template-columns: 1fr; gap: 1.25rem; }}
-      .nav-rail {{
-        position: static;
-        max-height: none;
-        display: flex;
-        align-items: center;
-        gap: 0.35rem;
-        overflow-x: auto;
-        padding-bottom: 0.35rem;
-      }}
-      .rail-header, .result-counter {{ display: none; }}
-      .nav-item {{ white-space: nowrap; flex-shrink: 0; border: 1px solid var(--border); background: var(--surface); }}
-      .nav-item.active::before {{ display: none; }}
-      [data-view="list"] .plugin-card {{ flex-direction: column; align-items: stretch; }}
-      [data-view="list"] .card-head {{ width: auto; }}
-    }}
-    @media (max-width: 680px) {{
-      .metrics-strip {{ grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }}
-      .nav-text-link, .brand-tag, .view-toggle {{ display: none; }}
-      .header-inner, .hero-inner, .command-dock, .workspace {{ padding-left: 1rem; padding-right: 1rem; }}
-    }}
+    html {{ scroll-behavior: smooth; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #F8FAFC; color: #0F172A; }}
+    html.dark {{ background: #090D16; color: #F8FAFC; }}
+    body {{ margin: 0; padding: 0; overflow-x: hidden; }}
+    .material-symbols-outlined {{ font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20; user-select: none; line-height: 1; }}
+    .scrollbar-none::-webkit-scrollbar {{ display: none; }}
+    .scrollbar-none {{ -ms-overflow-style: none; scrollbar-width: none; }}
+    html.dark .sun-ic {{ display: inline-block; }}
+    html.dark .moon-ic {{ display: none; }}
+    html:not(.dark) .sun-ic {{ display: none; }}
+    html:not(.dark) .moon-ic {{ display: inline-block; }}
   </style>
-</head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-            <path d="M3.2 10.5L8 2.6l4.8 7.9M5 13.2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span>Antigravity Plugins</span>
-        <span class="brand-tag">v2026.11</span>
-      </a>
 
-      <div class="header-right">
-        <a class="nav-text-link" href="#quickstart">{html.escape(nav_install)}</a>
-        <div class="lang-seg" role="navigation" aria-label="Language">
-          <a href="{"../" if is_zh else "./"}" class="{en_active.strip()}">EN</a>
-          <a href="{"./" if is_zh else "./zh/"}" class="{zh_active.strip()}">中文</a>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {{
+      darkMode: 'class',
+      theme: {{
+        extend: {{
+          colors: {{
+            primary: '#4f46e5',
+            'primary-focus': '#4338ca',
+            secondary: '#8b5cf6',
+          }},
+          fontFamily: {{
+            headline: ['"Plus Jakarta Sans"', '-apple-system', '"PingFang SC"', 'sans-serif'],
+            body: ['"Plus Jakarta Sans"', '-apple-system', '"PingFang SC"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }},
+          maxWidth: {{
+            '8xl': '90rem',
+          }}
+        }}
+      }}
+    }};
+  </script>
+
+  <script type="application/ld+json">{json_ld}</script>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-[#090D16] font-body text-slate-900 dark:text-slate-100 min-h-screen selection:bg-indigo-500/20 selection:text-indigo-900 dark:selection:text-white transition-colors duration-200">
+
+  <!-- Sticky Frosted Glass Header (Google Stitch Chromatic Daylight) -->
+  <header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-[#090D16]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-[0_1px_8px_rgba(15,23,42,0.03)]">
+    <div class="h-16 max-w-8xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a class="flex items-center gap-3 group" href="./">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-600 p-[1px] flex items-center justify-center shadow-md shadow-indigo-500/20">
+            <div class="w-full h-full bg-white dark:bg-[#090D16] rounded-[11px] flex items-center justify-center">
+              <span class="material-symbols-outlined text-indigo-600 dark:text-indigo-400 text-[20px] group-hover:rotate-45 transition-transform duration-300">all_inclusive</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-base font-headline font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Antigravity<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 font-bold ml-1">Plugins</span>
+            </span>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-500/30 tracking-wide">v2026.11</span>
+          </div>
+        </a>
+
+        <nav class="hidden xl:flex items-center gap-1 bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/60 dark:border-slate-800 p-1 rounded-xl">
+          <a class="px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all text-slate-900 dark:text-white bg-white dark:bg-slate-800 shadow-xs" href="#directory-workspace">{html.escape(nav_explore)}</a>
+          <a class="px-3.5 py-1.5 rounded-lg text-xs tracking-wide text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-800/70 transition-all font-medium" href="#{html.escape(mkt_cat_slug, quote=True)}">{html.escape(nav_mkt)}</a>
+          <a class="px-3.5 py-1.5 rounded-lg text-xs tracking-wide text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-800/70 transition-all font-medium" href="#spotlight-section">{html.escape(nav_cats)}</a>
+          <a class="px-3.5 py-1.5 rounded-lg text-xs tracking-wide text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-800/70 transition-all font-medium" href="#quickstart">{html.escape(nav_quick)}</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-lg p-0.5 text-[11px] font-mono font-semibold">
+          <a href="{"../" if is_zh else "./"}" class="{en_btn_cls}">EN</a>
+          <a href="{"./" if is_zh else "./zh/"}" class="{zh_btn_cls}">中文</a>
         </div>
-        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme">
-          <svg class="sun-icon" width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          <svg class="moon-icon" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M13.2 9.8A5.6 5.6 0 016.2 2.8a5.6 5.6 0 107 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+        <button type="button" id="theme-toggle" aria-label="Toggle theme" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-900 hover:bg-slate-200/70 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+          <span class="material-symbols-outlined text-[18px] moon-ic">dark_mode</span>
+          <span class="material-symbols-outlined text-[18px] sun-ic">light_mode</span>
         </button>
-        <a class="btn-ghost" href="{REPO_URL}/issues/new?template=submit-plugin.yml" target="_blank" rel="noopener">{html.escape(submit_cta)}</a>
-        <a class="btn-primary" href="{REPO_URL}" target="_blank" rel="noopener">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
-          <span>{html.escape(star_cta)}</span>
+
+        <a class="hidden md:inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 transition-all shadow-xs" href="{REPO_URL}/issues/new?template=submit-plugin.yml" target="_blank" rel="noopener">{html.escape(submit_cta)}</a>
+
+        <a class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-sm shadow-indigo-500/25" href="{REPO_URL}" target="_blank" rel="noopener">
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+          <span class="font-headline">{html.escape(star_cta)}</span>
         </a>
       </div>
     </div>
   </header>
 
-  <section class="hero-wrap">
-    <div class="hero-grid-bg"></div>
-    <div class="hero-spotlight"></div>
-    <div class="hero-inner">
-      <div class="status-chip">
-        <span class="pulse-dot"></span>
-        <span>{html.escape(status_banner)}</span>
-      </div>
-      <h1 class="hero-title">{hero_h1_html}</h1>
-      <p class="hero-desc">{hero_sub}</p>
-      <div class="metrics-strip">
-        {metrics_html}
-      </div>
-    </div>
-  </section>
+  <main class="w-full pt-16 relative min-h-screen">
+    <div class="relative w-full overflow-hidden">
+      <!-- Pastel Chromatic Daylight Aurora Mesh -->
+      <div class="absolute -top-32 left-1/4 w-[750px] h-[480px] bg-gradient-to-br from-sky-200/55 via-indigo-100/55 to-purple-100/45 dark:from-indigo-600/15 dark:via-sky-500/10 dark:to-purple-600/10 rounded-full blur-[110px] pointer-events-none"></div>
+      <div class="absolute top-10 right-10 w-[550px] h-[380px] bg-gradient-to-bl from-rose-100/65 via-pink-100/45 to-teal-100/45 dark:from-pink-600/12 dark:via-violet-600/10 dark:to-teal-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+      <div class="absolute top-64 left-10 w-[450px] h-[350px] bg-emerald-100/45 dark:bg-emerald-500/8 rounded-full blur-[90px] pointer-events-none"></div>
 
-  <div class="command-dock" role="search">
-    <div class="dock-panel">
-      <div class="search-row">
-        <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <input id="search-input" class="search-input" type="search" placeholder="{html.escape(search_placeholder, quote=True)}" autocomplete="off" aria-label="{html.escape(search_placeholder, quote=True)}" />
-        <button type="button" id="clear-search" class="clear-btn" aria-label="Clear search">×</button>
-        <kbd class="kbd-hint">⌘K</kbd>
-      </div>
-
-      <div class="filter-bar">
-        <div class="surface-scroll" id="surface-filters">
-          {surface_btns}
-        </div>
-        <div class="right-controls">
-          <div class="scope-group" id="tier-filters">
-            {"".join(scope_btns)}
+      <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-10 pt-10 pb-12 relative z-10">
+        <!-- 1. Editorial Hero & Search Command Bar -->
+        <section class="flex flex-col items-start gap-6 max-w-5xl">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-[#11192D]/90 border border-slate-200/90 dark:border-slate-800 shadow-xs backdrop-blur-md">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span class="text-xs font-mono font-semibold tracking-tight text-slate-700 dark:text-slate-200">{html.escape(status_pill)}</span>
           </div>
-          <div class="view-toggle" role="group" aria-label="Layout view">
-            <button type="button" class="view-btn active" data-view-btn="grid" title="Grid view">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/></svg>
-            </button>
-            <button type="button" class="view-btn" data-view-btn="list" title="Compact list view">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </button>
+
+          <div class="space-y-4">
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-headline font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+              {hero_h1}
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-3xl">
+              {hero_sub}
+            </p>
+          </div>
+
+          <!-- Command-K Search Bar -->
+          <div class="w-full mt-1 relative">
+            <div class="relative flex items-center w-full bg-white dark:bg-[#11192D] rounded-2xl border border-slate-200/90 dark:border-slate-700/90 shadow-lg shadow-slate-200/50 dark:shadow-black/30 focus-within:ring-2 focus-within:ring-indigo-500/30 focus-within:border-indigo-400 transition-all p-2">
+              <span class="material-symbols-outlined text-slate-400 ml-3 text-2xl">search</span>
+              <input id="registrySearch" type="search" autocomplete="off" placeholder="{html.escape(search_ph, quote=True)}" aria-label="{html.escape(search_ph, quote=True)}" class="w-full bg-transparent px-3.5 py-2.5 text-sm sm:text-base text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none font-body" />
+              <button type="button" id="clearSearchBtn" aria-label="Clear search" class="hidden w-7 h-7 mr-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white items-center justify-center text-sm cursor-pointer">×</button>
+              <div class="hidden sm:flex items-center gap-1 mr-2">
+                <kbd class="px-2.5 py-1 text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md">⌘</kbd>
+                <kbd class="px-2 py-1 text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md">K</kbd>
+              </div>
+            </div>
+          </div>
+
+          <!-- Surface Pills + Trust Tier Chips + Grid/List Switcher -->
+          <div class="w-full flex flex-col gap-3.5 mt-1">
+            <div id="surfaceFilters" class="flex flex-wrap items-center gap-2 w-full text-xs">
+              {"".join(surf_btns_html)}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div id="tierFilters" class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="text-[11px] font-mono font-semibold text-slate-400 dark:text-slate-500 mr-1">{html.escape(trust_label)}</span>
+                {"".join(tier_btns_html)}
+              </div>
+
+              <div class="flex items-center bg-slate-100/90 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-1 rounded-xl shadow-xs">
+                <button type="button" id="viewGridBtn" aria-label="Grid layout" class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs flex items-center justify-center transition-all cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">grid_view</span>
+                </button>
+                <button type="button" id="viewListBtn" aria-label="List layout" class="w-8 h-8 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-all cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bento Stat Cards -->
+        <section id="stats-section" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+          {"".join(stat_cards_html)}
+        </section>
+
+        <!-- 2. Featured Spotlight Row -->
+        {spotlight_html}
+
+        <!-- 3. Two-Column Main Directory Workspace -->
+        <div id="directory-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-16 items-start scroll-mt-20">
+          <!-- Left Sticky Category Rail -->
+          <aside class="lg:col-span-3 lg:sticky lg:top-20">
+            <div class="bg-white dark:bg-[#11192D] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto scrollbar-none">
+              <div class="flex items-center justify-between px-3 py-1.5">
+                <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">{html.escape(rail_heading)}</h3>
+              </div>
+              <p id="resultCounter" class="px-3 pb-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">{html.escape(showing_tpl.replace("{n}", str(total)))}</p>
+              <nav class="space-y-1 text-xs">
+                {"".join(rail_links_html)}
+              </nav>
+
+              <!-- Submit Plugin CTA Card -->
+              <div class="mt-5 relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-indigo-950/60 dark:via-purple-950/40 dark:to-slate-900 border border-indigo-200/80 dark:border-indigo-500/30 p-4">
+                <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white mb-2.5 shadow-md shadow-indigo-500/25">
+                  <span class="material-symbols-outlined text-[19px]">add_box</span>
+                </div>
+                <h4 class="text-sm font-headline font-bold text-slate-900 dark:text-white mb-1">{html.escape(cta_box_title)}</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mb-3.5 leading-relaxed">{html.escape(cta_box_desc)}</p>
+                <a class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/20 transition-all" href="{REPO_URL}/issues/new?template=submit-plugin.yml" target="_blank" rel="noopener">
+                  <span>{html.escape(cta_box_btn)}</span>
+                  <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Plugin Bento Grid -->
+          <div class="lg:col-span-9 space-y-14">
+            <div id="emptyState" class="hidden rounded-2xl bg-white dark:bg-[#11192D] border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center">
+              <span class="material-symbols-outlined text-4xl text-slate-400 mb-2">search_off</span>
+              <h3 class="text-base font-headline font-bold text-slate-900 dark:text-white mb-1">{html.escape(empty_title)}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">{html.escape(empty_desc)}</p>
+              <button type="button" id="resetFiltersBtn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm cursor-pointer">{html.escape(reset_lbl)}</button>
+            </div>
+            {"".join(sections_html)}
           </div>
         </div>
+
+        <!-- 4. Developer Installation & Manifest Quickstart -->
+        <section id="quickstart" class="mt-20 pt-12 border-t border-slate-200/80 dark:border-slate-800 scroll-mt-20">
+          <div class="flex items-center justify-between mb-8 flex-wrap gap-3">
+            <div>
+              <h2 class="text-2xl font-headline font-bold text-slate-900 dark:text-white tracking-tight">{html.escape(qs_title)}</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">{html.escape(qs_sub)}</p>
+            </div>
+            <a class="px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#11192D] border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 transition-all shadow-xs" href="{REPO_URL}#quick-install--plugin-anatomy" target="_blank" rel="noopener">
+              {html.escape(qs_schema_btn)}
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Card A: 1-Click Marketplace -->
+            <div class="rounded-2xl bg-white dark:bg-[#11192D] border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2.5 mb-3">
+                  <span class="w-6 h-6 rounded-md bg-indigo-50 dark:bg-indigo-500/20 border border-indigo-200 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 flex items-center justify-center text-xs font-bold font-mono">A</span>
+                  <h3 class="text-base font-headline font-bold text-slate-900 dark:text-white">{html.escape(qs_a_title)}</h3>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-5">{html.escape(qs_a_desc)}</p>
+
+                <div class="rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-4 space-y-3 shadow-inner">
+                  <div class="flex items-center justify-between text-xs pb-1">
+                    <span class="font-mono text-[11px] font-semibold text-slate-900 dark:text-white">Customizations → Plugins</span>
+                    <span class="text-[10px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1 font-mono font-semibold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Verified Catalog
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input readonly type="text" value="antigravity-plugins-official/plugin/gemini-api" class="w-full bg-white dark:bg-[#11192D] border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-lg text-xs font-mono text-slate-800 dark:text-slate-200 select-all focus:outline-none" />
+                    <button type="button" class="copy-trigger px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all shrink-0 cursor-pointer flex items-center gap-1" data-copy="antigravity-plugins-official/plugin/gemini-api">
+                      <span class="material-symbols-outlined text-[14px]">content_copy</span>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-1">
+                    <span>Target: Antigravity 2.0 Desktop &amp; IDE</span>
+                    <span class="font-mono text-indigo-600 dark:text-indigo-400 font-medium">62 Official &amp; Partner IDs</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span>Live toggle with zero client restart</span>
+                <a class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline" href="#{html.escape(mkt_cat_slug, quote=True)}">{html.escape(nav_mkt)} →</a>
+              </div>
+            </div>
+
+            <!-- Card B: Sleek Contrasted macOS Terminal -->
+            <div class="rounded-2xl bg-white dark:bg-[#11192D] border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2.5 mb-3">
+                  <span class="w-6 h-6 rounded-md bg-purple-50 dark:bg-purple-500/20 border border-purple-200 dark:border-purple-500/30 text-purple-700 dark:text-purple-300 flex items-center justify-center text-xs font-bold font-mono">B</span>
+                  <h3 class="text-base font-headline font-bold text-slate-900 dark:text-white">{html.escape(qs_b_title)}</h3>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">{html.escape(qs_b_desc)}</p>
+
+                <div class="rounded-xl bg-[#0F172A] border border-slate-800 p-4 font-mono text-xs text-slate-100 overflow-x-auto shadow-xl">
+                  <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+                    <div class="flex items-center gap-1.5">
+                      <div class="w-2.5 h-2.5 rounded-full bg-rose-500/85"></div>
+                      <div class="w-2.5 h-2.5 rounded-full bg-amber-500/85"></div>
+                      <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/85"></div>
+                    </div>
+                    <span class="text-[10px] text-slate-400 select-none">zsh — ~/.gemini/config/plugins</span>
+                    <button type="button" class="copy-trigger p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer flex items-center gap-1 px-2 text-[11px]" data-copy="git clone https://github.com/biTQ-m/agy-floating-hud.git&#10;cd agy-floating-hud && ./install.sh&#10;agy plugin enable agy-floating-hud">
+                      <span class="material-symbols-outlined text-[13px]">content_copy</span>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                  <div class="text-slate-400 select-none"># Clone &amp; install any open-source Antigravity plugin</div>
+                  <div class="text-emerald-400 mt-1"><span class="text-indigo-400 select-none font-bold">$ </span>git clone <span class="text-cyan-300">https://github.com/biTQ-m/agy-floating-hud.git</span></div>
+                  <div class="text-emerald-400 mt-1"><span class="text-indigo-400 select-none font-bold">$ </span>cd agy-floating-hud &amp;&amp; <span class="text-amber-300">./install.sh</span></div>
+                  <div class="text-slate-400 mt-2.5 select-none"># Enable or disable live via agy CLI</div>
+                  <div class="text-emerald-400 mt-1"><span class="text-indigo-400 select-none font-bold">$ </span>agy plugin enable <span class="text-indigo-300">agy-floating-hud</span></div>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span>Supports ~/.gemini/config/plugins/ &amp; .agents/plugins/</span>
+                <a class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline" href="{REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md →</a>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
-  </div>
+  </main>
 
-  <div class="workspace" id="workspace-root" data-view="grid">
-    <aside class="nav-rail" aria-label="{html.escape(toc_heading, quote=True)}">
-      <div class="rail-header">{html.escape(toc_heading)}</div>
-      <div class="result-counter" id="result-counter">{html.escape(showing_tpl.replace("{n}", str(total)))}</div>
-      {"".join(toc_links)}
-    </aside>
-
-    <main id="directory-main">
-      <div id="empty-state" class="empty-box">
-        <h3>{html.escape(empty_title)}</h3>
-        <p>{html.escape(empty_msg)}</p>
-        <button type="button" id="reset-filters" class="btn-primary">{html.escape(reset_btn)}</button>
-      </div>
-      {"".join(section_blocks)}
-    </main>
-  </div>
-
-  <section id="quickstart" class="guide-wrap" aria-labelledby="guide-heading">
-    <div class="guide-inner">
-      <div class="guide-head">
-        <h2 id="guide-heading">{html.escape(install_heading)}</h2>
-        <p>{html.escape(install_sub)}</p>
-      </div>
-      <div class="quickstart-grid">
-        <div class="guide-card">
-          <h3>{html.escape(mkt_box_title)}</h3>
-          <p>{mkt_box_desc}</p>
-          <pre class="pre-cmd">Antigravity 2.0 → Customizations → Plugins → Paste Catalog ID</pre>
+  <!-- 5-Column Ecosystem Footer -->
+  <footer class="w-full bg-white dark:bg-[#060911] border-t border-slate-200 dark:border-slate-800/80 mt-16 pt-14 pb-12">
+    <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-8 pb-10">
+        <div class="col-span-2">
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <div class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center shadow-xs">
+              <span class="material-symbols-outlined text-white text-[16px]">all_inclusive</span>
+            </div>
+            <span class="text-sm font-headline font-bold uppercase tracking-wider text-slate-900 dark:text-white">Awesome Antigravity Plugins</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm mb-5">{html.escape(footer_tagline)}</p>
         </div>
-        <div class="guide-card">
-          <h3>{html.escape(cli_box_title)}</h3>
-          <pre class="pre-cmd">git clone https://github.com/&lt;owner&gt;/&lt;plugin-repo&gt;.git
-cd &lt;plugin-repo&gt; &amp;&amp; ./install.sh
-agy plugin enable &lt;plugin-dir&gt;</pre>
+
+        <div>
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Directory</h4>
+          <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400 font-medium">
+            <li><a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" href="./">{html.escape(nav_explore)}</a></li>
+            <li><a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" href="#{html.escape(mkt_cat_slug, quote=True)}">{html.escape(nav_mkt)}</a></li>
+            <li><a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" href="{"../" if is_zh else "./zh/"}">{"English Directory" if is_zh else "简体中文检索站"}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Resources</h4>
+          <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400 font-medium">
+            <li><a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" href="{asset_prefix}sitemap.xml">sitemap.xml</a></li>
+            <li><a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" href="{asset_prefix}llms.txt">llms.txt Context</a></li>
+            <li><a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" href="{REPO_URL}/releases" target="_blank" rel="noopener">Release v2026.11</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Community</h4>
+          <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400 font-medium">
+            <li><a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" href="{REPO_URL}" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" href="{REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing Guide</a></li>
+            <li><a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" href="{REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener">CC0-1.0 License</a></li>
+          </ul>
         </div>
       </div>
-      <div class="quickstart-grid">
-        {faq_html}
-      </div>
-    </div>
-  </section>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>CC0-1.0 Public Domain · Maintained by <a href="https://github.com/biTQ-m" target="_blank" rel="noopener">@biTQ-m</a> · Updated {html.escape(iso_date[:10])}</span>
-      <div class="footer-links">
-        <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub Repository</a>
-        <a href="{REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
-        <a href="{asset_prefix}sitemap.xml">Sitemap</a>
-        <a href="{asset_prefix}llms.txt">llms.txt</a>
+      <div class="pt-7 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="font-medium text-slate-700 dark:text-slate-300">Designed with Google Stitch • Updated {html.escape(iso_date[:10])}</span>
+        </div>
+        <div>Dedicated to the Public Domain under CC0-1.0 · Curated by <a href="https://github.com/biTQ-m" target="_blank" rel="noopener" class="text-indigo-600 dark:text-indigo-400 hover:underline">@biTQ-m</a></div>
       </div>
     </div>
   </footer>
 
   <script>
     (() => {{
-      const rootHtml = document.documentElement;
-      const workspace = document.getElementById('workspace-root');
+      const htmlEl = document.documentElement;
       const themeBtn = document.getElementById('theme-toggle');
-      const input = document.getElementById('search-input');
-      const clearBtn = document.getElementById('clear-search');
-      const resetBtn = document.getElementById('reset-filters');
-      const counterEl = document.getElementById('result-counter');
-      const surfaceBtns = Array.from(document.querySelectorAll('#surface-filters .surface-pill'));
-      const tierBtns = Array.from(document.querySelectorAll('#tier-filters .scope-btn'));
-      const viewBtns = Array.from(document.querySelectorAll('[data-view-btn]'));
+      const searchInput = document.getElementById('registrySearch');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      const counterEl = document.getElementById('resultCounter');
+      const spotlightEl = document.getElementById('spotlight-section');
+      const emptyEl = document.getElementById('emptyState');
+      const gridBtn = document.getElementById('viewGridBtn');
+      const listBtn = document.getElementById('viewListBtn');
+
+      const surfBtns = Array.from(document.querySelectorAll('#surfaceFilters .surf-btn'));
+      const tierBtns = Array.from(document.querySelectorAll('#tierFilters .tier-btn'));
       const cards = Array.from(document.querySelectorAll('.plugin-card'));
-      const groups = Array.from(document.querySelectorAll('.group-wrap'));
-      const sections = Array.from(document.querySelectorAll('.dir-section'));
-      const navItems = Array.from(document.querySelectorAll('.nav-item'));
-      const emptyBox = document.getElementById('empty-state');
+      const groups = Array.from(document.querySelectorAll('.group-block'));
+      const sections = Array.from(document.querySelectorAll('.cat-section'));
+      const grids = Array.from(document.querySelectorAll('.plugin-grid'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-cat-link'));
 
       const tplShowing = {json.dumps(showing_tpl)};
-      const checkSvg = {json.dumps(CHECK_SVG)};
-      const copySvg = {json.dumps(COPY_SVG)};
-      const copiedText = {json.dumps(copied_label)};
+      const copiedLabel = {json.dumps(copy_done)};
 
       let activeSurface = 'all';
       let activeTier = 'all';
 
       themeBtn?.addEventListener('click', () => {{
-        const next = rootHtml.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        rootHtml.setAttribute('data-theme', next);
-        try {{ localStorage.setItem('agy-dir-theme', next); }} catch (_) {{}}
+        const isDark = htmlEl.classList.toggle('dark');
+        try {{ localStorage.setItem('agy-stitch-theme', isDark ? 'dark' : 'light'); }} catch (_) {{}}
       }});
 
-      viewBtns.forEach(btn => {{
-        btn.addEventListener('click', () => {{
-          viewBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          workspace.setAttribute('data-view', btn.dataset.viewBtn || 'grid');
-        }});
-      }});
+      const activeSurfCls = 'surf-btn active px-4 py-2 rounded-xl bg-indigo-600 text-white font-semibold whitespace-nowrap shadow-md shadow-indigo-500/20 hover:bg-indigo-700 transition-all';
+      const idleSurfCls = 'surf-btn px-4 py-2 rounded-xl bg-white dark:bg-[#11192D] hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 font-medium whitespace-nowrap shadow-xs transition-all';
 
       function applyFilters() {{
-        const rawQ = (input.value || '').trim().toLowerCase();
+        const rawQ = (searchInput.value || '').trim().toLowerCase();
         clearBtn.style.display = rawQ ? 'inline-flex' : 'none';
         const terms = rawQ ? rawQ.split(/\\s+/) : [];
-        let totalVisible = 0;
+        const isFiltering = Boolean(rawQ) || activeSurface !== 'all' || activeTier !== 'all';
+        if (spotlightEl) spotlightEl.style.display = isFiltering ? 'none' : '';
 
+        let visibleTotal = 0;
         for (const card of cards) {{
           const tierOk = activeTier === 'all' || card.dataset.tier === activeTier;
-          const surfList = (card.dataset.surfaces || '').split(' ');
-          const surfOk = activeSurface === 'all' || surfList.includes(activeSurface);
+          const surfs = (card.dataset.surfaces || '').split(' ');
+          const surfOk = activeSurface === 'all' || surfs.includes(activeSurface);
           const hay = card.dataset.search || '';
           const searchOk = terms.every(t => hay.includes(t));
           const show = tierOk && surfOk && searchOk;
           card.style.display = show ? '' : 'none';
-          if (show) totalVisible++;
+          if (show) visibleTotal++;
         }}
 
-        for (const grp of groups) {{
-          const hasAny = Array.from(grp.querySelectorAll('.plugin-card')).some(c => c.style.display !== 'none');
-          grp.style.display = hasAny ? '' : 'none';
+        for (const g of groups) {{
+          const hasAny = Array.from(g.querySelectorAll('.plugin-card')).some(c => c.style.display !== 'none');
+          g.style.display = hasAny ? '' : 'none';
         }}
 
         for (const sec of sections) {{
           const slug = sec.dataset.section;
-          const visibleInSec = Array.from(sec.querySelectorAll('.plugin-card')).filter(c => c.style.display !== 'none').length;
-          sec.style.display = visibleInSec > 0 ? '' : 'none';
+          const cnt = Array.from(sec.querySelectorAll('.plugin-card')).filter(c => c.style.display !== 'none').length;
+          sec.style.display = cnt > 0 ? '' : 'none';
           const pill = document.querySelector(`[data-sec-pill="${{slug}}"]`);
-          if (pill) pill.textContent = String(visibleInSec);
+          if (pill) pill.textContent = String(cnt);
           const navCnt = document.querySelector(`[data-cat-count="${{slug}}"]`);
           if (navCnt) {{
-            navCnt.textContent = String(visibleInSec);
-            const navLink = navCnt.closest('.nav-item');
-            if (navLink) navLink.style.display = visibleInSec > 0 ? '' : 'none';
+            navCnt.textContent = String(cnt);
+            const link = navCnt.closest('.nav-cat-link');
+            if (link) link.style.display = cnt > 0 ? '' : 'none';
           }}
         }}
 
-        if (counterEl) counterEl.textContent = tplShowing.replace('{{n}}', String(totalVisible));
-        emptyBox.style.display = totalVisible === 0 ? 'block' : 'none';
+        if (counterEl) counterEl.textContent = tplShowing.replace('{{n}}', String(visibleTotal));
+        emptyEl.classList.toggle('hidden', visibleTotal > 0);
       }}
 
       const params = new URLSearchParams(window.location.search);
       if (params.get('q')) {{
-        input.value = params.get('q');
+        searchInput.value = params.get('q');
         applyFilters();
       }}
 
-      input.addEventListener('input', () => {{
+      searchInput.addEventListener('input', () => {{
         applyFilters();
         const url = new URL(window.location.href);
-        if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+        if (searchInput.value.trim()) url.searchParams.set('q', searchInput.value.trim());
         else url.searchParams.delete('q');
         window.history.replaceState(null, '', url);
       }});
 
-      clearBtn.addEventListener('click', () => {{
-        input.value = '';
-        input.dispatchEvent(new Event('input'));
-        input.focus();
+      clearBtn?.addEventListener('click', () => {{
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        searchInput.focus();
       }});
 
       resetBtn?.addEventListener('click', () => {{
-        input.value = '';
+        searchInput.value = '';
         activeSurface = 'all';
         activeTier = 'all';
-        surfaceBtns.forEach((b, i) => b.classList.toggle('active', i === 0));
-        tierBtns.forEach((b, i) => b.classList.toggle('active', i === 0));
-        input.dispatchEvent(new Event('input'));
+        surfBtns.forEach((b, i) => {{ b.className = i === 0 ? activeSurfCls : idleSurfCls; }});
+        tierBtns.forEach((b, i) => b.classList.toggle('ring-2', false));
+        searchInput.dispatchEvent(new Event('input'));
       }});
 
-      window.addEventListener('keydown', (e) => {{
-        if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && document.activeElement !== input)) {{
-          e.preventDefault();
-          input.focus();
-          input.select();
-        }} else if (e.key === 'Escape' && document.activeElement === input && input.value) {{
-          input.value = '';
-          input.dispatchEvent(new Event('input'));
-        }}
-      }});
-
-      surfaceBtns.forEach(btn => {{
+      surfBtns.forEach(btn => {{
         btn.addEventListener('click', () => {{
-          surfaceBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
+          surfBtns.forEach(b => {{ b.className = idleSurfCls; }});
+          btn.className = activeSurfCls;
           activeSurface = btn.dataset.surface || 'all';
           applyFilters();
         }});
@@ -2436,44 +1627,71 @@ agy plugin enable &lt;plugin-dir&gt;</pre>
 
       tierBtns.forEach(btn => {{
         btn.addEventListener('click', () => {{
-          tierBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
+          tierBtns.forEach(b => b.classList.remove('ring-2', 'ring-indigo-500', 'ring-offset-1'));
+          if ((btn.dataset.tier || 'all') !== 'all') {{
+            btn.classList.add('ring-2', 'ring-indigo-500', 'ring-offset-1');
+          }}
           activeTier = btn.dataset.tier || 'all';
           applyFilters();
         }});
       }});
 
+      const activeViewCls = 'w-8 h-8 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs flex items-center justify-center transition-all cursor-pointer';
+      const idleViewCls = 'w-8 h-8 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-all cursor-pointer';
+
+      gridBtn?.addEventListener('click', () => {{
+        gridBtn.className = activeViewCls;
+        listBtn.className = idleViewCls;
+        grids.forEach(g => {{ g.className = 'plugin-grid grid grid-cols-1 md:grid-cols-2 gap-4'; }});
+      }});
+
+      listBtn?.addEventListener('click', () => {{
+        listBtn.className = activeViewCls;
+        gridBtn.className = idleViewCls;
+        grids.forEach(g => {{ g.className = 'plugin-grid grid grid-cols-1 gap-3'; }});
+      }});
+
+      window.addEventListener('keydown', (e) => {{
+        if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && document.activeElement !== searchInput)) {{
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }} else if (e.key === 'Escape' && document.activeElement === searchInput && searchInput.value) {{
+          searchInput.value = '';
+          searchInput.dispatchEvent(new Event('input'));
+        }}
+      }});
+
       document.addEventListener('click', (e) => {{
-        const btn = e.target.closest('.action-copy');
+        const btn = e.target.closest('.copy-trigger');
         if (!btn) return;
         const text = btn.dataset.copy || '';
-        const labelSpan = btn.querySelector('.btn-txt');
-        const origLabel = labelSpan ? labelSpan.textContent : '';
-        navigator.clipboard?.writeText(text).then(() => {{
-          btn.classList.add('copied');
-          btn.innerHTML = `${{checkSvg}}<span class="btn-txt">${{copiedText}}</span>`;
-          setTimeout(() => {{
-            btn.classList.remove('copied');
-            btn.innerHTML = `${{copySvg}}<span class="btn-txt">${{origLabel}}</span>`;
-          }}, 1400);
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(text).then(() => {{
+          const prev = btn.innerHTML;
+          btn.innerHTML = `<span class="material-symbols-outlined text-[13px] text-emerald-600 dark:text-emerald-400">check</span><span class="text-emerald-600 dark:text-emerald-400 font-semibold">${{copiedLabel}}</span>`;
+          setTimeout(() => {{ btn.innerHTML = prev; }}, 1600);
         }});
       }});
 
-      function syncActiveNav() {{
-        const visibleSecs = sections.filter(s => s.style.display !== 'none');
-        if (!visibleSecs.length) return;
-        let currentId = visibleSecs[0].dataset.section;
-        for (const sec of visibleSecs) {{
-          if (sec.getBoundingClientRect().top <= 130) {{
-            currentId = sec.dataset.section;
-          }} else {{
-            break;
-          }}
+      const idleNavBase = 'nav-cat-link flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60 font-medium transition-all';
+      function syncRail() {{
+        const vis = sections.filter(s => s.style.display !== 'none');
+        if (!vis.length) return;
+        let current = vis[0].dataset.section;
+        for (const s of vis) {{
+          if (s.getBoundingClientRect().top <= 140) current = s.dataset.section;
+          else break;
         }}
-        navItems.forEach(a => a.classList.toggle('active', a.dataset.target === currentId));
+        navLinks.forEach(a => {{
+          if (a.dataset.target === current) {{
+            a.className = `nav-cat-link flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${{a.dataset.activeCls}} font-semibold shadow-xs transition-all`;
+          }} else {{
+            a.className = idleNavBase;
+          }}
+        }});
       }}
-      window.addEventListener('scroll', syncActiveNav, {{ passive: true }});
-      syncActiveNav();
+      window.addEventListener('scroll', syncRail, {{ passive: true }});
     }})();
   </script>
 </body>
@@ -2532,8 +1750,8 @@ def build_llms_txt(site_url: str, items: list[dict]) -> str:
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="ag" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#8B5CF6"/>
       <stop offset="100%" stop-color="#EC4899"/>
     </linearGradient>
   </defs>
@@ -2544,7 +1762,7 @@ FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build SEO static directory for GitHub Pages")
+    parser = argparse.ArgumentParser(description="Build Stitch SEO static directory for GitHub Pages")
     parser.add_argument("--out", default=str(ROOT / "dist"), help="Output directory (default: dist)")
     parser.add_argument(
         "--site-url",
@@ -2605,7 +1823,7 @@ def main() -> int:
         shutil.copy2(gfile, out_dir / gfile.name)
 
     print(
-        f"Built static SEO site in {out_dir}: EN={len(en_items)} entries, ZH={len(zh_items)} entries, "
+        f"Built Stitch static SEO site in {out_dir}: EN={len(en_items)} entries, ZH={len(zh_items)} entries, "
         f"sitemap.xml + robots.txt + llms.txt ready ({site_url}/)."
     )
     return 0
