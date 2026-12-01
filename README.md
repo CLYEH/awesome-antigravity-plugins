@@ -191,6 +191,7 @@
 - 🛡️ **[Google Ads API Developer Assistant](https://github.com/googleads/google-ads-api-developer-assistant)** — Official Google Ads open-source assistant (`Apache-2.0`) for querying docs, generating GAQL queries, and executing Google Ads API workflows via natural language. `Official · Skills + Assistant`
 - 🔵 **[AGY GCP Companion](https://github.com/ericsk/agy-gcp-companion)** — Inspect Google Cloud projects, billing accounts, budget thresholds, and BigQuery month-to-date spend inside Antigravity. `GCP + MCP`
 - 🔵 **[Publora](https://github.com/publora-team/antigravity-publora)** — Connects Antigravity to the hosted Publora OAuth MCP server (no API key) with 9 `SKILL.md` packs to draft, schedule, and publish posts across X, LinkedIn, Instagram, Threads, TikTok, YouTube, Bluesky, Mastodon, and Telegram. `MCP + Skills`
+- 🔵 **[BulkPublish](https://github.com/bulkpublish/bulkpublish-ai-toolkit)** — MIT-licensed plugin that connects Antigravity to the hosted BulkPublish MCP server (sign-in asks for a BulkPublish API key) with 38 `SKILL.md` packs to draft, schedule, and publish posts across 15 social networks, manage media and channels, and read analytics. `MCP + Skills`
 
 ---
 

@@ -191,6 +191,7 @@
 - 🛡️ **[Google Ads API Developer Assistant](https://github.com/googleads/google-ads-api-developer-assistant)** — Google Ads 官方开源开发助手（`Apache-2.0`），支持通过自然语言检索文档、生成 GAQL 查询并调试广告 API。`Official · Skills + Assistant`
 - 🔵 **[AGY GCP Companion](https://github.com/ericsk/agy-gcp-companion)** — 在 Antigravity 内直接查看 GCP 项目、账单账户、预算水位与 BigQuery 当月支出。`GCP + MCP`
 - 🔵 **[Publora](https://github.com/publora-team/antigravity-publora)** — 通过 OAuth 连接托管版 Publora 远程 MCP（免 API Key）并附带 9 个 `SKILL.md` 技能包，支持起草、定时并跨 X、LinkedIn、YouTube、TikTok、Telegram 等十余个社媒平台发布内容。`MCP + Skills`
+- 🔵 **[BulkPublish](https://github.com/bulkpublish/bulkpublish-ai-toolkit)** — MIT 许可插件，连接托管版 BulkPublish 远程 MCP（登录时需填写 BulkPublish API Key），附带 38 个 `SKILL.md` 技能包，支持在 15 个社媒平台起草、定时与发布帖子，管理媒体与频道并查看数据分析。`MCP + Skills`
 
 ---
 
