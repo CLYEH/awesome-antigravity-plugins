@@ -393,6 +393,7 @@
 
 - 🔵 **[Agy Tracker](https://agytracker.com/)** — Login-free multilingual (`EN` / `zh` / `JA` / `KO`) web tracker monitoring Google Antigravity & Gemini global quota resets (with an activity heatmap and reset history) alongside categorized official updates across `IDE, CLI & SDK`, model releases, quota tiers, and incidents. `Web Tracker`
 - 🟢 **[Awesome Antigravity (`MichaelZelbel`)](https://github.com/MichaelZelbel/awesome-antigravity)** — Community-curated English reference list covering Antigravity skills, CLI troubleshooting guides, prompt patterns, and multi-agent setups. `Curated List`
+- 🟢 **[VibeFriends Antigravity Handbook](https://vibefriends.com/learn/antigravity)** — Progressive Chinese handbook for Google Antigravity App 2.0, IDE extensions, and `agy` CLI featuring verified local macOS TUI screenshots, login and region troubleshooting, and raw Markdown endpoints for agents. `Chinese Handbook`
 
 ---
 
