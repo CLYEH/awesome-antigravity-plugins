@@ -232,6 +232,7 @@
 - 🔵 **[Multigravity](https://github.com/GHSaiMo/antigravity-mobile)** — Open-source (MIT) iOS, Android & Web PWA companion with a local Go gateway (`mgy`) for Antigravity IDE/CLI: live chat & `/swarm` monitoring, Dynamic Island steps, APNs lock-screen approvals, `5h`/`7d` quota widgets, and zero-knowledge E2EE. `iOS / Android / PWA · Go Gateway`
 - 🔵 **[Antigravity Telegram Suite](https://github.com/emreturkmencom/antigravity-telegram-suite)** — Remote-control Telegram bot for Antigravity Standalone App and IDE to chat, switch models, and orchestrate multi-agent workflows from mobile. `Telegram Gateway`
 - 🔵 **[agy-remote-wecom](https://github.com/lukeinx/agy-remote-wecom)** — Control local `agy` terminal and background `agy acp` sessions from WeCom over an outbound WebSocket connection (no public server), supporting session resume, attachments, model/mode switching, tool-approval cards, and artifact retrieval. `macOS · Hooks + ACP`
+- 🔵 **[Gerdr](https://github.com/gerdr-dev/gerdr)** — Open-source `MIT` desktop, browser and phone GUI that drives `agy acp` as an ACP client next to Claude Code, Codex and Gemini CLI in splits and tabs, with a phone app over an encrypted relay or Tailscale and Slack/Feishu panels. `macOS · Windows · Web · Android`
 
 ### Outbound Worker Delegation & Harness Migration
 
