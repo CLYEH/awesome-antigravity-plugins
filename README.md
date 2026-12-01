@@ -116,6 +116,7 @@
 - 🟢 **[AGY Usage (`qiudai0627`)](https://github.com/qiudai0627/agy-usage)** — Local real-time quota and token monitor featuring a macOS notch-safe Swift pill, Windows taskbar mini widget, CLI `statusLine`, and 11-language web dashboard with independent Gemini & Claude/GPT `5h`/`7d` timers. `Desktop HUD + CLI statusLine`
 - 🟢 **[usage (`aqua5230`)](https://github.com/aqua5230/usage)** — Local-first macOS menu bar & Windows system tray app pinning Antigravity, Claude Code, Codex, and Grok CLI 5-hour/weekly quotas, burn rates, and HTML cost reports to your screen across 16 themes. `macOS / Windows Tray`
 - 🔵 **[AGY Capsule](https://github.com/Lumidarin/agy-capsule)** — Displays live context usage, model quotas, token breakdowns, and generation metrics directly inside the Antigravity composer. `Composer HUD`
+- 🔵 **[GravityBox](https://github.com/Enzoo404/gravitybox)** — Zero-patch companion featuring an adaptive in-IDE composer HUD (`tok/s`, KV cache hit rate, context fill), bilingual hot-localization, 5h/weekly quotas, SQLite API cost analytics, 4-phase account switching, and no-TUN HTTP proxy forwarding. `macOS / Win · HUD + Switcher`
 
 ### Interactive MCP App Monitors
 
