@@ -243,6 +243,7 @@
 - 🟢 **[Antigravity Plugin for Claude Code (`simplybychris`)](https://github.com/simplybychris/antigravity-plugin-cc)** — 在 Claude Code 内直接调用 `agy` 委派开发任务、执行快速问答或进行跨模型 Code Review。`Claude Code ↔ agy`
 - 🔵 **[DSH AGY Link](https://github.com/amlyczz/dsh-agy-link)** — 将 Google Antigravity（`agy` CLI 与 `agy acp`）接入 DeepSeek Harness，支持按模型族多账号配额池化、流式思考/工具动态展示与对话内生图。`DeepSeek Harness ↔ agy`
 - 🔵 **[Hermes Antigravity OAuth](https://github.com/neerazz/hermes-antigravity-oauth)** — 基于官方 `agy` CLI（`npx hermes-antigravity-oauth`，MIT）为 Hermes Agent 接入 Google Antigravity 订阅模型，同时完整保留自定义 `SOUL.md` 人设配置。`Hermes ↔ agy`
+- 🟢 **[Agent Hub](https://github.com/ichikuruma22-star/agent-hub)** — 零依赖 MIT 开源本地多智能体协作室与 MCP Apps（`ui://`）+ A2A v1.0 服务端，让 Antigravity 与 Claude Code、Codex、Gemini CLI、Cursor 及 25+ 模型通过 SQLite WAL、文件租约锁与审批门控协同工作。 `跨平台 · MCP App + 本地协同`
 
 ---
 
