@@ -53,6 +53,8 @@ INLINE_BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
 PAREN_DISAMBIG_RE = re.compile(r"^(.*?)\s*\(`([^`]+)`\)\s*$")
 
 SKIP_SECTIONS = {
+    "Security & Trust Tiers",
+    "安全机制与权限分级",
     "Contents",
     "目录导航",
     "Quick Install & Plugin Anatomy",
@@ -473,6 +475,14 @@ def build_json_ld(
                     "text": "官方与伙伴插件可在 Antigravity 2.0 的 Customizations -> Plugins 搜索 Catalog ID 一键安装；社区开源插件可克隆至 ~/.gemini/config/plugins/<插件目录>/ 或项目级 .agents/plugins/<插件目录>/，或执行仓库自带的 ./install.sh 并通过 agy plugin enable 启用。",
                 },
             },
+            {
+                "@type": "Question",
+                "name": "Awesome Antigravity Plugins 如何保障收录插件的安全性？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "本目录实施五级权限边界标注（官方认证、标准沙箱、扩展桥接、客户端补丁、巡检告警），每小时对新提交 PR 执行 S000–S005 自动预审，并每天对全部入库仓库执行 A001–A008 增量代码静态安全扫描（覆盖 hooks.json、mcp_config.json、install.sh、rules 与 SKILL.md）。",
+                },
+            },
         ]
         if is_zh
         else [
@@ -490,6 +500,14 @@ def build_json_ld(
                 "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Marketplace plugins install in one click via Customizations -> Plugins using their Catalog ID. Community open-source plugins can be cloned or symlinked into ~/.gemini/config/plugins/<plugin-dir>/ or .agents/plugins/<plugin-dir>/ (or installed via ./install.sh) and toggled live with agy plugin enable.",
+                },
+            },
+            {
+                "@type": "Question",
+                "name": "How are plugins in Awesome Antigravity Plugins security-audited?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Every entry is labeled with a 5-tier permission scope (Official Verified, Standard Sandboxed, Extended Bridge, Client Patcher, or Audit Alert), triaged hourly on Pull Requests (S000-S005), and scanned daily (A001-A008) across hooks.json, mcp_config.json, install scripts, rules, and SKILL.md for RCE, obfuscation, credential reads, and prompt injection.",
                 },
             },
         ]
@@ -754,6 +772,7 @@ def render_page(
             "UI Sidecar, MCP App, Antigravity HUD, Antigravity 汉化, Antigravity Skills, Awesome Antigravity"
         )
         menu_explore = "浏览目录"
+        menu_security = "安全机制"
         menu_featured = "精选套件"
         menu_mkt = "官方市场"
         menu_term = "终端安装"
@@ -761,15 +780,22 @@ def render_page(
         wp_label = "壁纸:"
         hero_win_title = f"Awesome Antigravity Plugins — 插件注册表 OS v2026.11（已挂载 {total} 款）"
         hero_win_badge = "已连接注册表 · 每日安全巡检"
-        hero_eyebrow = "GOOGLE ANTIGRAVITY 2.0 桌面与 CLI 插件生态"
+        hero_eyebrow = "GOOGLE ANTIGRAVITY 2.0 桌面与 CLI 插件生态 · 五级安全认证"
         hero_h1 = (
             f'Google Antigravity 开源插件与 <span class="text-primary underline decoration-accent-amber decoration-4 underline-offset-4">官方扩展总目录</span>'
         )
         hero_sub = (
             f'面向 <strong class="font-semibold text-ink">Antigravity 2.0 Desktop / IDE</strong> 与 '
             '<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-surface-low border border-border-os text-primary font-semibold">plugin.json</code> '
-            f"生态的双语工作站检索系统——一站式发现 {total} 款右侧辅助栏 UI Sidecar、交互式 MCP App、灵动岛 HUD、CLI 状态栏与多智能体技能。"
+            f'生态的双语检索工作站——一站式发现 {total} 款 UI Sidecar、MCP App、灵动岛 HUD、CLI 状态栏与智能体技能，全量标注 <strong class="font-semibold text-primary">五级权限边界</strong> 并执行 <strong class="font-semibold text-ink">每小时 PR 预审与每日代码安全巡检</strong>。'
         )
+        sec_doc_url = f"{REPO_URL}/blob/main/SECURITY.md#安全策略与权限分级规范简体中文"
+        sec_banner_title = "安全优先收录防线 · 每小时 PR 预审 (S000–S005) + 每日增量安全扫描 (A001–A008)"
+        sec_banner_desc = (
+            "每款插件均明确标注信任与权限边界，系统每日自动核验仓库可达性、开源协议并静态扫描 hooks.json / mcp_config.json / install.sh / rules / SKILL.md，"
+            "零容忍远程管道执行、混淆载荷、凭据窃取与提示词注入（点击任一等级卡片可直接筛选）："
+        )
+        sec_banner_btn = "安全规范 (SECURITY.md)"
         search_ph = f"搜索 {total} 款 Antigravity 插件、Sidecar、作者或 Catalog ID（按 ⌘K 聚焦）…"
         surface_pills = [
             ("all", "grid_view", f"全部扩展 ({total})"),
@@ -830,6 +856,7 @@ def render_page(
             "Antigravity IDE, UI Sidecar, MCP Apps, Antigravity HUD, Antigravity statusline, Antigravity skills, MCP server"
         )
         menu_explore = "Explore"
+        menu_security = "Security"
         menu_featured = "Featured"
         menu_mkt = "Marketplace"
         menu_term = "Terminal"
@@ -837,14 +864,22 @@ def render_page(
         wp_label = "Desk:"
         hero_win_title = f"Awesome Antigravity Plugins — Directory OS v2026.11 ({total} Mounted)"
         hero_win_badge = "Connected to Registry · Daily Audit OK"
-        hero_eyebrow = "GOOGLE ANTIGRAVITY 2.0 DESKTOP & AGY CLI REGISTRY"
+        hero_eyebrow = "GOOGLE ANTIGRAVITY 2.0 DESKTOP & AGY CLI · 5-TIER SECURITY AUDITED"
         hero_h1 = (
             f'Supercharge Google Antigravity with <span class="text-primary underline decoration-accent-amber decoration-4 underline-offset-4">{total} Curated Plugins</span>'
         )
         hero_sub = (
-            'The tactile workstation directory of <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-surface-low border border-border-os text-primary font-semibold">plugin.json</code> '
-            "bundles, Auxiliary Pane UI sidecars, interactive MCP apps, macOS Dynamic Island HUDs, CLI statuslines, and verified Agent skills."
+            'The security-audited workstation directory of <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-surface-low border border-border-os text-primary font-semibold">plugin.json</code> '
+            "bundles, Auxiliary Pane UI sidecars, interactive MCP apps, macOS Dynamic Island HUDs, CLI statuslines, and Agent skills—every entry labeled with a "
+            '<strong class="font-semibold text-primary">5-tier permission boundary</strong> and continuously checked by <strong class="font-semibold text-ink">hourly PR triage &amp; daily commit-diff scans</strong>.'
         )
+        sec_doc_url = f"{REPO_URL}/blob/main/SECURITY.md"
+        sec_banner_title = "Security-First Curation · Hourly PR Triage (S000–S005) + Daily Commit-Diff Audit (A001–A008)"
+        sec_banner_desc = (
+            "Every plugin carries a transparent 5-tier permission scope and undergoes daily reachability, license, and static scans across hooks.json, mcp_config.json, install.sh, rules, and SKILL.md—"
+            "zero tolerance for pipe-to-shell RCE, obfuscated payloads, credential reads, or prompt injection (click any tier to filter):"
+        )
+        sec_banner_btn = "Security Policy"
         search_ph = f"Search {total} antigravity plugins, sidecars, authors, or Catalog IDs (Press ⌘K)..."
         surface_pills = [
             ("all", "grid_view", f"All Plugins ({total})"),
@@ -942,7 +977,7 @@ def render_page(
     tier_btns_html = [
         f'<button type="button" class="tier-btn active inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink text-surface border border-ink font-semibold text-xs transition-all cursor-pointer" data-tier="all">{html.escape(trust_all)}</button>'
     ]
-    for icon in ("🛡️", "🟢", "🔵", "🟡"):
+    for icon in ("🛡️", "🟢", "🔵", "🟡", "🔴"):
         if tier_counts[icon]:
             tm = TIER_META[icon]
             lbl = tm["zh_chip"] if is_zh else tm["en_chip"]
@@ -951,6 +986,38 @@ def render_page(
                 f'<span class="material-symbols-outlined text-[14px] {tm["icon_cls"]}">{tm["icon_name"]}</span>'
                 f'{html.escape(lbl)} <span class="font-mono text-[11px] opacity-80">({tier_counts[icon]})</span>'
                 f"</button>"
+            )
+
+    # 5-Tier Security & Permission Matrix Cards (Hero Introduction Showcase)
+    sec_tier_cards_html: list[str] = []
+    for icon in ("🛡️", "🟢", "🔵", "🟡", "🔴"):
+        tm = TIER_META[icon]
+        lbl = tm["zh_chip"] if is_zh else tm["en_chip"]
+        desc_txt = tm["zh_full"] if is_zh else tm["en_full"]
+        cnt = tier_counts[icon]
+        if cnt > 0:
+            sec_tier_cards_html.append(
+                f'<button type="button" data-tier-jump="{tm["key"]}" class="sec-tier-card text-left rounded-lg bg-surface p-3 border border-border-os hover:border-primary transition-all cursor-pointer flex flex-col justify-between gap-1.5 shadow-2xs group">'
+                f'<div class="flex items-center justify-between gap-1.5 w-full">'
+                f'<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[11px] font-semibold {tm["badge_cls"]}">'
+                f'<span class="material-symbols-outlined text-[13px] {tm["icon_cls"]}">{tm["icon_name"]}</span>{html.escape(lbl)}'
+                f"</span>"
+                f'<span class="font-mono text-[11px] font-bold text-ink-muted group-hover:text-primary">{cnt}</span>'
+                f"</div>"
+                f'<p class="text-[11px] text-ink-muted leading-snug">{html.escape(desc_txt)}</p>'
+                f"</button>"
+            )
+        else:
+            sec_tier_cards_html.append(
+                f'<div class="rounded-lg bg-surface/80 p-3 border border-border-os flex flex-col justify-between gap-1.5 opacity-85">'
+                f'<div class="flex items-center justify-between gap-1.5 w-full">'
+                f'<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[11px] font-semibold {tm["badge_cls"]}">'
+                f'<span class="material-symbols-outlined text-[13px] {tm["icon_cls"]}">{tm["icon_name"]}</span>{html.escape(lbl)}'
+                f"</span>"
+                f'<span class="font-mono text-[11px] font-bold text-ink-muted">0</span>'
+                f"</div>"
+                f'<p class="text-[11px] text-ink-muted leading-snug">{html.escape(desc_txt)}</p>'
+                f"</div>"
             )
 
     # 4 Tactile OS Stat Tiles
@@ -1367,6 +1434,10 @@ def render_page(
           <span>Antigravity OS</span>
         </a>
         <a href="#hero-window" class="hidden sm:inline-block px-2 py-1 rounded text-ink font-medium hover:bg-surface-low transition-colors shrink-0">{html.escape(menu_explore)}</a>
+        <a href="#security-banner" class="inline-flex items-center gap-1 px-2 py-1 rounded text-primary font-semibold hover:bg-primary-tint/60 transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[14px]">verified_user</span>
+          <span>{html.escape(menu_security)}</span>
+        </a>
         <a href="#spotlight-window" class="hidden md:inline-block px-2 py-1 rounded text-ink-muted hover:text-ink hover:bg-surface-low transition-colors shrink-0">{html.escape(menu_featured)}</a>
         <a href="#{html.escape(mkt_cat_slug, quote=True)}" class="px-2 py-1 rounded text-ink-muted hover:text-ink hover:bg-surface-low transition-colors shrink-0">{html.escape(menu_mkt)}</a>
         <a href="#quickstart-window" class="hidden sm:inline-block px-2 py-1 rounded text-ink-muted hover:text-ink hover:bg-surface-low transition-colors shrink-0">{html.escape(menu_term)}</a>
@@ -1446,6 +1517,29 @@ def render_page(
             <!-- 4 Retro-Pop Telemetry Stat Boxes -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
               {"".join(stat_cards_html)}
+            </div>
+
+            <!-- Prominent Security-First Architecture & 5-Tier Permission Showcase -->
+            <div id="security-banner" class="rounded-xl bg-surface-low border-2 border-primary/35 p-4 sm:p-5 space-y-3.5 scroll-mt-14">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-lg bg-primary text-white border border-black/15 flex items-center justify-center shadow-2xs shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                  </div>
+                  <div class="space-y-1 min-w-0">
+                    <h2 class="font-headline font-bold text-sm sm:text-[15px] text-ink leading-snug">{html.escape(sec_banner_title)}</h2>
+                    <p class="text-xs text-ink-muted leading-relaxed">{html.escape(sec_banner_desc)}</p>
+                  </div>
+                </div>
+                <a href="{html.escape(sec_doc_url, quote=True)}" target="_blank" rel="noopener" class="os-bevel-btn px-3.5 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-semibold text-xs inline-flex items-center gap-1.5 shrink-0 self-start lg:self-center">
+                  <span class="material-symbols-outlined text-[15px]">policy</span>
+                  <span>{html.escape(sec_banner_btn)}</span>
+                  <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+                </a>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-2.5">
+                {"".join(sec_tier_cards_html)}
+              </div>
             </div>
 
             <!-- Recessed OS Search Bar -->
@@ -1646,6 +1740,7 @@ def render_page(
         <a class="hover:text-primary transition-colors" href="{asset_prefix}sitemap.xml">sitemap.xml</a>
         <a class="hover:text-primary transition-colors" href="{asset_prefix}llms.txt">llms.txt</a>
         <a class="hover:text-primary transition-colors" href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a>
+        <a class="hover:text-primary transition-colors font-semibold text-primary" href="{html.escape(sec_doc_url, quote=True)}" target="_blank" rel="noopener">SECURITY.md</a>
         <a class="hover:text-primary transition-colors" href="{REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
         <a class="hover:text-primary transition-colors" href="{REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener">CC0-1.0</a>
       </div>
@@ -1829,6 +1924,19 @@ def render_page(
         }});
       }});
 
+      document.querySelectorAll('[data-tier-jump]').forEach(card => {{
+        card.addEventListener('click', () => {{
+          const targetTier = card.getAttribute('data-tier-jump') || 'all';
+          const nextTier = (activeTier === targetTier) ? 'all' : targetTier;
+          const matchingBtn = tierBtns.find(b => (b.dataset.tier || 'all') === nextTier);
+          if (matchingBtn) matchingBtn.click();
+          const finderEl = document.getElementById('finder-window');
+          if (finderEl && nextTier !== 'all') {{
+            finderEl.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+          }}
+        }});
+      }});
+
       const activeViewCls = 'w-7 h-7 rounded bg-surface text-ink shadow-2xs flex items-center justify-center cursor-pointer';
       const idleViewCls = 'w-7 h-7 rounded text-ink-muted hover:text-ink flex items-center justify-center cursor-pointer';
 
@@ -1931,9 +2039,10 @@ def build_llms_txt(site_url: str, items: list[dict]) -> str:
     lines = [
         "# Awesome Antigravity Plugins",
         "",
-        f"> Curated bilingual directory of {len(items)}+ open-source plugins, UI Sidecars, interactive MCP Apps, macOS/Desktop HUDs, CLI statuslines, SKILL.md suites, and official Marketplace extensions for Google Antigravity (`agy` CLI & Antigravity 2.0 Desktop/IDE).",
+        f"> Curated, security-audited bilingual directory of {len(items)}+ open-source plugins, UI Sidecars, interactive MCP Apps, macOS/Desktop HUDs, CLI statuslines, SKILL.md suites, and official Marketplace extensions for Google Antigravity (`agy` CLI & Antigravity 2.0 Desktop/IDE).",
         "",
         f"- Canonical Repository: {REPO_URL}",
+        f"- Security Policy & 5-Tier Trust Spec (S000-S005 / A001-A008): {REPO_URL}/blob/main/SECURITY.md",
         f"- Web Directory (English): {site_url}/",
         f"- Web Directory (简体中文): {site_url}/zh/",
         f"- English Markdown Source: {REPO_URL}/blob/main/README.md",

@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REQUIRED_FILES = [
     "README.md",
     "README_CN.md",
+    "SECURITY.md",
     "CONTRIBUTING.md",
     "LICENSE",
     ".gitignore",
@@ -216,6 +217,8 @@ def parse_readme(path: Path, errors: list[str]) -> dict:
             after_toc = True
             continue
         if not after_toc:
+            if sec["level"] == "##" and sec["title"] in {"Security & Trust Tiers", "安全机制与权限分级"}:
+                expected_toc_slugs.append(sec["slug"])
             continue
         if sec["level"] == "##" and sec["title"] in {"Quick Install & Plugin Anatomy", "快速安装指南与标准插件结构"}:
             in_footer = True

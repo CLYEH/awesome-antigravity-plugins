@@ -7,14 +7,15 @@
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
 [![Plugins Curated](https://img.shields.io/badge/已收录-190%2B%20精选插件-6366f1.svg)](#目录导航)
 [![Validate Curated List](https://github.com/biTQ-m/awesome-antigravity-plugins/actions/workflows/validate.yml/badge.svg)](./.github/workflows/validate.yml)
-[![PR 巡检: 每小时](https://img.shields.io/badge/PR%20巡检-每小时-0ea5e9.svg)](#目录导航)
-[![安全扫描: 每日](https://img.shields.io/badge/安全扫描-每日-22c55e.svg)](#目录导航)
+[![PR 巡检: 每小时](https://img.shields.io/badge/PR%20巡检-每小时-0ea5e9.svg)](#安全机制与权限分级)
+[![安全扫描: 每日](https://img.shields.io/badge/安全扫描-每日-22c55e.svg)](#安全机制与权限分级)
+[![安全规范: 五级边界](https://img.shields.io/badge/安全规范-五级权限边界-0d9488.svg)](./SECURITY.md#安全策略与权限分级规范简体中文)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-10b981.svg)](./CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0%201.0-f59e0b.svg)](./LICENSE)
 
-[English](./README.md) · **简体中文** · [在线检索站](https://bitq-m.github.io/awesome-antigravity-plugins/zh/)
+[English](./README.md) · **简体中文** · [在线检索站](https://bitq-m.github.io/awesome-antigravity-plugins/zh/) · [🛡️ 安全策略与分级规范](./SECURITY.md#安全策略与权限分级规范简体中文)
 
-*精选收录面向 **Google Antigravity（`agy` CLI & Antigravity 2.0 Desktop / IDE）** 的开源插件、右侧辅助面板（Aux Pane UI Sidecar）、交互式 MCP App、桌面灵动岛悬浮窗（HUD）、终端状态栏、多智能体工程流与官方应用市场扩展。*
+*精选收录并**持续安全巡检**面向 **Google Antigravity（`agy` CLI & Antigravity 2.0 Desktop / IDE）** 的开源插件、右侧辅助面板（Aux Pane UI Sidecar）、交互式 MCP App、桌面灵动岛悬浮窗（HUD）、终端状态栏、多智能体工程流与官方应用市场扩展——全量实施 **五级权限边界标注**（`🛡️` `🟢` `🔵` `🟡` `🔴`）与 **每小时 PR 预审 + 每日增量代码安全扫描**。*
 
 </div>
 
@@ -24,7 +25,25 @@
 > **什么是 Antigravity Plugin？**
 > 在 Google Antigravity 中，**插件（`plugin.json`）** 是可整体安装、启用与停用的命名空间扩展包，内部可自由组合 **UI Sidecar 侧边栏面板**（`sidecars/`）、**交互式 MCP App**（基于 `ui://` 资源在对话内联、右侧辅助栏 `aux_pane` 或左侧全屏栏 `global` 渲染）、**Skills 技能**（`skills/<name>/SKILL.md`）、**MCP 服务**（`mcp_config.json`）、**生命周期钩子**（`hooks.json`）、**常驻提示词规则**（`rules/AGENTS.md`）以及 **子代理**（`agents/`）。
 
+## 安全机制与权限分级
+
+> [!IMPORTANT]
+> **🛡️ 安全优先收录机制 —— 每小时 PR 安全预审与每日全量增量代码扫描**
+> AI 编码插件直接运行于本地工作区，可能涉及终端命令（`Hooks`）、`MCP` 进程与常驻提示词（`Rules`）。本工程**每小时**自动校验并安全预审待合入的 PR（`S000`–`S005`），**每天**自动对全部入库仓库执行可访问性、开源协议与增量代码静态扫描（`A001`–`A008`，深度扫描 `hooks.json`、`mcp_config.json`、`install.sh`、`rules/` 与 `SKILL.md` 中的远程管道执行、混淆命令、凭据读取、硬编码密钥、隐藏 `BiDi` 字符及提示词注入）。对恶意代码、窃取凭据、越权绕过或暗藏遥测实行零容忍——完整规则矩阵详见 [**《安全策略与权限分级规范（SECURITY.md）》**](./SECURITY.md#安全策略与权限分级规范简体中文)。
+
+| 图标 | 安全等级 | 权限边界与技术判定标准 | 安装与使用建议 |
+| :--- | :--- | :--- | :--- |
+| 🛡️ | **官方认证（Official / Verified）** | Google、DeepMind、`gemini-cli-extensions`、官方认证厂商开源仓库，以及内置 Marketplace 目录内的全部扩展。 | 可在 `Customizations → Plugins` 搜索一键安装。 |
+| 🟢 | **标准沙箱扩展（Standard Sandboxed）** | 源码公开可审，纯使用 Antigravity 官方扩展面（`plugin.json`、`SKILL.md`、`rules/`、`agents/`、`UI Sidecar`、`MCP App`、`statusLine`、`Hooks` 或本地 CLI/MCP）——不改安装包、不注入宿主 CDP、不含预编译二进制。 | 社区插件首选；启用前建议审阅 `hooks.json` 与 `mcp_config.json`。 |
+| 🔵 | **跨边界 / 高权限桥接（Extended Scope）** | 源码公开可审，但跨越进程、系统或远端信任边界：如运行时 DevTools CDP 界面注入（零 `.asar` 改包）、系统级 GUI 自动化、移动端/IM/云端托管 MCP 远程网关，或本地多账号凭据切换工具。 | 请确认其监听端口、辅助功能权限、远端网关或钥匙串存储方式。 |
+| 🟡 | **客户端改包 / 含二进制（Patcher / Binary）** | 需修补本地客户端资源（`app.asar` / `resources/app`，如界面汉化或主题补丁）或仓库内包含预编译原生可执行程序（`.exe`、`.dll`、`.dylib`、`.so`）。 | 属非官方工具，升级客户端前请务必做好备份并确认还原机制。 |
+| 🔴 | **巡检异常告警（Audit / Link Alert）** | 每日安全巡检发现仓库失效（`404` / 转私有）或命中高危安全规则，正在等待人工核实、修复或移除。 | 处于 `🔴` 告警期间**请勿下载或安装**。 |
+
+---
+
 ## 目录导航
+
+- [安全机制与权限分级](#安全机制与权限分级)
 
 - [桌面端 UI 面板、辅助栏与悬浮窗 (HUD)](#桌面端-ui-面板辅助栏与悬浮窗-hud)
   - [原生灵动岛 HUD、语音交互与项目启动台](#原生灵动岛-hud语音交互与项目启动台)
@@ -60,14 +79,6 @@
 - [贡献与收录规范](#贡献与收录规范)
 
 ---
-
-> [!TIP]
-> **每小时 PR 巡检与每日安全扫描机制** —— 本仓库**每小时**自动校验新提交的 PR/MR，**每天**自动对全部入库仓库执行可访问性、开源协议与增量代码安全扫描（`A001`–`A009`）。每款插件均标注了对应的安全等级与权限边界图标：
-> - 🛡️ **官方认证（Official / Verified）** —— Google、DeepMind、`gemini-cli-extensions`、官方认证厂商开源仓库，以及官方 Marketplace 目录内的全部插件。
-> - 🟢 **标准沙箱扩展（Standard Sandboxed）** —— 源码公开可审，纯使用 Antigravity 官方扩展面（`plugin.json`、`SKILL.md`、`rules/`、`agents/`、`UI Sidecar`、`MCP App`、`statusLine`、`Hooks` 或本地 CLI/MCP），不改安装包、不注入宿主 CDP、不含预编译二进制文件。
-> - 🔵 **跨边界 / 高权限桥接（Extended Scope）** —— 源码公开可审，但涉及跨进程或远端信任边界：如运行时 DevTools CDP 界面注入（零 `.asar` 改包）、系统级 GUI 自动化、移动端/IM 远程网关与云端托管 MCP，或本地多账号凭据切换工具。
-> - 🟡 **客户端改包 / 含预编译二进制（Patcher / Binary）** —— 需修补本地客户端资源（`app.asar` / `resources/app`，升级前建议备份还原）或仓库内包含预编译可执行程序（`.exe` 等）。
-> - 🔴 **巡检异常告警（Audit / Link Alert）** —— 每日安全巡检发现仓库失效（`404` / 转私有）或命中待复核安全规则，待修复或移除。
 
 ## 桌面端 UI 面板、辅助栏与悬浮窗 (HUD)
 
@@ -436,7 +447,7 @@ chmod +x ./install.sh && ./install.sh
 
 ## 贡献与收录规范
 
-非常欢迎提交你开发的 Antigravity 插件、UI Sidecar、MCP App、终端状态栏或优化现有分类！提交 Pull Request 前请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md) 并运行 `python3 scripts/validate.py` 完成双语一致性校验，或直接通过 [提交插件 Issue 模板](../../issues/new?template=submit-plugin.yml) 推荐项目。
+非常欢迎提交你开发的 Antigravity 插件、UI Sidecar、MCP App、终端状态栏或优化现有分类！提交 Pull Request 前请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [SECURITY.md](./SECURITY.md#安全策略与权限分级规范简体中文)，运行 `python3 scripts/validate.py` 完成双语一致性校验，或直接通过 [提交插件 Issue 模板](../../issues/new?template=submit-plugin.yml) 推荐项目。
 
 ### 收录徽章
 
@@ -448,7 +459,7 @@ chmod +x ./install.sh && ./install.sh
 [![Mentioned in Awesome Antigravity Plugins](https://img.shields.io/badge/Awesome-Antigravity%20Plugins-6366f1?logo=google&logoColor=white)](https://github.com/biTQ-m/awesome-antigravity-plugins)
 ```
 
-> **免责与安全收录说明**：涉及本地客户端包体修改的社区工具（如界面汉化补丁、客户端环境补丁等）均为非官方项目，请结合自身环境审慎评估并做好原文件备份。任何包含恶意代码、窃取凭据/Token、绕过安全限制或暗藏隐私上报的项目均不予收录。
+> **安全规范与异常举报**：完整的 `S000`–`S005` / `A001`–`A008` 自动巡检规则、客户端补丁备份提示及风险仓库举报流程，请参阅顶部[安全机制与权限分级](#安全机制与权限分级)章节及 [`SECURITY.md`](./SECURITY.md#安全策略与权限分级规范简体中文)。
 
 ## 开源协议
 

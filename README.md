@@ -7,14 +7,15 @@
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
 [![Plugins Curated](https://img.shields.io/badge/curated-190%2B%20plugins-6366f1.svg)](#contents)
 [![Validate Curated List](https://github.com/biTQ-m/awesome-antigravity-plugins/actions/workflows/validate.yml/badge.svg)](./.github/workflows/validate.yml)
-[![PR Triage: Hourly](https://img.shields.io/badge/PR%20triage-hourly-0ea5e9.svg)](#contents)
-[![Security Scan: Daily](https://img.shields.io/badge/security%20scan-daily-22c55e.svg)](#contents)
+[![PR Triage: Hourly](https://img.shields.io/badge/PR%20triage-hourly-0ea5e9.svg)](#security--trust-tiers)
+[![Security Scan: Daily](https://img.shields.io/badge/security%20scan-daily-22c55e.svg)](#security--trust-tiers)
+[![Security Policy](https://img.shields.io/badge/security-5--tier%20policy-0d9488.svg)](./SECURITY.md)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-10b981.svg)](./CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0%201.0-f59e0b.svg)](./LICENSE)
 
-**English** · [简体中文](./README_CN.md) · [Web Directory](https://bitq-m.github.io/awesome-antigravity-plugins/)
+**English** · [简体中文](./README_CN.md) · [Web Directory](https://bitq-m.github.io/awesome-antigravity-plugins/) · [🛡️ Security Policy](./SECURITY.md)
 
-*A curated directory of open-source plugins, Auxiliary Pane UI sidecars, interactive MCP Apps, macOS/Desktop HUDs, CLI statuslines, multi-agent workflows, and official Marketplace extensions for **Google Antigravity (`agy` CLI & Antigravity 2.0 Desktop/IDE)**.*
+*A curated, **security-audited** directory of open-source plugins, Auxiliary Pane UI sidecars, interactive MCP Apps, macOS/Desktop HUDs, CLI statuslines, multi-agent workflows, and official Marketplace extensions for **Google Antigravity (`agy` CLI & Antigravity 2.0 Desktop/IDE)**—every entry labeled with a **5-tier permission boundary** (`🛡️` `🟢` `🔵` `🟡` `🔴`) and continuously verified via **hourly PR security triage & daily commit-diff static audits**.*
 
 </div>
 
@@ -24,7 +25,25 @@
 > **What is an Antigravity Plugin?**
 > In Google Antigravity, a **plugin** (`plugin.json`) is a single namespaced bundle that installs, enables, and disables as one unit—combining **UI Sidecars** (`sidecars/`), **Interactive MCP Apps** (`ui://` resources rendered inline, in `aux_pane`, or full-page in `global`), **Skills** (`skills/<name>/SKILL.md`), **MCP Servers** (`mcp_config.json`), **Lifecycle Hooks** (`hooks.json`), **Rules** (`rules/AGENTS.md`), and **Subagents** (`agents/`).
 
+## Security & Trust Tiers
+
+> [!IMPORTANT]
+> **🛡️ Security-First Curation — Hourly PR Triage & Daily Commit-Diff Audit**
+> Coding-agent extensions run inside local workspaces with potential shell, `MCP`, and prompt-rule access. Open Pull Requests undergo automated schema & security triage **every hour** (`S000`–`S005`), and all curated repositories undergo automated reachability, license, and static commit-diff scanning **every day** (`A001`–`A008` inspecting `hooks.json`, `mcp_config.json`, `install.sh`, `rules/`, and `SKILL.md` for pipe-to-shell RCE, obfuscation, credential reads, hardcoded secrets, hidden `BiDi` Unicode, and prompt injection). Zero tolerance for malware, credential harvesters, bypass exploits, or hidden telemetry—read the full [**Security Policy & Rule Matrix (`SECURITY.md`)**](./SECURITY.md).
+
+| Tier | Classification | Permission Boundary & Technical Scope | Safety Guidance |
+| :--- | :--- | :--- | :--- |
+| 🛡️ | **Official / Verified** | First-party Google, DeepMind, `gemini-cli-extensions`, verified vendor repos, and all Marketplace Catalog plugins. | One-click install via `Customizations → Plugins`. |
+| 🟢 | **Standard Sandboxed** | Source-auditable open-source bundle using official Antigravity surfaces (`plugin.json`, `SKILL.md`, `rules/`, `agents/`, `UI Sidecar`, `MCP App`, `statusLine`, `Hooks`, or local CLI/MCP)—zero `.asar` patching, zero host CDP injection, and zero precompiled binaries. | Recommended community baseline; review `hooks.json` & `mcp_config.json` before enabling. |
+| 🔵 | **Extended Scope / Bridge** | Open-source tools crossing broader process, OS, or network boundaries: runtime DevTools CDP UI injection (`--remote-debugging-*`, zero `.asar` modification), OS-level Computer Use, remote mobile/IM/cloud MCP gateways, or local multi-account auth switchers. | Verify accessed ports, OS accessibility permissions, external relays, or keychain storage. |
+| 🟡 | **Client Patcher / Binary** | Utilities that patch local client installation files (`app.asar` / `resources/app`, such as localization/theme patches) or bundle precompiled native executables (`.exe`, `.dll`, `.dylib`, `.so`) in Git. | Unofficial—always back up your installation and verify clean restore before updating. |
+| 🔴 | **Audit / Link Alert** | Repository currently unreachable (`404` / private) or flagged by the daily security scanner pending verification, remediation, or delisting. | **Do not install** while flagged `🔴`. |
+
+---
+
 ## Contents
+
+- [Security & Trust Tiers](#security--trust-tiers)
 
 - [Desktop UI, Auxiliary Pane & HUDs](#desktop-ui-auxiliary-pane--huds)
   - [Native HUDs, Voice & Workspace Launchers](#native-huds-voice--workspace-launchers)
@@ -60,14 +79,6 @@
 - [Contributing](#contributing)
 
 ---
-
-> [!TIP]
-> **Automated Hourly PR Triage & Daily Security Scan** — Open Pull Requests are validated and security-triaged **every hour**, and all curated repositories undergo automated reachability, license, and commit-diff security scanning (`A001`–`A009`) **every day**. Every entry carries a security & permission-scope indicator:
-> - 🛡️ **Official / Verified** — First-party Google, DeepMind, `gemini-cli-extensions`, verified vendor repositories, and all Marketplace Catalog plugins.
-> - 🟢 **Standard Sandboxed** — Source-auditable open-source bundle using official Antigravity surfaces (`plugin.json`, `SKILL.md`, `rules/`, `agents/`, `UI Sidecar`, `MCP App`, `statusLine`, `Hooks`, or local CLI/MCP) with zero bundle patching, zero host CDP injection, and zero precompiled binaries.
-> - 🔵 **Extended Scope / Bridge** — Open-source tools operating across broader trust boundaries: runtime DevTools CDP UI injection (`--remote-debugging-*`, zero `.asar` modification), OS-level Computer Use, remote mobile/IM/cloud gateways, or local multi-account auth switchers.
-> - 🟡 **Client Patcher / Binary** — Utilities that patch local client installation files (`app.asar` / `resources/app`; keep backups before updating) or bundle precompiled native executables in Git.
-> - 🔴 **Audit / Link Alert** — Repository currently unreachable (`404` / private) or flagged by the daily security scanner pending remediation or delisting.
 
 ## Desktop UI, Auxiliary Pane & HUDs
 
@@ -436,7 +447,7 @@ Toggle plugins live at any time via **Customizations → Plugins** in the Deskto
 
 ## Contributing
 
-Contributions, new plugins, and category refinements are warmly welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md), run `python3 scripts/validate.py` to verify bilingual parity, or [open a Plugin Submission issue](../../issues/new?template=submit-plugin.yml) before submitting a Pull Request.
+Contributions, new plugins, and category refinements are warmly welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) and [SECURITY.md](./SECURITY.md), run `python3 scripts/validate.py` to verify bilingual parity, or [open a Plugin Submission issue](../../issues/new?template=submit-plugin.yml) before submitting a Pull Request.
 
 ### Listed Badge
 
@@ -448,7 +459,7 @@ If your project is included in this directory, feel free to display the official
 [![Mentioned in Awesome Antigravity Plugins](https://img.shields.io/badge/Awesome-Antigravity%20Plugins-6366f1?logo=google&logoColor=white)](https://github.com/biTQ-m/awesome-antigravity-plugins)
 ```
 
-> **Disclaimer & Security Policy**: Community utilities that modify local client bundles (such as localization patches or environment patchers) are unofficial and used at your own discretion—always back up your installation first. Repositories containing malware, credential/token harvesters, bypass exploits, or hidden telemetry will never be accepted.
+> **Security & Vulnerability Reporting**: See [Security & Trust Tiers](#security--trust-tiers) above and [`SECURITY.md`](./SECURITY.md) for the full `S000`–`S005` / `A001`–`A008` automated audit rules, client-patcher backup precautions, and how to report a compromised repository.
 
 ## License
 
