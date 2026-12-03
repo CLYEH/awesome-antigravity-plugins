@@ -205,6 +205,7 @@
 - 🔵 **[AGY GCP Companion](https://github.com/ericsk/agy-gcp-companion)** — Inspect Google Cloud projects, billing accounts, budget thresholds, and BigQuery month-to-date spend inside Antigravity. `GCP + MCP`
 - 🔵 **[Publora](https://github.com/publora-team/antigravity-publora)** — Connects Antigravity to the hosted Publora OAuth MCP server (no API key) with 9 `SKILL.md` packs to draft, schedule, and publish posts across X, LinkedIn, Instagram, Threads, TikTok, YouTube, Bluesky, Mastodon, and Telegram. `MCP + Skills`
 - 🔵 **[BulkPublish](https://github.com/bulkpublish/bulkpublish-ai-toolkit)** — MIT-licensed plugin that connects Antigravity to the hosted BulkPublish MCP server (sign-in asks for a BulkPublish API key) with 38 `SKILL.md` packs to draft, schedule, and publish posts across 15 social networks, manage media and channels, and read analytics. `MCP + Skills`
+- 🔵 **[LogBrew](https://github.com/LogBrewCo/skills)** — MIT-licensed plugin that connects the hosted LogBrew MCP server with OAuth and adds 4 skills to debug a production error, add error tracking to an app, read product analytics, and check a release after a deploy. Installs with `agy plugin install`. `MCP + Skills`
 
 ---
 
