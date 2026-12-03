@@ -206,6 +206,7 @@
 - 🔵 **[Publora](https://github.com/publora-team/antigravity-publora)** — 通过 OAuth 连接托管版 Publora 远程 MCP（免 API Key）并附带 9 个 `SKILL.md` 技能包，支持起草、定时并跨 X、LinkedIn、YouTube、TikTok、Telegram 等十余个社媒平台发布内容。`MCP + Skills`
 - 🔵 **[BulkPublish](https://github.com/bulkpublish/bulkpublish-ai-toolkit)** — MIT 许可插件，连接托管版 BulkPublish 远程 MCP（登录时需填写 BulkPublish API Key），附带 38 个 `SKILL.md` 技能包，支持在 15 个社媒平台起草、定时与发布帖子，管理媒体与频道并查看数据分析。`MCP + Skills`
 - 🔵 **[LogBrew](https://github.com/LogBrewCo/observability)** — MIT 许可的插件（位于 `plugins/logbrew`），通过 OAuth 接入托管的 LogBrew MCP 服务，并附带 4 个技能，用于排查线上错误、为应用接入错误监控、查看产品分析，以及在发布后检查新版本。可用 `agy plugin install` 安装。`MCP + Skills`
+- 🔵 **[IPRwise](https://github.com/asimokat/iprwise-eklenti)** — MIT 开源全球知识产权与 WIPO 情报插件：通过 OAuth 接入只读托管版 IPRwise MCP（25 个工具，覆盖 191 国知产规则、法定绝限与官费核算、Nice 2027 审查、马德里/海牙/PCT 检索及 2.5 万+ 代理律师），含 5 项技能与 2 个子代理。`MCP + Skills + Subagents`
 
 ---
 
