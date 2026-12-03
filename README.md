@@ -104,6 +104,7 @@
 - 🔵 **[Agy Bookmarks (`agy-bookmarks`)](https://github.com/LNPANDY/agy-bookmarks)** — Zero-dependency message bookmarking and jump-to-turn plugin for Antigravity 2.0 Desktop: star prompts or replies with notes and color tags, jump across long histories with scroll-drift lock, sync between floating drawer and Aux Pane, and export Markdown/JSON. `Aux Pane Sidecar + Desktop UI`
 - 🟢 **[Finder Explorer (`finder-explorer`)](https://github.com/jinxingtaire/finder-explorer)** — Zero-dependency macOS MCP App plugin rendering interactive inline file cards and an `aux_pane` directory browser that reveals workspace or `.gemini` artifact files directly in Finder (`open -R`) on double-click. `macOS · MCP App + Rules`
 - 🟢 **[Antigravity Codex Monitor](https://github.com/Lyl101010/antigravity-codex-monitor)** — Native MCP App right-pane Mission Control monitor and `codex-worker` delegation bundle for local OpenAI Codex CLI (`codex exec`), streaming live commands, syntax-colored diffs, and token/cache metrics with Git `--worktree` isolation. `MCP App + Skill`
+- 🟢 **[AGY Projects Plugin Manager](https://github.com/dismasted-826/agy-projects-plugin-manager)** — Visual side-pane and sidebar MCP App for managing plugins globally or per project via a local pool (`~/.gemini/plugin-pool`), with symlink safety, read-only `config.json` awareness, Git `info/exclude` integration, and lossless clean uninstall. `Cross-Platform · MCP App`
 
 ### Interface Suites & Step Experience
 
