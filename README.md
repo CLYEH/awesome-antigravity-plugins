@@ -104,6 +104,9 @@
 - 🔵 **[Agy Bookmarks (`agy-bookmarks`)](https://github.com/LNPANDY/agy-bookmarks)** — Zero-dependency message bookmarking and jump-to-turn plugin for Antigravity 2.0 Desktop: star prompts or replies with notes and color tags, jump across long histories with scroll-drift lock, sync between floating drawer and Aux Pane, and export Markdown/JSON. `Aux Pane Sidecar + Desktop UI`
 - 🟢 **[Finder Explorer (`finder-explorer`)](https://github.com/jinxingtaire/finder-explorer)** — Zero-dependency macOS MCP App plugin rendering interactive inline file cards and an `aux_pane` directory browser that reveals workspace or `.gemini` artifact files directly in Finder (`open -R`) on double-click. `macOS · MCP App + Rules`
 - 🟢 **[Antigravity Codex Monitor](https://github.com/Lyl101010/antigravity-codex-monitor)** — Native MCP App right-pane Mission Control monitor and `codex-worker` delegation bundle for local OpenAI Codex CLI (`codex exec`), streaming live commands, syntax-colored diffs, and token/cache metrics with Git `--worktree` isolation. `MCP App + Skill`
+- 🟢 **[Skill Dock](https://github.com/gjellerup1857/skill-dock)** — Zero-dependency MCP App panel for browsing a local master skill library, loading skills into the current project on demand, and syncing modified skills back with side-by-side diffs. `Cross-Platform · MCP App + Skill + Hooks`
+- 🟢 **[Agent Dock](https://github.com/gjellerup1857/agent-dock)** — Zero-dependency MCP App for creating permanent custom agents inline (`/new-agent`), capturing live or recent subagents via PostToolUse radar (`/save-agent`), and toggling zero-token `@rules:agent-` mention bridges. `Cross-Platform · MCP App + Skills + Hooks`
+- 🟢 **[MCP Dock](https://github.com/gjellerup1857/mcp-dock)** — Zero-dependency MCP App for configuring Stdio and Streamable HTTP MCP servers inline (`/new-mcp`) or via JSON import, live-probing connections, and scoping across plugin, project, or global configs with automatic secret masking. `Cross-Platform · MCP App + Skills + Hooks`
 
 ### Interface Suites & Step Experience
 
@@ -138,6 +141,7 @@
 - 🟢 **[Token Tracker](https://github.com/xzha0637-design/token-tracker)** — Read-only MCP App tracking per-model token spend, prompt cache TTL, 10-category context breakdowns, single-step bloat spikes, 0-LLM `/context` & `/token-usage` hooks, CLI `statusLine`, and workspace Codex migration. `MCP App + Hooks + Skill + CLI statusLine`
 - 🟢 **[Antigravity Context Card](https://github.com/Shawn1565/antigravity-context-card)** — Non-invasive MCP App sidebar, stdlib `agy` CLI `statusLine`, and local style-learning Suggested Replies (`Send` or `tmux` `Alt+y`) tracking 512K auto-compact headroom, `Messages`/`Thinking`/`Tool I/O` splits, and prompt cache hit rate. `MCP App + Hooks + CLI statusLine`
 - 🟢 **[Qufu Antigravity Monitor](https://github.com/QufuLabs/qufu-antigravity-monitor)** — Zero-token local model quota monitor tracking Gemini and Claude/GPT 5-hour and weekly limits with 1-second reset countdowns via `agy -p "/usage"`, pairing an `aux_pane`/`global` MCP App with an optional Windows always-on-top mini bar. `MCP App + Windows HUD`
+- 🟢 **[Context Dock](https://github.com/gjellerup1857/context-dock)** — Zero-dependency MCP App scoring conversation health from local `transcript.jsonl` with a customizable color-coded Turn Minimap, 0-token chat alerts, bloat culprit diagnostics, and one-click `target:new` Smart Handoff (`/handoff`). `Cross-Platform · MCP App + Skills + Hooks`
 
 ### Auxiliary Pane Sidecars & Telemetry Dashboards
 
