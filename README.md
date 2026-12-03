@@ -196,6 +196,7 @@
 - 🟢 **[LitGravity](https://github.com/wjgoarxiv/litgravity)** — Lightweight `agy` CLI workflow plugin (formerly `antigravity-swarm`): add `lit` to a prompt to trigger a planned, tested, reviewed execution cycle with automatic next-session handoff notes. `Workflow + Rules`
 - 🟢 **[Antigravity Research Kit](https://github.com/sipki-tech/antigravity-research-kit)** — Zero-API-key multi-agent deep research plugin coordinating parallel `research-scout` workers, a Red-Team `research-verifier`, an offline `research-writer`, and a Node.js CLI for SSRF-safe fetching, primary-source collection, and deterministic citation audits. `Skills + Subagents + CLI`
 - 🟢 **[NotebookLM via Antigravity](https://github.com/MarcosNahuel/antigravity-plugin-cc)** — Turns local document folders into per-doc summaries, relevance indexes, cited syntheses, audio/video transcripts, and HTML research reports via `agy`. `Research Workflow`
+- 🔵 **[imzala](https://github.com/asimokat/imzala-eklenti)** — MIT-licensed Turkish legal research plugin connecting the hosted imzala.net OAuth MCP server (26 tools across 11.6M+ decisions, verbatim quote/citation audits, citation graphs, and 19-mode legal/tax math) with 3 skills (offline UYAP UDF export) and 2 subagents. `MCP + Skills + Subagents`
 
 ### Cloud, SRE & Personal Agent Assistants
 
