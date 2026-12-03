@@ -233,6 +233,7 @@
 - 🔵 **[Antigravity Telegram Suite](https://github.com/emreturkmencom/antigravity-telegram-suite)** — 兼容 Antigravity 桌面独立版与 IDE 的 Telegram 远程控制机器人，支持手机端对话、切换模型与编排多智能体任务。`Telegram Gateway`
 - 🔵 **[agy-remote-wecom](https://github.com/lukeinx/agy-remote-wecom)** — 在手机企业微信中通过出站 WebSocket 长连接（免公网服务器）远程遥控本机 `agy` 终端与后台 `agy acp` 会话，支持恢复历史会话、收发附件、切换模型/权限、卡片审批与产物回传。`macOS · Hooks + ACP`
 - 🔵 **[Gerdr](https://github.com/gerdr-dev/gerdr)** — `MIT` 开源桌面、浏览器和手机端界面，以 ACP 客户端驱动 `agy acp`，与 Claude Code、Codex、Gemini CLI 分屏并行；手机经加密中继或 Tailscale 连接，面板可接 Slack / 飞书消息。 `macOS · Windows · Web · Android`
+- 🔵 **[Agent Remote](https://github.com/PrySky-Labs/agent-remote)** — 开源（MIT，零依赖）Antigravity 2.0 原生插件、MCP 服务与生命周期 Hook 桥接器：15 秒相机扫码直连（免聊天软件与注册），支持 `Win+L` 锁屏声音提醒、免提语音回复与零知识 `AES-256-GCM` 端到端加密。`macOS · Windows · Linux · Plugin + MCP + Hooks`
 
 ### 外部编码智能体派单与配置迁移
 

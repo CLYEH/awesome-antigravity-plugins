@@ -233,6 +233,7 @@
 - 🔵 **[Antigravity Telegram Suite](https://github.com/emreturkmencom/antigravity-telegram-suite)** — Remote-control Telegram bot for Antigravity Standalone App and IDE to chat, switch models, and orchestrate multi-agent workflows from mobile. `Telegram Gateway`
 - 🔵 **[agy-remote-wecom](https://github.com/lukeinx/agy-remote-wecom)** — Control local `agy` terminal and background `agy acp` sessions from WeCom over an outbound WebSocket connection (no public server), supporting session resume, attachments, model/mode switching, tool-approval cards, and artifact retrieval. `macOS · Hooks + ACP`
 - 🔵 **[Gerdr](https://github.com/gerdr-dev/gerdr)** — Open-source `MIT` desktop, browser and phone GUI that drives `agy acp` as an ACP client next to Claude Code, Codex and Gemini CLI in splits and tabs, with a phone app over an encrypted relay or Tailscale and Slack/Feishu panels. `macOS · Windows · Web · Android`
+- 🔵 **[Agent Remote](https://github.com/PrySky-Labs/agent-remote)** — Open-source (MIT) Antigravity 2.0 plugin, MCP server, and hook bridge for 15s camera QR pairing (no messenger or signup), lock-screen sound alerts behind `Win+L`, voice replies, and zero-knowledge `AES-256-GCM` E2EE. `macOS · Windows · Linux · Plugin + MCP + Hooks`
 
 ### Outbound Worker Delegation & Harness Migration
 
