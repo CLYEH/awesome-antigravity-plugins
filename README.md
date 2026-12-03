@@ -185,6 +185,7 @@
 - 🟢 **[agy-guard](https://github.com/q18270781127-ai/agy-guard)** — Local safety guardrail and CLI for Antigravity (2.0/IDE/CLI) blocking destructive commands via `PreToolUse`, capturing SHA-256 pre-write file snapshots with unified `diff`/`restore`, and running offline security audits across installed customizations. `MCP + Hooks + Rules + CLI`
 - 🟢 **[Antigravity Conversation Renamer MCP](https://github.com/falconchen/antigravity-conversation-renamer-mcp)** — Lightweight `node:sqlite` Stdio MCP server with a `/rename` Skill and optional topic-drift Rule that atomically renames conversation titles across `.pbtxt` annotations, SQLite FTS5 indexes, and Protobuf caches without restarts. `MCP + Skill + Rules`
 - 🟢 **[Anti-Power](https://github.com/mikessslxxx/anti-power)** — Local session management utility to browse, inspect, and clean up conversation histories across Antigravity Desktop App and Antigravity CLI (`agy`). `CLI / Session Utility`
+- 🟢 **[Compaction Guard](https://github.com/Riho-He/antigravity-compaction-guard)** — Zero-dependency Python 3.9+ context watchdog and SHA-256 revision-pinned `/handoff` relay that alerts before 260k/300k TTFT cliffs and 30m+ KV-cache cold replays, with crash-safe ConversationService reconciliation and a local log benchmark. `macOS · Linux · Hooks + Skill + Rules`
 
 ### Spec-Driven Workflows, Swarm & Deep Research
 

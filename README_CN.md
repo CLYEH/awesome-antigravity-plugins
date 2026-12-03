@@ -185,6 +185,7 @@
 - 🟢 **[agy-guard](https://github.com/q18270781127-ai/agy-guard)** — 纯本地运行的 Antigravity 安全护栏与审计插件（2.0 / IDE / CLI）：通过 `PreToolUse` 拦截高危命令与越界写入，自动保存 SHA-256 写前快照与 `diff`/`restore` 回滚，并提供离线插件安全审计。`MCP + Hooks + Rules + CLI`
 - 🟢 **[Antigravity Conversation Renamer MCP](https://github.com/falconchen/antigravity-conversation-renamer-mcp)** — 基于 `node:sqlite` 的本地 MCP 服务（含 `/rename` Skill 与话题偏离自动更新 Rule），免重启在 `.pbtxt`、SQLite FTS5 与 Protobuf 缓存间原子同步重命名会话标题。`MCP + Skill + Rules`
 - 🟢 **[Anti-Power](https://github.com/mikessslxxx/anti-power)** — 本地会话浏览与清理工具，支持集中查看并按需清理 Antigravity 桌面端与 `agy` CLI 的历史对话数据。`CLI / Session Utility`
+- 🟢 **[Compaction Guard](https://github.com/Riho-He/antigravity-compaction-guard)** — 纯 Python 3.9+ 标准库零依赖上下文守护与 SHA-256 固定版本 `/handoff` 接力插件：在 260k/300k 首字延迟悬崖前预警，支持崩溃安全会话对账与只读本地日志自测报告卡。`macOS · Linux · Hooks + Skill + Rules`
 
 ### 规范驱动工程流、Swarm 编排与深度研究
 
