@@ -379,6 +379,7 @@
 - 🔵 **[AGY Auth](https://github.com/fikrilal/agy-auth)** — 面向 Google Antigravity CLI 与桌面端的轻量级多账号快速切换工具。`CLI`
 - 🔵 **[agy-accounts](https://github.com/saumiktewari/antigravity-multi-account)** — 单文件 Rust CLI，在 macOS 与 Linux 上切换 Antigravity CLI 账号，显示各账号套餐与 `5h`/每周配额，支持按配额轮换，凭据保存在系统钥匙串。`Rust CLI`
 - 🟢 **[antigravity-nix](https://github.com/jacopone/antigravity-nix)** — 自动跟进版本更新的 Google Antigravity Nix Flake 与 Home Manager 声明式包配置（支持 Linux 与 macOS）。`Nix Flake`
+- 🟢 **[antigravity-setup](https://github.com/jimmypeng-ai/antigravity-setup)** — 零依赖 Python 3 只读环境预检脚本与 Agent Skill，一次核查 IPv4/IPv6 双栈出口、TUN 路由、接口环境变量覆盖、本地会话目录及官方账号订阅状态。`Python CLI + Skill`
 
 ---
 
