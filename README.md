@@ -107,6 +107,7 @@
 - 🟢 **[Skill Dock](https://github.com/gjellerup1857/antigravity-skill-dock)** — Zero-dependency MCP App panel for browsing a local master skill library, loading skills into the current project on demand, and syncing modified skills back with side-by-side diffs. `Cross-Platform · MCP App + Skill + Hooks`
 - 🟢 **[Agent Dock](https://github.com/gjellerup1857/antigravity-agent-dock)** — Zero-dependency MCP App for creating permanent custom agents inline (`/new-agent`), capturing live or recent subagents via PostToolUse radar (`/save-agent`), and toggling zero-token `@rules:agent-` mention bridges. `Cross-Platform · MCP App + Skills + Hooks`
 - 🟢 **[MCP Dock](https://github.com/gjellerup1857/antigravity-mcp-dock)** — Zero-dependency MCP App for configuring Stdio and Streamable HTTP MCP servers inline (`/new-mcp`) or via JSON import, live-probing connections, and scoping across plugin, project, or global configs with automatic secret masking. `Cross-Platform · MCP App + Skills + Hooks`
+- 🟢 **[AGY Projects Plugin Manager](https://github.com/dismasted-826/agy-projects-plugin-manager)** — Visual side-pane and sidebar MCP App for managing plugins globally or per project via a local pool (`~/.gemini/plugin-pool`), with symlink safety, read-only `config.json` awareness, Git `info/exclude` integration, and lossless clean uninstall. `Cross-Platform · MCP App`
 
 ### Interface Suites & Step Experience
 

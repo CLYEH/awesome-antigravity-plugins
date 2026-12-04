@@ -107,6 +107,7 @@
 - 🟢 **[Skill Dock](https://github.com/gjellerup1857/antigravity-skill-dock)** — 零依赖本地 MCP App 技能库管理面板，支持按需将本地总库技能导入当前项目、检视生效规则与技能，并在修改后通过双栏 Diff 双向回同步至总库。`Cross-Platform · MCP App + Skill + Hooks`
 - 🟢 **[Agent Dock](https://github.com/gjellerup1857/antigravity-agent-dock)** — 零依赖本地自定义智能体管理 MCP App，支持对话内联新建永久 Agent（`/new-agent`）、通过 PostToolUse 雷达一键收录子代理（`/save-agent`）及开关零常驻 Token 的 `@rules:agent-` 提及桥接。`Cross-Platform · MCP App + Skills + Hooks`
 - 🟢 **[MCP Dock](https://github.com/gjellerup1857/antigravity-mcp-dock)** — 零依赖本地 MCP 服务器管理面板，支持对话内联新建或批量导入 Stdio / Streamable HTTP 配置（`/new-mcp`）、实时连通探测、三层作用域落盘，以及密文自动脱敏隔离。`Cross-Platform · MCP App + Skills + Hooks`
+- 🟢 **[AGY Projects Plugin Manager](https://github.com/dismasted-826/agy-projects-plugin-manager)** — 原生侧面板与全页栏 MCP App 插件管理器，通过本地插件池（`~/.gemini/plugin-pool`）实现全局与单项目独立管理，支持软链接无损还原、只读 `config.json` 感知、Git `info/exclude` 自动忽略与一键无损卸载。`Cross-Platform · MCP App`
 
 ### 桌面界面套件与步骤交互增强
 
