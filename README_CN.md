@@ -200,6 +200,7 @@
 - 🟢 **[LitGravity](https://github.com/wjgoarxiv/litgravity)** — 轻量级 `agy` CLI 工程流插件（原 `antigravity-swarm`）：在提示词前加上 `lit`，即可自动串联规划、测试、代码审查与下一轮会话交接单。`Workflow + Rules`
 - 🟢 **[Antigravity Research Kit](https://github.com/sipki-tech/antigravity-research-kit)** — 零依赖、零 API Key 的多智能体深度研究插件：协同并行采集 `research-scout`、对抗式核查 `research-verifier` 与离线撰稿 `research-writer`，内置 SSRF 安全抓取、多源一手采集与确定性引用审计 CLI。`Skills + Subagents + CLI`
 - 🟢 **[NotebookLM via Antigravity](https://github.com/MarcosNahuel/antigravity-plugin-cc)** — 借助 `agy` 实现本地版 NotebookLM：支持文件夹级文档摘要、相关性索引、带引用的综合问答、音视频转写与 HTML 研究报告导出。`Research Workflow`
+- 🔵 **[imzala](https://github.com/asimokat/imzala-eklenti)** — MIT 开源土耳其判例与法规深度检索插件：通过 OAuth 接入托管版 imzala.net MCP（26 个工具，覆盖 1,160 万+ 裁判文书、引文逐字核验、双向引证图谱与 19 模式法务/税务精算），含 3 项技能（离线导出 UYAP UDF）与 2 个子代理。`MCP + Skills + Subagents`
 
 ### 云原生运维与常驻个人智能体助手
 
