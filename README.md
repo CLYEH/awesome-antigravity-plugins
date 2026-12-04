@@ -109,6 +109,7 @@
 - 🟢 **[MCP Dock](https://github.com/gjellerup1857/antigravity-mcp-dock)** — Zero-dependency MCP App for configuring Stdio and Streamable HTTP MCP servers inline (`/new-mcp`) or via JSON import, live-probing connections, and scoping across plugin, project, or global configs with automatic secret masking. `Cross-Platform · MCP App + Skills + Hooks`
 - 🟢 **[AGY Projects Plugin Manager](https://github.com/dismasted-826/agy-projects-plugin-manager)** — Visual side-pane and sidebar MCP App for managing plugins globally or per project via a local pool (`~/.gemini/plugin-pool`), with symlink safety, read-only `config.json` awareness, Git `info/exclude` integration, and lossless clean uninstall. `Cross-Platform · MCP App`
 - 🟢 **[Scratchpad (`scratchpad-plugin`)](https://github.com/zxj0302/scratchpad-plugin)** — Zero-dependency split side-pane scratchpad and reusable prompt clipboard MCP App with instant local auto-save, live cross-conversation sync with optimistic conflict merge, one-click send/attach, and bilingual Light/Dark UI. `Cross-Platform · MCP App`
+- 🟢 **[Local HTML Preview (`local-html-preview`)](https://github.com/RickyL-2000/local-html-preview)** — Side-pane MCP App rendering any local HTML file and its relative CSS, JS, images, and Range-seekable WAV/FLAC/MP4 media over an isolated loopback server, with folder browsing, history, and one-click source jump. `Cross-Platform · MCP App + Skill + Rules`
 
 ### Interface Suites & Step Experience
 
