@@ -204,6 +204,7 @@
 - 🟢 **[Antigravity Research Kit](https://github.com/sipki-tech/antigravity-research-kit)** — 零依赖、零 API Key 的多智能体深度研究插件：协同并行采集 `research-scout`、对抗式核查 `research-verifier` 与离线撰稿 `research-writer`，内置 SSRF 安全抓取、多源一手采集与确定性引用审计 CLI。`Skills + Subagents + CLI`
 - 🟢 **[NotebookLM via Antigravity](https://github.com/MarcosNahuel/antigravity-plugin-cc)** — 借助 `agy` 实现本地版 NotebookLM：支持文件夹级文档摘要、相关性索引、带引用的综合问答、音视频转写与 HTML 研究报告导出。`Research Workflow`
 - 🔵 **[imzala](https://github.com/asimokat/imzala-eklenti)** — MIT 开源土耳其判例与法规深度检索插件：通过 OAuth 接入托管版 imzala.net MCP（26 个工具，覆盖 1,160 万+ 裁判文书、引文逐字核验、双向引证图谱与 19 模式法务/税务精算），含 3 项技能（离线导出 UYAP UDF）与 2 个子代理。`MCP + Skills + Subagents`
+- 🟢 **[Code Atlas](https://github.com/gurodino/code-atlas)** — 零依赖 `Apache-2.0` 代码架构分析插件，支持生成 `<agent-embed>` 交互式 HTML5 依赖图谱、循环依赖检测、反向 BFS 变更爆炸半径评估、导览卡片与架构健康度评分。`Skills + Subagent + CLI`
 
 ### 云原生运维与常驻个人智能体助手
 
@@ -365,6 +366,7 @@
 
 - 🟢 **[Antigravity Meta Plugin Kit](https://github.com/sipki-tech/antigravity-meta-plugin-kit)** — 零依赖 Node.js 原生插件工程化工具包，包含 7 类脚手架模板、离线严格 Linter、只读环境诊断（`/meta-doctor`）、契约探针、Hook SDK、配套技能与子代理。`Plugin SDK + Linter + Skills + Subagents`
 - 🟢 **[Antigravity Sidecar Kit](https://github.com/arthurcavallari/antigravity-sidecar-kit)** — 零依赖的 Antigravity 右侧辅助面板（Aux Pane Sidecar）SDK 与命令行脚手架，内置 Connect RPC 客户端、宿主主题与 Tailwind 同步代理及安装器。`Sidecar SDK`
+- 🟢 **[Skill Forge](https://github.com/gurodino/skill-forge)** — 零依赖 `Apache-2.0` 插件转换与开发套件，将 `.claude` 与 `.cursor` 配置转为 v1 原生插件，支持超 `24KB` 技能自动拆分、`20,000` Token 淘汰预算诊断与严格规范校验。`Plugin Converter + Linter + Skills`
 - 🟢 **[Antigravity Skills Chronicle](https://github.com/Zaious/Antigravity-Skills-Chronicle)** — 用于可视化浏览、启用与管理本地 Agent Skills、Workflows 和 Rules 的面板扩展。`Skill Manager UI`
 - 🟢 **[AI Agent Skills (`simota`)](https://github.com/simota/agent-skills)** — 基于 MIT 开源的 90 位专业子代理、49 套编排配方与 11 大领域 `SKILL.md` 技能包（覆盖研发、安全、FinOps、设计、测试与可观测性），兼容 `agy` CLI、Claude Code 与 Codex。`90 Agents + 11 Skill Packs`
 - 🟢 **[Antigravity Skills (`rmyndharis`)](https://github.com/rmyndharis/antigravity-skills)** — 社区精选的 Google Antigravity 综合技能库，覆盖前后端架构、测试、安全与运维全栈场景。`Skill Library`

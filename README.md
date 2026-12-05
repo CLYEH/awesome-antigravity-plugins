@@ -204,6 +204,7 @@
 - 🟢 **[Antigravity Research Kit](https://github.com/sipki-tech/antigravity-research-kit)** — Zero-API-key multi-agent deep research plugin coordinating parallel `research-scout` workers, a Red-Team `research-verifier`, an offline `research-writer`, and a Node.js CLI for SSRF-safe fetching, primary-source collection, and deterministic citation audits. `Skills + Subagents + CLI`
 - 🟢 **[NotebookLM via Antigravity](https://github.com/MarcosNahuel/antigravity-plugin-cc)** — Turns local document folders into per-doc summaries, relevance indexes, cited syntheses, audio/video transcripts, and HTML research reports via `agy`. `Research Workflow`
 - 🔵 **[imzala](https://github.com/asimokat/imzala-eklenti)** — MIT-licensed Turkish legal research plugin connecting the hosted imzala.net OAuth MCP server (26 tools across 11.6M+ decisions, verbatim quote/citation audits, citation graphs, and 19-mode legal/tax math) with 3 skills (offline UYAP UDF export) and 2 subagents. `MCP + Skills + Subagents`
+- 🟢 **[Code Atlas](https://github.com/gurodino/code-atlas)** — Zero-dependency `Apache-2.0` codebase intelligence plugin generating interactive `<agent-embed>` HTML5 dependency graphs, PageRank hubs, Tarjan cycle checks, reverse-BFS PR blast-radius radars, slide code tours, and `A+`–`F` architecture scorecards. `Skills + Subagent + CLI`
 
 ### Cloud, SRE & Personal Agent Assistants
 
@@ -365,6 +366,7 @@
 
 - 🟢 **[Antigravity Meta Plugin Kit](https://github.com/sipki-tech/antigravity-meta-plugin-kit)** — Zero-dependency Node.js toolkit for native Antigravity plugins (`agy 1.5.17+`) with 7 scaffold profiles, offline strict linter, `/meta-doctor` diagnostics, drift probes, hook SDK, skills, and subagents. `Plugin SDK + Linter + Skills + Subagents`
 - 🟢 **[Antigravity Sidecar Kit](https://github.com/arthurcavallari/antigravity-sidecar-kit)** — Zero-dependency SDK and CLI scaffolder for Antigravity Auxiliary Pane sidecars (Connect RPC client, host theme & Tailwind proxy, config store, and installer). `Sidecar SDK`
+- 🟢 **[Skill Forge](https://github.com/gurodino/skill-forge)** — Zero-dependency `Apache-2.0` toolkit converting `.claude` and `.cursor` configs into v1 Antigravity plugins, auto-splitting `>24KB` `SKILL.md` files into `references/`, auditing `20,000`-token eviction budgets, and running `--strict` spec lints. `Plugin Converter + Linter + Skills`
 - 🟢 **[Antigravity Skills Chronicle](https://github.com/Zaious/Antigravity-Skills-Chronicle)** — Visual dashboard extension for browsing and managing agent skills, workflows, and rules. `Skill Manager UI`
 - 🟢 **[AI Agent Skills (`simota`)](https://github.com/simota/agent-skills)** — MIT-licensed collection of 90 specialist AI agents, 49 orchestration recipes, and 11 `SKILL.md` packs across engineering, security, FinOps, design, testing, and observability for `agy` CLI, Claude Code, and Codex. `90 Agents + 11 Skill Packs`
 - 🟢 **[Antigravity Skills (`rmyndharis`)](https://github.com/rmyndharis/antigravity-skills)** — Large community-curated library of Agent Skills for Google Antigravity across full-stack engineering domains. `Skill Library`
