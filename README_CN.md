@@ -163,6 +163,7 @@
 
 - 🟢 **[Antigravity Cockpit (`vscode-antigravity-cockpit`)](https://github.com/jlcodes99/vscode-antigravity-cockpit)** — 面向 Antigravity IDE 与 VS Code 的配额监控扩展，内置可视化 Webview 仪表盘、QuickPick 快捷切换栏与模型额度分组。`IDE Extension`
 - 🟢 **[Antigravity Panel](https://github.com/n2ns/antigravity-panel)** — 面向 Antigravity IDE 的侧边栏实时配额监控与会话缓存管理面板，追踪 Gemini / Claude / GPT 的 5 小时与周限额、消耗趋势与剩余续航预测。`IDE Extension`
+- 🟢 **[Antigravity Usage Quota](https://github.com/PrySky-Labs/token-limits-monitor)** — 零外部依赖（`MIT`）、100% 纯本地只读的 5 小时窗口重置倒计时、AI 积分监控、订阅划算度（ROI）与单项目美元成本追踪器，兼容 Antigravity 2.0/IDE、Gemini CLI、Claude Code、Codex 与 Cursor（零联网请求与封号风险）。`IDE Extension + Plugin + MCP + Skill`
 
 ### 终端 CLI 状态栏 (`agy`)
 

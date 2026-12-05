@@ -163,6 +163,7 @@
 
 - 🟢 **[Antigravity Cockpit (`vscode-antigravity-cockpit`)](https://github.com/jlcodes99/vscode-antigravity-cockpit)** — Antigravity IDE / VS Code extension for monitoring Google Antigravity AI quotas with a Webview dashboard, QuickPick switcher, and quota grouping. `IDE Extension`
 - 🟢 **[Antigravity Panel](https://github.com/n2ns/antigravity-panel)** — Real-time sidebar quota monitor and conversation cache manager for Antigravity IDE tracking Gemini, Claude, and GPT 5-hour/weekly limits with consumption trends and runway predictions. `IDE Extension`
+- 🟢 **[Antigravity Usage Quota](https://github.com/PrySky-Labs/token-limits-monitor)** — Zero-dependency (`MIT`), 100% local read-only 5-hour reset timer, AI credit monitor, subscription ROI, and per-project `$` spend tracker across Antigravity 2.0/IDE, Gemini CLI, Claude Code, Codex, and Cursor (zero network calls or account ban risk). `IDE Extension + Plugin + MCP + Skill`
 
 ### CLI Statuslines (`agy`)
 
