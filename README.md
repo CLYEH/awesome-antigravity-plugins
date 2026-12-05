@@ -93,6 +93,7 @@
 - 🟢 **[AGY Pet (`agy-pet`)](https://github.com/RZRZ-Q/agy-pet)** — Zero-patch Aux Pane terrarium and macOS transparent floating pet with 1-PNG instant animated companions, Codex Pets v1/v2 16-angle gaze, 4 pixel-art stages, fullscreen auto-hide, multi-session banners, quick reply, and `/hatch-pet`. `macOS · Swift + Sidecar + Skill + Hooks`
 - 🟡 **[Antigravity Pet](https://github.com/Wlaeg/antigravity-pet)** — Zero-dependency native Windows & macOS pixel-art desktop companion plugin featuring 8 animated characters (including Android Bugdroid & Flutter Dash), live Agent state bubbles, and click interactions. `Windows / macOS · Desktop Companion`
 - 🔵 **[Atom](https://github.com/Arnav8452/atom)** — Zero-dependency pixel mascot that stands on the Antigravity 2.0 Desktop prompt bar and lives in the `agy` CLI status line, reacting to agent state with 19 animated states, moods, five skins, and per-model quota sleep/wake. `Cross-Platform · Hooks + CLI statusLine`
+- 🔵 **[Voice Mic](https://github.com/PrySky-Labs/gemini-voice-mic)** — Zero-dependency (`MIT`) 100+ language voice dictation & audio transcription plugin, CLI, and `stdio` MCP server feeding safe workspace filenames as vocabulary hints with Clean-Takes mode and English translation. `Plugin + MCP + IDE Extension`
 
 ### Auxiliary Pane Workbenches & MCP Apps
 
@@ -192,6 +193,8 @@
 - 🟢 **[Antigravity Conversation Renamer MCP](https://github.com/falconchen/antigravity-conversation-renamer-mcp)** — Lightweight `node:sqlite` Stdio MCP server with a `/rename` Skill and optional topic-drift Rule that atomically renames conversation titles across `.pbtxt` annotations, SQLite FTS5 indexes, and Protobuf caches without restarts. `MCP + Skill + Rules`
 - 🟢 **[Anti-Power](https://github.com/mikessslxxx/anti-power)** — Local session management utility to browse, inspect, and clean up conversation histories across Antigravity Desktop App and Antigravity CLI (`agy`). `CLI / Session Utility`
 - 🟢 **[Compaction Guard](https://github.com/Riho-He/antigravity-compaction-guard)** — Zero-dependency Python 3.9+ context watchdog and SHA-256 revision-pinned `/handoff` relay that alerts before 260k/300k TTFT cliffs and 30m+ KV-cache cold replays, with crash-safe ConversationService reconciliation and a local log benchmark. `macOS · Linux · Hooks + Skill + Rules`
+- 🟢 **[Token Saver](https://github.com/PrySky-Labs/context-copy-tokens)** — Zero-dependency (`MIT`), 100% offline workspace token auditor, 75% smaller code-signature skeleton extractor, and slim `git diff` packer excluding lockfiles and bundles. `Plugin + MCP + Skill + IDE Extension`
+- 🟢 **[Env Shield](https://github.com/PrySky-Labs/cloak-env-secrets)** — Zero-dependency (`MIT`), 100% offline secret leak scanner (redacted previews, never raw keys), `.env.example` sanitizer, and one-step `.gitignore`/`.claudeignore`/`.cursorignore`/`.aiexclude` lock. `Plugin + MCP + Skill + IDE Extension`
 
 ### Spec-Driven Workflows, Swarm & Deep Research
 
@@ -252,6 +255,7 @@
 - 🟢 **[Pi Plugin for Antigravity](https://github.com/hhelibeb/pi-plugin-antigravity)** — Connects Google Antigravity (`agy` CLI & Desktop/IDE) to the local Pi coding agent CLI (`pi --mode json`) for read-only code review, adversarial design review, and least-privilege task delegation with zero external dependencies. `agy → Pi · Plugin + Skills`
 - 🟢 **[cc-suite (`xiaolai`)](https://github.com/xiaolai/cc-suite)** — Unified cross-agent synchronization plugin aligning single-source `AGENTS.md` rules, shared skills, mirrored hooks, and bidirectional task delegation across Claude Code, Codex CLI, and `agy` CLI. `Claude ↔ Codex ↔ agy`
 - 🟢 **[Antigravity Migrate Kit](https://github.com/sipki-tech/antigravity-migrate-kit)** — Sandbox-first Node.js toolkit porting Claude Code setups (`CLAUDE.md`, skills, subagents, hooks, MCP servers, permissions, and v2 plugins) to Antigravity (`agy 1.5.18+`) with secret redaction, 3-gate verification, and SHA-256 rollback. `Claude Code → agy · Skills + Subagents + CLI`
+- 🟢 **[IDE & AI Rules Sync](https://github.com/PrySky-Labs/settings-sync-ide)** — Zero-dependency (`MIT`), 100% local cross-harness instruction synchronizer (`AGENTS.md`, `.agents/AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `Copilot`, `Cline`) with automatic `.bak` backups and local IDE profile migration. `Plugin + MCP + Skill + IDE Extension`
 
 ### ACP / MCP Servers & External Harness Providers
 
