@@ -372,6 +372,7 @@
 - 🔴 **[Antigravity Skills Engine](https://github.com/buiquangvu235/antigravity-skills-engine)** — Structured multi-track skill collection for autonomous software engineering workflows. `Skill Suite`
 - 🟢 **[Spec-Kit Antigravity Skills](https://github.com/compnew2006/Spec-Kit-Antigravity-Skills)** — Spec-Driven Development skill system covering requirements, architecture, implementation, and verification. `SDD Skills`
 - 🟢 **[Antigravity n8n Skills](https://github.com/WilkoMarketing/antigravity-n8n-skills)** — Specialized Antigravity skills for n8n workflow design, node configuration, and schema validation. `n8n Skills`
+- 🟢 **[Antigravity Plugins & Skills Suite](https://github.com/antigravity-plugins/antigravity-plugins)** — Zero-dependency suite CLI (`suite.mjs`) bundling 5 on-demand `/slash` skills (`/antigravity-suite`, `/memory-harness`, `/context-monitor`, `/cua-desktop`, `/github`) and 4 plugins for memory, cache telemetry, background CUA, and GitHub guardrails. `Cross-Platform · 5 Skills + 4 Plugins`
 
 ---
 
