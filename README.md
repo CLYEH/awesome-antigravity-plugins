@@ -109,6 +109,7 @@
 - 🟢 **[MCP Dock](https://github.com/gjellerup1857/antigravity-mcp-dock)** — Zero-dependency MCP App for configuring Stdio and Streamable HTTP MCP servers inline (`/new-mcp`) or via JSON import, live-probing connections, and scoping across plugin, project, or global configs with automatic secret masking. `Cross-Platform · MCP App + Skills + Hooks`
 - 🟢 **[AGY Projects Plugin Manager](https://github.com/dismasted-826/agy-projects-plugin-manager)** — Visual side-pane and sidebar MCP App for managing plugins globally or per project via a local pool (`~/.gemini/plugin-pool`), with symlink safety, read-only `config.json` awareness, Git `info/exclude` integration, and lossless clean uninstall. `Cross-Platform · MCP App`
 - 🟢 **[Scratchpad (`scratchpad-plugin`)](https://github.com/zxj0302/scratchpad-plugin)** — Zero-dependency split side-pane scratchpad and reusable prompt clipboard MCP App with instant local auto-save, live cross-conversation sync with optimistic conflict merge, one-click send/attach, and bilingual Light/Dark UI. `Cross-Platform · MCP App`
+- 🟢 **[Antigravity iOS Simulator (`antigravity-ios-simulator`)](https://github.com/hooosberg/antigravity-ios-simulator)** — Headless macOS iOS Simulator side pane mirroring CoreSimulator IOSurface frames with touch/hardware forwarding, per-sim mute, and a global Traffic-Light FIFO queue (`sim-gate`) capping concurrent chats to 1 simulator. `macOS · Aux Pane Sidecar + Skill`
 
 ### Interface Suites & Step Experience
 
