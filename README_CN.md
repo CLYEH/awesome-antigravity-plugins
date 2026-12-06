@@ -109,6 +109,7 @@
 - 🟢 **[MCP Dock](https://github.com/gjellerup1857/antigravity-mcp-dock)** — 零依赖本地 MCP 服务器管理面板，支持对话内联新建或批量导入 Stdio / Streamable HTTP 配置（`/new-mcp`）、实时连通探测、三层作用域落盘，以及密文自动脱敏隔离。`Cross-Platform · MCP App + Skills + Hooks`
 - 🟢 **[AGY Projects Plugin Manager](https://github.com/dismasted-826/agy-projects-plugin-manager)** — 原生侧面板与全页栏 MCP App 插件管理器，通过本地插件池（`~/.gemini/plugin-pool`）实现全局与单项目独立管理，支持软链接无损还原、只读 `config.json` 感知、Git `info/exclude` 自动忽略与一键无损卸载。`Cross-Platform · MCP App`
 - 🟢 **[Scratchpad (`scratchpad-plugin`)](https://github.com/zxj0302/scratchpad-plugin)** — 零外部依赖的右侧栏分屏草稿纸与常用 Prompt 粘贴板 MCP App：支持本地原子自动保存、跨对话实时同步与冲突合并、一键发送或附给对话，并自适应中英文与深浅色主题。`Cross-Platform · MCP App`
+- 🟢 **[Swarm Studio (`agy-hive-studio`)](https://github.com/pcchbdhwu/agy-hive-studio)** — 零外部依赖的只读 `/swarm` 群聊看板 MCP App（支持侧栏、全局与内嵌三端），融合 WebGL2 莫奈海天画境、零 Token 中文进度手账、ETag 增量轮询与 2 项技能。`Cross-Platform · MCP App + Skills`
 
 ### 桌面界面套件与步骤交互增强
 
@@ -230,6 +231,7 @@
 - 🔵 **[Computer Use AGY](https://github.com/Jayanyixing/computer-use-agy)** — 基于 MIT 协议开源的 macOS Computer Use MCP 服务与 Antigravity 桌面操控插件。`macOS · MCP + Skill`
 - 🔵 **[Antigravity Cua Driver](https://github.com/WeZZard/antigravity-cua-driver)** — 基于 Cua Driver 的跨平台（macOS / Windows / Linux）后台原生 GUI 自动化插件。`Cross-Platform GUI`
 - 🛡️ **[Firecrawl Antigravity Plugin](https://github.com/firecrawl/firecrawl-antigravity-plugin)** — Firecrawl 官方插件，为 Agent 提供高质量网页抓取、整站爬取与结构化 Markdown 提取能力。`Official · MCP + Skill`
+- 🔵 **[Multisim Lab Kit (`multisim-lab-kit`)](https://github.com/pcchbdhwu/multisim-lab-kit)** — 面向 NI Multisim 14.0–14.3 的电工电子实验插件，集成 93→3 零死锁 MCP 检索壳、`#32770` 虚拟示波器双踪与李萨如像素级核验及防抢焦 Win32 桌面租约。`Windows · MCP + Skill`
 
 ---
 
