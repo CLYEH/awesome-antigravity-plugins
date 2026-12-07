@@ -284,6 +284,7 @@
 - 🔵 **[DSH AGY Link](https://github.com/amlyczz/dsh-agy-link)** — Integrates Google Antigravity (`agy` CLI & `agy acp`) models into DeepSeek Harness with multi-account quota pooling, streaming thought/tool activity, and in-chat image generation. `DeepSeek Harness ↔ agy`
 - 🔵 **[Hermes Antigravity OAuth](https://github.com/neerazz/hermes-antigravity-oauth)** — MIT-licensed integration enabling Hermes Agent to run on your Antigravity plan via the official `agy` CLI (`npx hermes-antigravity-oauth`) while preserving custom `SOUL.md` personas. `Hermes ↔ agy`
 - 🟢 **[Agent Hub](https://github.com/ichikuruma22-star/agent-hub)** — Zero-dependency MIT local multi-agent room and MCP Apps (`ui://`) + A2A v1.0 server letting Antigravity collaborate with Claude Code, Codex, Gemini CLI, Cursor, and 25+ models via SQLite WAL, file leases, and approval gates. `Cross-Platform · MCP App + Hub`
+- 🟢 **[agy-harnessless](https://github.com/CLYEH/agy-harnessless)** — Zero-dependency bridge invoking the unmodified `agy` CLI from Claude Code, Codex, and any `SKILL.md` harness for `--settings` read-only reviews, adversarial critique, multimodal audio/video/OCR/image-gen offload, and cross-repo session search & resume. `Cross-Harness · Plugin + Skills + CLI`
 
 ---
 
