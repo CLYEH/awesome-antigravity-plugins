@@ -5,7 +5,7 @@
 <h1>Awesome Antigravity Plugins</h1>
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
-[![Plugins Curated](https://img.shields.io/badge/curated-210%2B%20plugins-6366f1.svg)](#contents)
+[![Plugins Curated](https://img.shields.io/badge/curated-230%2B%20plugins-6366f1.svg)](#contents)
 [![Validate Curated List](https://github.com/biTQ-m/awesome-antigravity-plugins/actions/workflows/validate.yml/badge.svg)](./.github/workflows/validate.yml)
 [![PR Triage: Hourly](https://img.shields.io/badge/PR%20triage-hourly-0ea5e9.svg)](#security--trust-tiers)
 [![Security Scan: Daily](https://img.shields.io/badge/security%20scan-daily-22c55e.svg)](#security--trust-tiers)
@@ -110,6 +110,8 @@
 - 🟢 **[MCP Dock](https://github.com/gjellerup1857/antigravity-mcp-dock)** — Zero-dependency MCP App for configuring Stdio and Streamable HTTP MCP servers inline (`/new-mcp`) or via JSON import, live-probing connections, and scoping across plugin, project, or global configs with automatic secret masking. `Cross-Platform · MCP App + Skills + Hooks`
 - 🟢 **[AGY Projects Plugin Manager](https://github.com/dismasted-826/agy-projects-plugin-manager)** — Visual side-pane and sidebar MCP App for managing plugins globally or per project via a local pool (`~/.gemini/plugin-pool`), with symlink safety, read-only `config.json` awareness, Git `info/exclude` integration, and lossless clean uninstall. `Cross-Platform · MCP App`
 - 🟢 **[Scratchpad (`scratchpad-plugin`)](https://github.com/zxj0302/scratchpad-plugin)** — Zero-dependency split side-pane scratchpad and reusable prompt clipboard MCP App with instant local auto-save, live cross-conversation sync with optimistic conflict merge, one-click send/attach, and bilingual Light/Dark UI. `Cross-Platform · MCP App`
+- 🟢 **[Antigravity iOS Simulator (`antigravity-ios-simulator`)](https://github.com/hooosberg/antigravity-ios-simulator)** — Headless macOS iOS Simulator side pane mirroring CoreSimulator IOSurface frames with touch/hardware forwarding, per-sim mute, and a global Traffic-Light FIFO queue (`sim-gate`) capping concurrent chats to 1 simulator. `macOS · Aux Pane Sidecar + Skill`
+- 🟢 **[Swarm Studio (`agy-hive-studio`)](https://github.com/pcchbdhwu/agy-hive-studio)** — Zero-dependency read-only `/swarm` MCP App (`aux_pane`, `global`, `inline`) pairing a WebGL2 Monet horizon stage with a 0-LLM Chinese progress digest, ETag delta polling, and 2 skills. `Cross-Platform · MCP App + Skills`
 - 🟢 **[Local HTML Preview (`local-html-preview`)](https://github.com/RickyL-2000/local-html-preview)** — Side-pane MCP App rendering any local HTML file and its relative CSS, JS, images, and Range-seekable WAV/FLAC/MP4 media over an isolated loopback server, with folder browsing, history, and one-click source jump. `Cross-Platform · MCP App + Skill + Rules`
 
 ### Interface Suites & Step Experience
@@ -238,6 +240,7 @@
 - 🔵 **[Computer Use AGY](https://github.com/Jayanyixing/computer-use-agy)** — Open-source (MIT) macOS Computer Use MCP server and Antigravity plugin for desktop GUI interaction. `macOS · MCP + Skill`
 - 🔵 **[Antigravity Cua Driver](https://github.com/WeZZard/antigravity-cua-driver)** — Background native GUI automation plugin across macOS, Windows, and Linux powered by Cua Driver. `Cross-Platform GUI`
 - 🛡️ **[Firecrawl Antigravity Plugin](https://github.com/firecrawl/firecrawl-antigravity-plugin)** — Official Firecrawl plugin for clean web scraping, full-site crawling, and LLM-ready Markdown extraction. `Official · MCP + Skill`
+- 🔵 **[Multisim Lab Kit (`multisim-lab-kit`)](https://github.com/pcchbdhwu/multisim-lab-kit)** — NI Multisim 14.0–14.3 EE lab automation plugin combining a 93-to-3 non-deadlocking MCP discovery shell, `#32770` virtual oscilloscope Dual-Trace & Lissajous vision verification, and fail-closed Win32 focus leases. `Windows · MCP + Skill`
 
 ---
 
