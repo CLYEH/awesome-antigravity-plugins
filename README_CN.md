@@ -383,6 +383,7 @@
 - 🔴 **[Antigravity Skills Engine](https://github.com/buiquangvu235/antigravity-skills-engine)** — 按专业工程赛道模块化组织的自主软件工程智能体技能集合。`Skill Suite`
 - 🟢 **[Spec-Kit Antigravity Skills](https://github.com/compnew2006/Spec-Kit-Antigravity-Skills)** — 面向规范驱动开发（Spec-Driven Development）的全流程软件工程技能体系。`SDD Skills`
 - 🟢 **[Antigravity n8n Skills](https://github.com/WilkoMarketing/antigravity-n8n-skills)** — 专为 n8n 自动化工作流编排、节点参数配置与校验打造的 Antigravity 技能集。`n8n Skills`
+- 🟢 **[Antigravity Plugins & Skills Suite](https://github.com/antigravity-plugins/antigravity-plugins)** — 零依赖跨平台套件管理器（`suite.mjs`），集成 `/antigravity-suite`、`/memory-harness`、`/context-monitor`、`/cua-desktop`、`/github` 五大按需斜杠技能与四款运行时插件。 `跨平台 · 5 斜杠技能 + 4 插件套件`
 
 ---
 
