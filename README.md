@@ -146,6 +146,7 @@
 - 🟢 **[Antigravity Context Card](https://github.com/Shawn1565/antigravity-context-card)** — Non-invasive MCP App sidebar, stdlib `agy` CLI `statusLine`, and local style-learning Suggested Replies (`Send` or `tmux` `Alt+y`) tracking 512K auto-compact headroom, `Messages`/`Thinking`/`Tool I/O` splits, and prompt cache hit rate. `MCP App + Hooks + CLI statusLine`
 - 🟢 **[Qufu Antigravity Monitor](https://github.com/QufuLabs/qufu-antigravity-monitor)** — Zero-token local model quota monitor tracking Gemini and Claude/GPT 5-hour and weekly limits with 1-second reset countdowns via `agy -p "/usage"`, pairing an `aux_pane`/`global` MCP App with an optional Windows always-on-top mini bar. `MCP App + Windows HUD`
 - 🟢 **[Context Dock](https://github.com/gjellerup1857/antigravity-context-dock)** — Zero-dependency MCP App scoring conversation health from local `transcript.jsonl` with a customizable color-coded Turn Minimap, 0-token chat alerts, bloat culprit diagnostics, and one-click `target:new` Smart Handoff (`/handoff`). `Cross-Platform · MCP App + Skills + Hooks`
+- 🟢 **[Antigravity Token Autopsy](https://github.com/tbpfs/antigravity-token-autopsy)** — Zero-dependency offline Python MCP App and diagnostic skill auditing local logs for 4 weekly quota drain culprits, Effort Tier spend, and generating secret-redacted Smart Handoff prompts. `Cross-Platform · MCP App + Skill`
 
 ### Auxiliary Pane Sidecars & Telemetry Dashboards
 

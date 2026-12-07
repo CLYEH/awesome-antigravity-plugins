@@ -146,6 +146,7 @@
 - 🟢 **[Antigravity Context Card](https://github.com/Shawn1565/antigravity-context-card)** — 零侵入 MCP App 侧边栏、纯标准库 CLI `statusLine` 与本地个人风格建议回复插件（支持桌面端一键 `Send` 或 `tmux` `Alt+y`），同步追踪 512K 压缩余量、三类 Token 拆分与缓存命中率。`MCP App + Hooks + CLI statusLine`
 - 🟢 **[Qufu Antigravity Monitor](https://github.com/QufuLabs/qufu-antigravity-monitor)** — 零 Token 本地模型配额监控插件：通过 `agy -p "/usage"` 追踪 Gemini 与 Claude/GPT 的 5 小时及周限额秒级倒计时，结合 `aux_pane`/`global` MCP App 与可选 Windows 置顶无边框迷你栏。`MCP App + Windows HUD`
 - 🟢 **[Context Dock](https://github.com/gjellerup1857/antigravity-context-dock)** — 零依赖本地对话健康监控 MCP App，直读 `transcript.jsonl` 计算五维健康分，提供自定义色盘轮次热力条、0-Token 提醒 Hook、膨胀元凶定位与一键 `target:new` 智能交接（`/handoff`）。`Cross-Platform · MCP App + Skills + Hooks`
+- 🟢 **[Antigravity Token Autopsy](https://github.com/tbpfs/antigravity-token-autopsy)** — 零依赖纯离线 Python MCP App 与诊断技能，审计本地日志中四大周配额消耗元凶与 Effort Tier 占比，并生成脱敏版一键 Smart Handoff 交接提示词。`Cross-Platform · MCP App + Skill`
 
 ### 辅助栏遥测面板与本地用量账本
 
