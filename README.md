@@ -120,9 +120,9 @@
 - 🔵 **[Antigravity Pulse](https://github.com/yangyu2004/antigravity-pulse)** — Inline chat step cards, lifecycle stall detector, and real-time token throughput & quota dashboard. `Desktop UI + Telemetry`
 - 🔵 **[Anti-Claude](https://github.com/hongqi7/Anti-Claude)** — Brings Claude.app-inspired interleaved step narration, live `TodoWrite` progress cards, and desktop UI rhythm to Antigravity Desktop via zero-patch runtime CDP injection. `Desktop UI`
 - 🟢 **[Antigravity Action Launchpad](https://github.com/404kidwiz/antigravity-action-launchpad)** — Zero-framework inline MCP App (`ui://`) and rules plugin replacing repetitive `"go"` replies with keyboard command pills (`1`–`3`), a hover `Why`/`What` Decision Inspector, `ChoicePicker` chips, and two-step confirmation guardrails. `Cross-Platform · MCP App + Rules`
+- 🔵 **[AntiGravity Features (Toolkit)](https://github.com/WiseYaroslav28/antigravity-features-v2)** — 100% local MIT suite (Win/macOS/Linux): 4-layer chat memory (SQLite FTS5, relation graph, offline ONNX), 0-output-token BYOK `gemini-decision-1` MCP, 12-language UI, Context X-Ray, bookmarks, `/guide`, and Wrapped PNG exports. `Desktop UI + MCP + Skills`
 
 ---
-- 🔵 **[AntiGravity Features (Toolkit)](https://github.com/WiseYaroslav28/antigravity-features-v2)** — 100% local MIT suite for Google Antigravity 2.0 (Windows/macOS/Linux): 4-layer hybrid chat search & cross-chat agent memory (SQLite FTS5 BM25+, 3ms file/symbol Relation Graph, opt-in offline ONNX vectors `e5-small`/`EmbeddingGemma 300M`, optional Rerank + auto-synced MCP skill), native BYOK `gemini-decision-1` MCP tool (0 output tokens, up to 1,000 parallel checks/call, multi-key Failover/Round-robin), 12-language UI localization (9,270+ terms/locale), <4ms Context X-Ray, chat bookmarks, and Markdown export. `Desktop UI + MCP + Skills`
 
 ## Telemetry, Context Window & Statuslines
 

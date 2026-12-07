@@ -120,9 +120,9 @@
 - 🔵 **[Antigravity Pulse](https://github.com/yangyu2004/antigravity-pulse)** — 提供 Claude 风格内联步骤卡片、生命周期卡死监测与实时 Token 吞吐量仪表盘。`Desktop UI + Telemetry`
 - 🔵 **[Anti-Claude](https://github.com/hongqi7/Anti-Claude)** — 通过零改包运行时 CDP 注入，将 Claude.app 风格的边做边说节奏、实时 `TodoWrite` 进度卡片与界面质感引入 Antigravity 桌面端。`Desktop UI`
 - 🟢 **[Antigravity Action Launchpad](https://github.com/404kidwiz/antigravity-action-launchpad)** — 零框架内联 MCP App（`ui://`）与规则插件，以单行快捷键命令条（`1`–`3`）、悬停 `Why`/`What` 决策检视器、`ChoicePicker` 选项芯片与两步确认护栏替代重复输入 `"go"`。`Cross-Platform · MCP App + Rules`
+- 🔵 **[AntiGravity Features (Toolkit)](https://github.com/WiseYaroslav28/antigravity-features-v2)** — 100% 本地 MIT 跨平台套件：4 层对话记忆（SQLite FTS5、关联图、离线 ONNX）、BYOK `gemini-decision-1` 零输出 Token MCP、12 语言界面（含简繁中文）、Context X-Ray、书签、`/guide` 与 Wrapped 导出。`Desktop UI + MCP + Skills`
 
 ---
-- 🔵 **[AntiGravity Features (Toolkit)](https://github.com/WiseYaroslav28/antigravity-features-v2)** — 面向 Google Antigravity 2.0（Windows/macOS/Linux）的 100% 本地 MIT 开源增强套件：四层混合对话检索与跨对话 Agent 记忆（SQLite FTS5 BM25+、3ms 文件/符号关联图、可选离线 ONNX 语义向量 `e5-small`/`EmbeddingGemma 300M` 与自动同步 MCP Skill）、原生 BYOK `gemini-decision-1` 零输出 Token 决策 MCP（单次最多 1,000 项检查、多密钥 Failover/Round-robin 轮换）、12 种语言即时本地化（含完整简体/繁体中文）、<4ms 本地 Context X-Ray 上下文监控、消息书签与 Markdown 导出。`Desktop UI + MCP + Skills`
 
 ## 遥测监控、上下文窗口与 CLI 状态栏
 
