@@ -201,6 +201,7 @@
 - 🟢 **[Compaction Guard](https://github.com/Riho-He/antigravity-compaction-guard)** — Zero-dependency Python 3.9+ context watchdog and SHA-256 revision-pinned `/handoff` relay that alerts before 260k/300k TTFT cliffs and 30m+ KV-cache cold replays, with crash-safe ConversationService reconciliation and a local log benchmark. `macOS · Linux · Hooks + Skill + Rules`
 - 🟢 **[Token Saver](https://github.com/PrySky-Labs/context-copy-tokens)** — Zero-dependency (`MIT`), 100% offline workspace token auditor, 75% smaller code-signature skeleton extractor, and slim `git diff` packer excluding lockfiles and bundles. `Plugin + MCP + Skill + IDE Extension`
 - 🟢 **[Env Shield](https://github.com/PrySky-Labs/cloak-env-secrets)** — Zero-dependency (`MIT`), 100% offline secret leak scanner (redacted previews, never raw keys), `.env.example` sanitizer, and one-step `.gitignore`/`.claudeignore`/`.cursorignore`/`.aiexclude` lock. `Plugin + MCP + Skill + IDE Extension`
+- 🟢 **[Agent Primitives (`ap`)](https://github.com/xgbtxy/ap)** — Zero-dep MIT Rust CLI/MCP (`io.github.xgbtxy/ap`, `v2.105.0`): 10-lang AST (Rust/Py/TS/JS/Go/C/C++20/Solidity/Vyper/Move), cross-contract CEI audit, FTS5 sieve, 50-slot WAL undo, and IPI scan. `Rust · Hooks + MCP + Skills + Rules + CLI`
 
 ### Spec-Driven Workflows, Swarm & Deep Research
 
